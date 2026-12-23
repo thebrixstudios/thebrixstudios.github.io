@@ -64,7 +64,7 @@ footer.band { background-color: var(--tile); background-image: url(media/plate-b
 
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w and --h are the letters' studs */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
-h1 { --w: 50; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 45; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 45; } #about-title { --w: 36; }
 .follow { --w: 16; }
 
 /* Printed text: long smooth tiles, one for every line */
@@ -85,9 +85,14 @@ p:has(.tile) + p { margin-top: calc(2 * var(--u)); }
   background: var(--wall); border-image: url(media/block-yellow.avif) 25% fill / var(--u) round; box-shadow: 1px 2px 4px rgb(0 0 0 / .5);
 }
 .btn { --b: 50; margin-top: calc(4 * var(--u)); }
+.actions { display: grid; gap: calc(2 * var(--u)); }
+.actions .btn { margin: 0; }
+.first { color: #fff; background-color: var(--mat); border-image-source: url(media/block-blue.avif); }
+.second { background-color: var(--paper); border-image-source: url(media/block-white.avif); }
 .btn:hover, .film button:hover span, .follow a:hover { filter: brightness(1.1); }
 .btn:active, .follow a:active { transform: translateY(2px); } /* it clicks down */
 .btn:focus-visible { outline-color: #fff; }
+.actions .btn:focus-visible { outline-color: #000; }
 
 /* Opening: the desk, then the plate */
 .desk img { width: 100%; }
@@ -146,23 +151,27 @@ footer { color: #fff; }
   .steps { --step: 24; grid-template-columns: repeat(2, calc(24 * var(--u))); }
 }
 @media (min-width: 640px) {
-  :root { --n: 96; --text: 1.75rem; --small: 1.3125rem; }
-  h1 { --w: 94; } #follow-title { --w: 58; } #builds-title { --w: 56; } #latest-title { --w: 73; } #about-title { --w: 60; }
+  :root { --n: 98; --text: 1.75rem; --small: 1.3125rem; }
+  h1 { --w: 98; } #follow-title { --w: 58; } #builds-title { --w: 56; } #latest-title { --w: 73; } #about-title { --w: 60; }
   .desk img { height: min(38vw, 52svh); object-fit: cover; object-position: 50% 74%; }
   .follow { --across: 4; }
-  .prints { --cards: 3; gap: calc(3 * var(--u)); }
+  .prints { --cards: 3; gap: calc(4 * var(--u)); }
+  .actions { grid-template-columns: 1fr 1fr; }
+  .actions .btn { --b: 48; }
   .print { --card: 30; }
   .print img, .plate { height: calc(38 * var(--u)); }
   .steps { --step: 18; }
   .all { --b: 66; }
   .sign-off > img { width: calc(54 * var(--u)); height: calc(16 * var(--u)); }
 }
-@supports (width: round(up, 1px, 1px)) { @media (min-width: 640px) { :root { --u: round(down, 100vw / 100, 1px); } } }
+@supports (width: round(up, 1px, 1px)) { @media (min-width: 640px) { :root { --u: round(down, 100vw / 102, 1px); } } }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  .intro .inner { grid-template-columns: calc(94 * var(--u)) 1fr; }
-  .intro p { font-size: var(--small); align-self: start; grid-area: 1 / 2; }
-  .intro nav { grid-column: 1 / -1; grid-template-columns: calc(60 * var(--u)) 1fr; }
+  .intro .inner { grid-template: auto 1fr / calc(98 * var(--u)) 1fr; gap: calc(3 * var(--u)) calc(2 * var(--u)); }
+  .intro p { font-size: var(--small); }
+  .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
+  .actions .btn { --b: 34; }
+  .intro nav { grid-column: 1 / -1; margin-top: var(--u); grid-template-columns: calc(60 * var(--u)) 1fr; }
   .prints { --cards: 4; gap: calc(2 * var(--u)); }
   .print, .print a { font-size: var(--small); }
   .print { --card: 32; }
@@ -176,6 +185,7 @@ footer { color: #fff; }
   .sign-off { grid-template-columns: 1fr auto; }
 }
 @supports (width: round(up, 1px, 1px)) { @media (min-width: 1180px) { :root { --u: min(12px, round(down, 100vw / 138, 1px)); } } }
+@media (min-width: 1180px) and (max-width: 1241.98px) { .actions .btn { font-size: 1.09375rem; } } /* the narrowest wide layout */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -194,7 +204,12 @@ footer { color: #fff; }
 <main>
   <section class="band intro">
     <div class="inner">
-      <h1><picture><source media="(max-width: 639.98px)" srcset="media/word-h1-phone.avif" width="812" height="604"><img class="word" src="media/word-h1.avif" alt="Brick builds that come alive when the last piece is on" width="1516" height="348"></picture></h1>
+      <h1><picture><source media="(max-width: 639.98px)" srcset="media/word-h1-phone.avif" width="540" height="348"><img class="word" src="media/word-h1.avif" alt="BUILD • CREATE • ANIMATE" width="1580" height="92"></picture></h1>
+      <p>Original builds, creative projects, and animations brought to life, one piece at a time.</p>
+      <div class="actions">
+        <a class="btn first" href="#builds-title">EXPLORE OUR BUILDS</a>
+        <a class="btn second" href="https://www.youtube.com/@thebrixstudios/shorts">WATCH OUR ANIMATIONS</a>
+      </div>
       <nav aria-label="Follow for the next build">
         <h2 id="follow-title"><picture><source media="(max-width: 639.98px)" srcset="media/word-follow-phone.avif" width="716" height="348"><img class="word" src="media/word-follow.avif" alt="Follow for the next build" width="940" height="220"></picture></h2>
         <ul class="follow">
@@ -204,7 +219,6 @@ footer { color: #fff; }
           <li><a href="https://www.facebook.com/thebrixstudios"><img src="media/logo-facebook.avif" alt="Facebook" width="67" height="67"></a></li>
         </ul>
       </nav>
-      <p>Brix Studios makes short 3D animations of brick models, built one piece at a time.</p>
     </div>
   </section>
 

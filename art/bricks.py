@@ -8,8 +8,8 @@ OUT, *ONLY = sys.argv[sys.argv.index("--") + 1:]
 COLOURS = {"yellow": "f6c23b", "blue": "1d49bd", "navy": "1a2b47", "black": "141414", "white": "e6e6e2", "grey": "6c6e68", "red": "c91a09"}
 # The headings, one brick a dot. A new heading: add it here, render it by name, and put its words in the page's alt text.
 WORDS = {
-    "h1": ("black", ["BRICK BUILDS THAT COME", "ALIVE WHEN THE", "LAST PIECE IS ON"]),
-    "h1-phone": ("black", ["BRICK BUILDS", "THAT COME", "ALIVE WHEN", "THE LAST", "PIECE IS ON"]),
+    "h1": ("black", ["BUILD • CREATE • ANIMATE"]),  # the official tagline: never reword it
+    "h1-phone": ("black", ["BUILD •", "CREATE •", "ANIMATE"]),
     "follow": ("red", ["FOLLOW FOR", "THE NEXT BUILD"]),
     "follow-phone": ("red", ["FOLLOW FOR", "THE NEXT", "BUILD"]),
     "newest": ("white", ["NEWEST BUILDS"]),
@@ -31,9 +31,9 @@ nt = mat.node_tree; bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLE
 info = nt.nodes.new("ShaderNodeObjectInfo"); nt.links.new(info.outputs["Color"], bsdf.inputs["Base Color"])
 
 
-def part(size, bevel, flat=False):  # a box, its top at 0; or a stud, standing on 0
+def part(size, bevel, flat=False, radius=2.4, depth=1.8, z=.9):  # a box, its top at 0; or a stud, standing on 0
     if size: bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, -size[2] / 2)); bpy.context.object.scale = size
-    else: bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=2.4, depth=1.8, location=(0, 0, .9))
+    else: bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=radius, depth=depth, location=(0, 0, z))
     bpy.ops.object.transform_apply(location=True, scale=True); o = bpy.context.object
     b = o.modifiers.new("edge", "BEVEL"); b.width, b.segments, b.limit_method = bevel, 3, "ANGLE"
     bpy.ops.object.modifier_apply(modifier="edge")
@@ -43,6 +43,7 @@ def part(size, bevel, flat=False):  # a box, its top at 0; or a stud, standing o
 
 STUD, ONE = part(None, .16), part((7.8, 7.8, 3.2), .3)
 PLATE, TILE = part((48, 48, 3.2), .3, True), part((32.4, 32.4, 3.2), .2, True)  # the tile's edge lies in the frame, so its middle is flat and can stretch
+ROUND = part(None, .3, radius=7.9, depth=3.2, z=-1.6)  # a round 2x2 plate: the dot in the tagline
 parts = []
 
 
@@ -83,7 +84,7 @@ for colour in ("yellow", "blue", "navy", "black", "grey"):  # the baseplate ever
     for x in range(-2, 10):
         for y in range(-2, 10): put(STUD, x * 8 + 4, y * 8 + 4, 0, colour)
     shoot(f"plate-{colour}", 0, 0, 64, 64, 12)
-for colour in ("yellow",):  # a 6x6 plate with a smooth middle: the buttons, cut in nine by the CSS (pack.py drops the cells where the shadow starts)
+for colour in ("yellow", "blue", "white"):  # a 6x6 plate with a smooth middle: the buttons, cut in nine by the CSS (pack.py drops the cells where the shadow starts)
     if not wanted(f"block-{colour}"): continue
     floor(-3.3, colour); put(PLATE, 24, 24, 0, colour); put(TILE, 24, 24, 3.2, colour)
     for x in range(6):
@@ -110,6 +111,11 @@ for name, (colour, lines) in WORDS.items():
         x = 0
         for ch in line:
             rows = FONT[ch]
+            if ch == "•":
+                X, Y = x * 8 + 12, -n * 64 - 20; put(ROUND, X, Y, 3.2, colour)
+                for a in (-4, 4):
+                    for b in (-4, 4): put(STUD, X + a, Y + b, 3.2, colour)
+                x += 4; continue
             for r, dots in enumerate(rows):
                 for c, dot in enumerate(dots):
                     if dot == "#":
