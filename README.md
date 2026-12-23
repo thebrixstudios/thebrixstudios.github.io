@@ -7,7 +7,7 @@ Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube
 - The same videos go to every app, so only YouTube is read. Instagram needs a developer app with keys that expire.
 - You can reword a card. It is never changed again.
 - A video deleted from YouTube keeps its card: remove its `<li>` from `site/index.html` yourself.
-- The page shows the newest seven cards. Older ones stay in `site/index.html`, hidden, and the link under them leads to every Short on YouTube.
+- The page shows up to seven cards: three on phones, five on tablets. Older ones stay in `site/index.html`, hidden, and the link under them leads to every Short on YouTube.
 - If YouTube can't be read, the site stays up, GitHub reports a failed run, and the next run tries again.
 - GitHub switches the schedule off after 60 days without changes in the project. Switch it back on under Actions.
 
@@ -21,7 +21,7 @@ GitHub Pages isn't for online shops. If the site starts selling, move `site/` to
 Edit on GitHub with the pencil, not the copy on your PC. GitHub's copy gains new cards by itself, so uploading an old copy would delete them.
 
 ## Change the featured video
-Upload the new video and pictures to `site/media` on GitHub. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 240 x 240.
+Upload the new video and pictures to `site/media` on GitHub. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480.
 Web copy of a video (needs ffmpeg): `ffmpeg -i FINAL.mp4 -vf scale=720:1280 -c:v libx264 -crf 25 -g 60 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart site/media/NAME.mp4`
 Silent preview, which plays once by itself: keep it under 5 seconds, with no flashes: `ffmpeg -ss START -t 4.4 -i FINAL.mp4 -an -vf scale=720:1280,fps=30 -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart site/media/NAME-preview.mp4`
 
@@ -38,11 +38,13 @@ The whole page stands on one baseplate. `--u` in `site/index.html` is one stud, 
 
 The plates, tiles, buttons, headings and logos are rendered by `art/bricks.py`. To change a heading:
 
-1. Change its words in `WORDS` at the top of `art/bricks.py`. Each has a second entry for phones (`h1-phone`): change both. A phone line fits 50 studs.
+1. Change its words in `WORDS` at the top of `art/bricks.py`. Each has a second entry for phones (`h1-phone`): change both. "How the builds are made" has a third, `about-wide`, for wide screens. A phone line fits 50 studs.
 2. Render it: `blender -b --factory-startup --python art/bricks.py -- OUTDIR word-h1 word-h1-phone` (leave the names out to render everything, about 2 minutes).
 3. Shrink it into the site: `python art/pack.py OUTDIR` (needs Pillow). It prints the new size.
 4. In `site/index.html`, change the picture's `alt`, `width` and `height` to match, and the `width` and `height` of its phone `<source>`. Then set its `--w` in the CSS, once for phones and once for wide screens: the width divided by 16, without the last 3/4.
 
 The letters live in `art/letters.py`. Card titles, labels and buttons use them as a font, `site/fonts/bricks.woff`, so new video titles are built from bricks by themselves; after changing a letter, run `python art/brickfont.py` (needs fonttools). Longer text is printed on tiles: wrap it in `<span class="tile">`. An emoji in a title shows as an ordinary emoji.
 
-The four social logos are brick mosaics drawn in `art/logos.py`, one letter for each brick.
+The four social logos and the "Coming soon" question mark are brick mosaics drawn in `art/logos.py`, one letter for each brick.
+
+The pictures under "How the builds are made" are real ones: `art/exploded.py` renders the first from the lighthouse's own 3D model, and the other two are frames of the lighthouse film. The desk photo is the channel's cover without the red tagline sign, because the headline below it says the same words.

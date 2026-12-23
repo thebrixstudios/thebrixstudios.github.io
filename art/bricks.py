@@ -17,6 +17,7 @@ WORDS = {
     "latest": ("white", ["55 PIECES,", "ONE LIGHTHOUSE,", "AND THE LIGHT", "COMES ON AT NIGHT"]),
     "latest-phone": ("white", ["55 PIECES,", "ONE", "LIGHTHOUSE,", "AND THE", "LIGHT", "COMES ON", "AT NIGHT"]),
     "about": ("black", ["HOW THE BUILDS", "ARE MADE"]),
+    "about-wide": ("black", ["HOW THE BUILDS ARE MADE"]),
     "about-phone": ("black", ["HOW THE", "BUILDS", "ARE MADE"]),
 }
 sc = bpy.context.scene
@@ -91,9 +92,8 @@ for colour in ("yellow", "blue", "white"):  # a 6x6 plate with a smooth middle: 
         for y in range(6):
             if x in (0, 5) or y in (0, 5): put(STUD, x * 8 + 4, y * 8 + 4, 0, colour)
     shoot(f"block-{colour}", 0, 0, 48, 48, 8)
-for colour in ("white", "yellow"):  # a smooth tile, for pictures and small words
-    if not wanted(f"tile-{colour}"): continue
-    floor(-3.3, colour); put(part((8, 8, 3.2), .5), 4, 4, 0, colour); shoot(f"tile-{colour}", 0, 0, 8, 8, 16)
+if wanted("tile-white"):  # a smooth tile, for pictures and small words
+    floor(-3.3, "white"); put(part((8, 8, 3.2), .5), 4, 4, 0, "white"); shoot("tile-white", 0, 0, 8, 8, 16)
 for name, grid in LOGOS.items():
     if not wanted(f"logo-{name}"): continue
     R = random.Random(3)
