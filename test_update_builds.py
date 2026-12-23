@@ -1,5 +1,6 @@
 """Run: python test_update_builds.py"""
-from update_builds import MARK, add_new
+import re
+from update_builds import MARK, SITE, add_new
 
 def entry(vid, title, day, kind="shorts/"):
     return (f'<entry><yt:videoId>{vid}</yt:videoId><title>{title}</title>'
@@ -26,4 +27,8 @@ try:
     add_new("no marker", f, saved.append); raise SystemExit("missing marker was accepted")
 except ValueError:
     pass
+
+for name in ("index.html", "404.html"):  # every picture, video and font the pages name must exist
+    for path in re.findall(r"/?((?:media|fonts)/[\w.-]+)", (SITE / name).read_text(encoding="utf-8")):
+        assert (SITE / path).is_file(), f"{name} names a missing file: {path}"
 print("ok")

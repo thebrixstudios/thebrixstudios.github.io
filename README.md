@@ -13,7 +13,7 @@ Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube
 
 ## Where it lives
 https://thebrixstudios.github.io, published from this project's `main` branch. Every change to `main` goes live by itself.
-If the address ever changes, change it everywhere at the top of `site/index.html` too.
+If the address ever changes, change it at the top of `site/index.html`, in `site/robots.txt` and in `site/sitemap.xml` too.
 
 GitHub Pages isn't for online shops. If the site starts selling, move `site/` to a host such as Netlify. Don't use Cloudflare Pages: it can't send part of a file, which iPhones usually need to play video (checked 23 Dec 2026).
 
@@ -31,3 +31,12 @@ A real LEGO set needs its set number and credit, and the footer's "original desi
 - See the page: open `site/index.html` in a browser
 - Look for new uploads now: on GitHub, Actions, Website, "Run workflow"
 - Test: `python test_update_builds.py`
+
+## The bricks
+
+Every wall, panel, button and heading on the page is rendered from bricks by `art/bricks.py`. To change a heading:
+
+1. Change its words in `WORDS` at the top of `art/bricks.py`. The opening line and the featured build each have a second entry for phones (`h1-phone`, `latest-phone`): change both.
+2. Render it: `blender -b --factory-startup --python art/bricks.py -- OUTDIR word-h1 word-h1-phone` (leave the names out to render everything, about 45 seconds).
+3. Shrink it into the site: `python art/pack.py OUTDIR` (needs Pillow). It prints the new size.
+4. In `site/index.html`, change the picture's `alt`, `width` and `height` to match, and the `width` and `height` of its phone `<source>`.
