@@ -15,7 +15,7 @@ WORDS = {
     "newest": ("white", ["NEWEST BUILDS"]),
     "newest-phone": ("white", ["NEWEST", "BUILDS"]),
     "latest": ("white", ["55 PIECES,", "ONE LIGHTHOUSE,", "AND THE LIGHT", "COMES ON AT NIGHT"]),
-    "latest-phone": ("white", ["55 PIECES,", "ONE", "LIGHTHOUSE,", "AND THE", "LIGHT", "COMES ON", "AT NIGHT"]),
+    "latest-phone": ("white", ["55 PIECES,", "ONE", "LIGHTHOUSE,", "AND THE", "LIGHT COMES", "ON AT NIGHT"]),
     "about": ("black", ["HOW THE BUILDS", "ARE MADE"]),
     "about-wide": ("black", ["HOW THE BUILDS ARE MADE"]),
     "about-phone": ("black", ["HOW THE", "BUILDS", "ARE MADE"]),
@@ -103,7 +103,7 @@ for name, grid in LOGOS.items():
                 s = R.uniform(.95, 1.04); X, Y = x * 8 + 4, -y * 8 - 4
                 put(ONE, X, Y, 3.2, colour, s, math.radians(R.uniform(-.6, .6))); put(STUD, X, Y, 3.2, colour, s)
     floor(0, "black").is_shadow_catcher = True
-    shoot(f"logo-{name}", 0, -16.75 * 8, 16.75 * 8, 16.75 * 8, 2, True)
+    side = (len(grid) + .75) * 8; shoot(f"logo-{name}", 0, -side, side, side, 2, True)
 for name, (colour, lines) in WORDS.items():
     if not wanted(f"word-{name}"): continue
     wide, R = 0, random.Random(7)
