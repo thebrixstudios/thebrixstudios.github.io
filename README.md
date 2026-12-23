@@ -47,4 +47,4 @@ The letters live in `art/letters.py`. Card titles, labels and buttons use them a
 
 The four social logos and the "Coming soon" question mark are brick mosaics drawn in `art/logos.py`, one letter for each brick.
 
-The pictures under "How the builds are made" are real ones: `art/exploded.py` renders the first from the lighthouse's own 3D model, and the other two are frames of the lighthouse film. The desk photo is the channel's cover without the red tagline sign, because the headline below it says the same words.
+The pictures under "How the builds are made" are real ones: `art/exploded.py` renders the first from the lighthouse's own 3D model and `art/design.py` puts it on the blue grid, and the other two are frames of the lighthouse film. The desk photo is the channel's cover without the red tagline sign, because the headline below it says the same words.

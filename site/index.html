@@ -99,13 +99,15 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .follow { display: grid; grid-template-columns: repeat(4, calc(var(--w) * var(--u))); gap: calc(2 * var(--u)); }
 .follow a { display: block; height: calc(var(--w) * var(--u)); font-size: .875rem; }
 .intro .tile { text-wrap: balance; }
-.intro nav { display: grid; gap: calc(3 * var(--u)); margin-top: calc(2 * var(--u)); }
+.intro nav { display: grid; gap: calc(4 * var(--u)); margin-top: calc(2 * var(--u)); }
 
 /* Cards: the builds on the blue plate, and how they are made on the yellow one. --card and --pic are studs wide and high */
 .prints { --cards: 1; --card: 50; --pic: 50; --gap: 3; display: grid; grid-template-columns: repeat(var(--cards), calc(var(--card) * var(--u))); gap: calc(var(--gap) * var(--u)); margin-top: calc(4 * var(--u)); }
 .print { position: relative; display: flex; flex-direction: column; gap: var(--u) 0; padding-bottom: calc(2 * var(--u)); color: #000; }
 .print > :not(:first-child) { margin-inline: calc(2 * var(--u)); }
-.print > img, .plate { width: 100%; height: calc(var(--pic) * var(--u)); margin-bottom: var(--u); object-fit: cover; }
+.print > picture { display: contents; }
+.print source { display: none; } /* or it takes a place in the grid */
+.print > img, .print picture img, .plate { width: 100%; height: calc(var(--pic) * var(--u)); margin-bottom: var(--u); object-fit: cover; }
 .print h3 { font-size: 1.3125rem; overflow-wrap: anywhere; }
 .print p { font: 400 1.125rem/1.45 Plex, system-ui, sans-serif; text-wrap: pretty; }
 .print a { --b: calc(var(--card) - 4); margin-top: auto; }
@@ -117,6 +119,15 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .builds .prints { --pic: 60; }
 .plate { --pic: 36; display: grid; place-items: center; background: #6c6e68 url(media/plate-grey.avif) 0 0 / calc(8 * var(--u)); } /* the coming build */
 .plate img { width: calc(16.75 * var(--u)); }
+
+@media (max-width: 639.98px) { /* phones: the picture beside the words, so the three steps read as one list */
+  .about .prints { --gap: 2; }
+  .about .print { display: grid; grid-template: auto 1fr / calc(18 * var(--u)) 1fr; min-height: calc(24 * var(--u)); padding: 0; } /* 24 studs show the whole lighthouse */
+  .about .print img { grid-area: 1 / 1 / -1; height: 0; min-height: 100%; margin: 0; } /* as tall as the words */
+  .about .print > h3 { margin-top: calc(2 * var(--u)); }
+  .about .print > p { margin-bottom: calc(2 * var(--u)); overflow-wrap: anywhere; }
+  .about li:last-child img { object-position: 20%; }
+}
 
 /* Featured build: the page goes dark with the video */
 .latest { color: #fff; }
@@ -153,6 +164,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .desk img { height: min(38vw, 52svh); object-fit: cover; object-position: 50% 56%; }
   .actions { grid-template-columns: 1fr 1fr; }
   .actions .btn { --b: 48; }
+  .intro .tile { font-size: max(1.0625rem, 2.45 * var(--u)); }
   .intro nav { grid-template-columns: 1fr auto; column-gap: calc(2 * var(--u)); align-items: center; }
   .follow { --w: 7; }
   .prints, .builds .prints { --cards: 3; --card: 30; --pic: 36; --gap: 4; }
@@ -171,13 +183,13 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .sign { width: calc(54 * var(--u)); height: calc(16 * var(--u)); }
   .links li { flex-basis: auto; }
 }
-@supports (width: round(up, 1px, 1px)) { @media (min-width: 640px) { :root { --u: round(down, 100vw / 102, 1px); } } }
+@supports (width: round(up, 1px, 1px)) { @media (min-width: 640px) { :root { --u: round(down, 100vw / 102, 1px); } .intro .tile { --row: round(up, max(2.1rem, 5 * var(--u)), var(--u)); } } }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
   #latest-title { --w: 73; } #about-title { --w: 100; }
   .intro .inner { grid-template-columns: 1fr auto; gap: calc(3 * var(--u)) calc(2 * var(--u)); align-items: center; }
   .intro h1, .intro nav { grid-column: 1 / -1; }
-  .intro .tile { font-size: 1.3125rem; }
+  .intro .tile { font-size: max(1.125rem, 2.5 * var(--u)); }
   .actions .btn { --b: 34; }
   .follow { --w: 11; }
   .prints, .builds .prints { --cards: 4; --card: 32; --pic: 40; --gap: 2; }
@@ -188,6 +200,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .builds .prints:has(> :last-child:nth-child(2)) .print > * { grid-column: 2; }
   .builds .prints:has(> :last-child:nth-child(2)) .print > :first-child { grid-area: 1 / 1 / -1; margin: 0; }
   .builds .prints:has(> :last-child:nth-child(2)) .print h3 { align-self: end; }
+  .builds .prints:has(> :last-child:nth-child(2)) .print p { min-height: 4.35em; } /* three lines, so both titles and both buttons line up */
   .builds .prints:has(> :last-child:nth-child(2)) .print a { --b: 28; margin-top: var(--u); }
   .builds .prints:has(> :last-child:nth-child(2)) h3, .about h3 { font-size: 1.75rem; }
   .builds .prints:has(> :last-child:nth-child(4)) { --cards: 4; --card: 32; --pic: 40; }
@@ -204,8 +217,12 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   footer .flat { grid-area: 1 / 2; align-self: start; }
   .top { grid-area: 1 / 2; place-self: end; }
 }
-@supports (width: round(up, 1px, 1px)) { @media (min-width: 1180px) { :root { --u: min(12px, round(down, 100vw / 138, 1px)); } } }
+@supports (width: round(up, 1px, 1px)) { @media (min-width: 1180px) { :root { --u: min(12px, round(down, 100vw / 138, 1px)); } .intro .tile { --row: round(up, max(2.1rem, 4 * var(--u)), var(--u)); } } }
 @media (min-width: 640px) and (max-width: 714.98px), (min-width: 1180px) and (max-width: 1241.98px) { .actions .btn, .film span { font-size: 1.09375rem; } } /* the narrowest tablet and wide layouts: one line each */
+@media (min-width: 1380px) { /* room for larger words in the wide cards */
+  .print p { font-size: 1.25rem; }
+  .builds .prints:has(> :last-child:nth-child(2)) h3 { font-size: 2.1875rem; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -296,19 +313,20 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
       <h2 id="about-title"><picture><source media="(max-width: 639.98px)" srcset="media/word-about-phone.avif" width="588" height="348"><source media="(min-width: 1180px)" srcset="media/word-about-wide.avif" width="1612" height="92"><img class="word" src="media/word-about.avif" alt="How the builds are made" width="972" height="220"></picture></h2>
       <ol class="prints">
         <li class="print">
-          <img src="media/made-design.avif" alt="The lighthouse as a 3D model on a blue grid: once pulled apart into its pieces, once put together" width="960" height="960" loading="lazy">
+          <picture><source media="(max-width: 639.98px)" srcset="media/made-design-phone.avif" width="504" height="720">
+          <img src="media/made-design.avif" alt="The lighthouse as a 3D model on a blue grid, pulled apart into its pieces" width="960" height="960" loading="lazy"></picture>
           <h3>01 Design</h3>
-          <p>Plan the model digitally, using accurate brick shapes and geometry.</p>
+          <p>Models are planned digitally, using accurate brick shapes and geometry.</p>
         </li>
         <li class="print">
-          <img src="media/made-build.avif" alt="A red round brick about to click onto the lighthouse's striped tower" width="960" height="960" loading="lazy">
+          <img src="media/made-build.avif" alt="A long grey brick in the air above the lighthouse's base, with loose red and white bricks around it on a cutting mat" width="960" height="960" loading="lazy">
           <h3>02 Build</h3>
-          <p>Put the model together in 3D, piece by piece, and check that no two pieces overlap.</p>
+          <p>Every piece is assembled in 3D and checked for overlaps.</p>
         </li>
         <li class="print">
           <img src="media/made-animate.avif" alt="The finished lighthouse at sea at night, its beam shining across the water" width="960" height="960" loading="lazy">
           <h3>03 Animate</h3>
-          <p>Bring the finished creation to life with movement, light and story. The clicks are recorded from real bricks.</p>
+          <p>The finished creation is brought to life through animation and visual storytelling. The clicks are recorded from real bricks.</p>
         </li>
       </ol>
     </div>
