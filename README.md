@@ -12,7 +12,7 @@ Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube
 - GitHub switches the schedule off after 60 days without changes in the project. Switch it back on under Actions.
 
 ## Where it lives
-https://thebrixstudios.github.io, published from this project's `main` branch. Every change to `main` goes live by itself.
+https://thebrixstudios.com, published from this project's `main` branch. The domain is registered at Spaceship, where its DNS points to GitHub, and it is set under Settings > Pages; the old address, thebrixstudios.github.io, forwards to it. Every change to `main` goes live by itself.
 If the address ever changes, change it at the top of `site/index.html`, in `site/robots.txt` and in `site/sitemap.xml` too.
 
 GitHub Pages isn't for online shops. If the site starts selling, move `site/` to a host such as Netlify. Don't use Cloudflare Pages: it can't send part of a file, which iPhones usually need to play video (checked 23 Dec 2026).
