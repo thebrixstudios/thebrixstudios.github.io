@@ -34,9 +34,15 @@ A real LEGO set needs its set number and credit, and the footer's "original desi
 
 ## The bricks
 
-Every wall, panel, button and heading on the page is rendered from bricks by `art/bricks.py`. To change a heading:
+The whole page stands on one baseplate. `--u` in `site/index.html` is one stud, and every width, height and gap counts studs, so pictures, tiles, buttons and letters land on the grid. Keep new sizes in whole studs (`calc(4 * var(--u))`).
 
-1. Change its words in `WORDS` at the top of `art/bricks.py`. The opening line and the featured build each have a second entry for phones (`h1-phone`, `latest-phone`): change both.
-2. Render it: `blender -b --factory-startup --python art/bricks.py -- OUTDIR word-h1 word-h1-phone` (leave the names out to render everything, about 45 seconds).
+The plates, tiles, buttons, headings and logos are rendered by `art/bricks.py`. To change a heading:
+
+1. Change its words in `WORDS` at the top of `art/bricks.py`. Each has a second entry for phones (`h1-phone`): change both. A phone line fits 50 studs.
+2. Render it: `blender -b --factory-startup --python art/bricks.py -- OUTDIR word-h1 word-h1-phone` (leave the names out to render everything, about 2 minutes).
 3. Shrink it into the site: `python art/pack.py OUTDIR` (needs Pillow). It prints the new size.
-4. In `site/index.html`, change the picture's `alt`, `width` and `height` to match, and the `width` and `height` of its phone `<source>`.
+4. In `site/index.html`, change the picture's `alt`, `width` and `height` to match, and the `width` and `height` of its phone `<source>`. Then set its `--w` in the CSS, once for phones and once for wide screens: the width divided by 16, without the last 3/4.
+
+The letters live in `art/letters.py`. Card titles, labels and buttons use them as a font, `site/fonts/bricks.woff`, so new video titles are built from bricks by themselves; after changing a letter, run `python art/brickfont.py` (needs fonttools). Longer text is printed on tiles: wrap it in `<span class="tile">`. An emoji in a title shows as an ordinary emoji.
+
+The four social logos are brick mosaics drawn in `art/logos.py`, one letter for each brick.

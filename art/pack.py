@@ -4,7 +4,7 @@ from PIL import Image
 
 for f in sorted(pathlib.Path(sys.argv[1]).glob("*-*.png")):
     im = Image.open(f)
-    if f.stem.startswith("bricks-"): im = im.convert("RGB").resize((512, 512), Image.LANCZOS)
+    if f.stem.startswith("plate-"): im = im.convert("RGB").resize((288, 288), Image.LANCZOS)  # 36 pixels a stud: 12 on the sharpest phones
     if f.stem.startswith("block-"):  # 6x6 studs to 4x4: without the cells where the tile's shadow starts, the edges repeat cleanly
         full, im = im.convert("RGB"), Image.new("RGB", (256, 256))
         for x, a in enumerate((0, 2, 3, 5)):

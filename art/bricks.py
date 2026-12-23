@@ -1,28 +1,24 @@
 """Renders every brick on the page, at real measurements (1 unit = 1 mm), seen from above.
 blender -b --factory-startup --python art/bricks.py -- OUTDIR [name ...]      then: python art/pack.py OUTDIR"""
-import bpy, math, random, sys
+import bpy, math, pathlib, random, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from letters import FONT
+from logos import LOGOS
 OUT, *ONLY = sys.argv[sys.argv.index("--") + 1:]
-COLOURS = {"yellow": "f6c23b", "blue": "1d49bd", "navy": "1a2b47", "black": "141414", "white": "e6e6e2", "grey": "6c6e68"}
+COLOURS = {"yellow": "f6c23b", "blue": "1d49bd", "navy": "1a2b47", "black": "141414", "white": "e6e6e2", "grey": "6c6e68", "red": "c91a09"}
 # The headings, one brick a dot. A new heading: add it here, render it by name, and put its words in the page's alt text.
 WORDS = {
     "h1": ("black", ["BRICK BUILDS THAT COME", "ALIVE WHEN THE", "LAST PIECE IS ON"]),
     "h1-phone": ("black", ["BRICK BUILDS", "THAT COME", "ALIVE WHEN", "THE LAST", "PIECE IS ON"]),
-    "follow": ("black", ["FOLLOW FOR", "THE NEXT BUILD"]),
+    "follow": ("red", ["FOLLOW FOR", "THE NEXT BUILD"]),
+    "follow-phone": ("red", ["FOLLOW FOR", "THE NEXT", "BUILD"]),
     "newest": ("white", ["NEWEST BUILDS"]),
+    "newest-phone": ("white", ["NEWEST", "BUILDS"]),
     "latest": ("white", ["55 PIECES,", "ONE LIGHTHOUSE,", "AND THE LIGHT", "COMES ON AT NIGHT"]),
-    "latest-phone": ("white", ["55 PIECES,", "ONE", "LIGHTHOUSE,", "AND THE LIGHT", "COMES ON", "AT NIGHT"]),
+    "latest-phone": ("white", ["55 PIECES,", "ONE", "LIGHTHOUSE,", "AND THE", "LIGHT", "COMES ON", "AT NIGHT"]),
     "about": ("black", ["HOW THE BUILDS", "ARE MADE"]),
+    "about-phone": ("black", ["HOW THE", "BUILDS", "ARE MADE"]),
 }
-FONT = {k: v.split() for k, v in {
-    "A": ".##. #..# #### #..# #..#", "B": "###. #..# ###. #..# ###.", "C": ".### #... #... #... .###", "D": "###. #..# #..# #..# ###.",
-    "E": "### #.. ##. #.. ###", "F": "### #.. ##. #.. #..", "G": ".### #... #.## #..# .###", "H": "#..# #..# #### #..# #..#",
-    "I": "# # # # #", "K": "#..# #.#. ##.. #.#. #..#", "L": "#.. #.. #.. #.. ###", "M": "#...# ##.## #.#.# #...# #...#",
-    "N": "#..# ##.# #.## #..# #..#", "O": ".##. #..# #..# #..# .##.", "P": "###. #..# ###. #... #...", "R": "###. #..# ###. #.#. #..#",
-    "S": ".### #... .##. ...# ###.", "T": "### .#. .#. .#. .#.", "U": "#..# #..# #..# #..# .##.", "V": "#...# #...# #...# .#.#. ..#..",
-    "W": "#...# #...# #.#.# ##.## #...#", "X": "#...# .#.#. ..#.. .#.#. #...#", "J": "..## ...# ...# #..# .##.", "Q": ".##. #..# #..# #.#. .#.#", "Y": "#...# .#.#. ..#.. ..#.. ..#..", "Z": "#### ...# .##. #... ####",
-    "0": "### #.# #.# #.# ###", "1": ".#. ##. .#. .#. ###", "2": "##. ..# .#. #.. ###", "3": "##. ..# .#. ..# ##.", "4": "#.# #.# ### ..# ..#",
-    "5": "### #.. ##. ..# ##.", "6": ".## #.. ### #.# ###", "7": "### ..# .#. .#. .#.", "8": "### #.# ### #.# ###", "9": "### #.# ### ..# ##.",
-    ",": ". . . . # #", ".": ". . . . #", "!": "# # # . #", "?": "##. ..# .#. ... .#.", "'": "# # . . .", "-": "... ... ### ... ...", " ": ".. .."}.items()}
 sc = bpy.context.scene
 for o in list(sc.objects): bpy.data.objects.remove(o)
 
@@ -45,14 +41,14 @@ def part(size, bevel, flat=False):  # a box, its top at 0; or a stud, standing o
     me = o.data; me.materials.append(mat); bpy.data.objects.remove(o); return me
 
 
-STUD, BRICK, ONE = part(None, .16), part((31.8, 15.8, 9.6), .22), part((7.8, 7.8, 3.2), .3)
+STUD, ONE = part(None, .16), part((7.8, 7.8, 3.2), .3)
 PLATE, TILE = part((48, 48, 3.2), .3, True), part((32.4, 32.4, 3.2), .2, True)  # the tile's edge lies in the frame, so its middle is flat and can stretch
 parts = []
 
 
 def put(me, x, y, z, colour, shade=1, turn=0):
     o = bpy.data.objects.new("p", me); sc.collection.objects.link(o); parts.append(o)
-    o.location, o.rotation_euler.z, o.color = (x, y, z), turn, (*[min(1, c * shade) for c in linear(COLOURS[colour])], 1)
+    o.location, o.rotation_euler.z, o.color = (x, y, z), turn, (*[min(1, c * shade) for c in linear(COLOURS.get(colour, colour))], 1)
 
 
 def floor(z, colour):
@@ -81,31 +77,32 @@ def shoot(name, x, y, wide, high, px, clear=False):
 def wanted(name): return not ONLY or name in ONLY
 
 
-for colour in ("yellow", "blue", "navy", "black"):  # walls of 2x4 bricks; the tile repeats without a seam
-    if not wanted(f"bricks-{colour}"): continue
-    R = random.Random(4); floor(-9.7, colour)
-    for row in range(4):
-        for n in range(2):  # each brick a hair out of line and a shade apart, as real ones are
-            dx, dy, turn, shade = R.uniform(-.05, .05), R.uniform(-.05, .05), math.radians(R.uniform(-.15, .15)), R.uniform(.95, 1.04)
-            for tx in (-1, 0, 1):
-                for ty in (-1, 0, 1):  # the same brick in the tiles around, so light and edges match across the seam
-                    x, y = n * 32 + (row % 2) * 16 + tx * 64 + dx, row * 16 + 8 + ty * 64 + dy
-                    put(BRICK, x, y, 0, colour, shade, turn)
-                    for a in (-12, -4, 4, 12):
-                        for b in (-4, 4): put(STUD, x + a * math.cos(turn) - b * math.sin(turn), y + a * math.sin(turn) + b * math.cos(turn), 0, colour, shade)
-    shoot(f"bricks-{colour}", 0, 0, 64, 64, 12)
-if wanted("bricks-plate"):  # an empty baseplate
-    floor(0, "grey")
+for colour in ("yellow", "blue", "navy", "black", "grey"):  # the baseplate everything stands on; 8x8 studs that repeat without a seam
+    if not wanted(f"plate-{colour}"): continue
+    floor(0, colour)
     for x in range(-2, 10):
-        for y in range(-2, 10): put(STUD, x * 8 + 4, y * 8 + 4, 0, "grey")
-    shoot("bricks-plate", 0, 0, 64, 64, 12)
-for colour in ("yellow", "blue", "navy", "black", "white"):  # a 6x6 plate with a smooth middle: panels, cards and buttons, cut in nine by the CSS (pack.py drops the cells where the shadow starts)
+        for y in range(-2, 10): put(STUD, x * 8 + 4, y * 8 + 4, 0, colour)
+    shoot(f"plate-{colour}", 0, 0, 64, 64, 12)
+for colour in ("yellow",):  # a 6x6 plate with a smooth middle: the buttons, cut in nine by the CSS (pack.py drops the cells where the shadow starts)
     if not wanted(f"block-{colour}"): continue
     floor(-3.3, colour); put(PLATE, 24, 24, 0, colour); put(TILE, 24, 24, 3.2, colour)
     for x in range(6):
         for y in range(6):
             if x in (0, 5) or y in (0, 5): put(STUD, x * 8 + 4, y * 8 + 4, 0, colour)
     shoot(f"block-{colour}", 0, 0, 48, 48, 8)
+for colour in ("white", "yellow"):  # a smooth tile, for pictures and small words
+    if not wanted(f"tile-{colour}"): continue
+    floor(-3.3, colour); put(part((8, 8, 3.2), .5), 4, 4, 0, colour); shoot(f"tile-{colour}", 0, 0, 8, 8, 16)
+for name, grid in LOGOS.items():
+    if not wanted(f"logo-{name}"): continue
+    R = random.Random(3)
+    for y, line in enumerate(grid):
+        for x, colour in enumerate(line):
+            if colour:
+                s = R.uniform(.95, 1.04); X, Y = x * 8 + 4, -y * 8 - 4
+                put(ONE, X, Y, 3.2, colour, s, math.radians(R.uniform(-.6, .6))); put(STUD, X, Y, 3.2, colour, s)
+    floor(0, "black").is_shadow_catcher = True
+    shoot(f"logo-{name}", 0, -16.75 * 8, 16.75 * 8, 16.75 * 8, 2, True)
 for name, (colour, lines) in WORDS.items():
     if not wanted(f"word-{name}"): continue
     wide, R = 0, random.Random(7)
