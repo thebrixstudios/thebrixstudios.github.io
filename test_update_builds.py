@@ -10,8 +10,8 @@ def feed(*entries):
             + "".join(entries) + "</feed>").encode()
 
 saved = []
-featured = '<a href="https://www.youtube.com/shorts/BBBBBBBBBBB">featured above the cards</a>\n'  # must still get its own card
-page = featured + "<ul>\n" + MARK + '<li><a href="https://www.youtube.com/shorts/AAAAAAAAAAA">mine</a></li>\n</ul>'
+featured = '<a href="https://www.youtube.com/shorts/BBBBBBBBBBB">featured below the cards</a>\n'  # must still get its own card
+page = "<ul>\n" + MARK + '<li><a href="https://www.youtube.com/shorts/AAAAAAAAAAA">mine</a></li>\n</ul>' + featured
 f = feed(entry("CCCCCCCCCCC", "#shorts &lt;b&gt;Van &amp; co&lt;/b&gt; in 84 Pieces #lego", "2026-12-28"),
          entry("BBBBBBBBBBB", "Turtle", "2026-12-26", "watch?v="),
          entry("AAAAAAAAAAA", "Lighthouse", "2026-12-21"))

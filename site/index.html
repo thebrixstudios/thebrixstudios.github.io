@@ -12,6 +12,11 @@
 <meta property="og:url" content="https://thebrixstudios.github.io/">
 <meta property="og:image" content="https://thebrixstudios.github.io/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://thebrixstudios.github.io/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Organization", "name": "Brix Studios", "url": "https://thebrixstudios.github.io/", "logo": "https://thebrixstudios.github.io/media/icon-180.png",
+ "sameAs": ["https://www.youtube.com/@thebrixstudios", "https://www.instagram.com/thebrixstudios/", "https://www.tiktok.com/@thebrixstudios", "https://www.facebook.com/thebrixstudios"]}
+</script>
 <link rel="icon" href="media/icon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <link rel="preload" href="fonts/IBMPlexSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -62,10 +67,18 @@ h1 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem); }
 .follow-title { font-size: 1.1875rem; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; }
 .follow-title img { width: 48px; }
 
-/* Latest build: the page goes dark with the video */
+/* Featured build: the page goes dark with the video */
 .latest { background: var(--sea); color: #fff; }
 .latest .inner { display: grid; gap: 40px clamp(40px, 7vw, 104px); align-items: center; }
-.latest video { width: 100%; max-width: 400px; aspect-ratio: 9 / 16; margin-inline: auto; background: var(--sea); border-radius: 20px; }
+.film { position: relative; width: 100%; max-width: 400px; margin-inline: auto; }
+.film video { width: 100%; aspect-ratio: 9 / 16; background: var(--sea); border-radius: 20px; }
+.film button { /* covers the silent preview, so a tap anywhere on it plays the film */
+  position: absolute; inset: 0; width: 100%; padding: 0 0 28px; display: grid; place-items: end center;
+  border: 0; border-radius: 20px; background: none; color: #000; font: 700 1.0625rem/1 Plex, system-ui, sans-serif; cursor: pointer;
+}
+.film button[hidden] { display: none; }
+.film span { background: var(--wall); padding: 18px 26px; border-radius: 14px; }
+.film button:hover span { background: #fff; }
 .latest p { margin-top: 20px; }
 .steps { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 520px; }
 .steps[hidden] { display: none; }
@@ -84,12 +97,18 @@ h1 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem); }
   background-size: 96px 96px; background-position: center top;
 }
 .builds h2 { margin-bottom: 40px; }
-.prints { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 32px; }
-.print { background: var(--paper); color: #000; padding: 12px 12px 18px; display: flex; flex-direction: column; }
+.prints { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 32px; }
+.print { background: var(--paper); color: #000; padding: 12px 12px 18px; display: flex; flex-direction: column; position: relative; }
 .print img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.print h3 { font-size: 1.25rem; margin: 18px 6px 0; }
+.print h3 { font-size: 1.25rem; margin: 18px 6px 0; overflow-wrap: anywhere; }
+.print:nth-child(n+8):not(:last-child) { display: none; } /* the newest seven, then the empty baseplate */
+.all { display: inline-block; margin-top: 32px; padding-block: 8px; font-weight: 700; }
 .print p { margin: 4px 6px 0; }
 .print a { display: inline-block; margin: 8px 6px 0; padding-block: 6px; font-weight: 700; align-self: start; }
+.print a::after { content: ""; position: absolute; inset: 0; } /* the whole card opens the link */
+.print:hover a { color: var(--red); }
+.print a:focus-visible { outline: 0; }
+.print a:focus-visible::after { outline: 4px solid var(--wall); outline-offset: 3px; }
 /* An empty baseplate, waiting for the next build */
 .plate {
   width: 100%; aspect-ratio: 4 / 5; background-color: #6c6e68;
@@ -112,7 +131,12 @@ footer .follow a:focus-visible { outline-color: #fff; }
 footer p { max-width: 46em; }
 footer p + p { margin-top: 14px; }
 
-@media (max-width: 640px) { .desk img { height: auto; } }
+@media (max-width: 640px) {
+  .desk img { height: auto; }
+  .prints { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .print { padding: 8px 8px 12px; font-size: .9375rem; line-height: 1.45; }
+  .print h3 { font-size: 1.0625rem; margin-top: 12px; }
+}
 @media (min-width: 860px) {
   .intro .inner { grid-template-columns: 1fr 360px; align-items: end; }
   .sign-off { grid-template-columns: 1fr 360px; }
@@ -151,11 +175,38 @@ footer p + p { margin-top: 14px; }
     </div>
   </section>
 
-  <!-- FEATURED BUILD, changed by hand. For another video change src, poster, aria-label, the words, the four step pictures and data-at times (seconds), and the YouTube link. -->
+  <section class="band builds" aria-labelledby="builds-title">
+    <div class="inner">
+      <h2 id="builds-title">Newest builds</h2>
+      <ul class="prints">
+        <!-- update_builds.py adds a card for each new YouTube upload under the next line. You can reword a card; it is never changed again. -->
+<!-- NEW UPLOADS GO HERE -->
+        <li class="print">
+          <img src="media/build-lighthouse.webp" alt="The finished red and white brick lighthouse on a blue cutting mat, with a small boat beside it" width="864" height="1080" loading="lazy">
+          <h3>Lighthouse</h3>
+          <p>55 pieces. Its lamp lights up at night.</p>
+          <a href="https://www.youtube.com/shorts/hSWjYJ17SdE" aria-label="Watch on YouTube: Lighthouse">Watch on YouTube</a>
+        </li>
+        <!-- Keep this one last. -->
+        <li class="print">
+          <div class="plate"></div>
+          <h3>The next build goes here</h3>
+          <p>Follow Brix Studios to see what it turns into.</p>
+          <a href="#follow-title">Choose where to follow</a>
+        </li>
+      </ul>
+      <a class="all" href="https://www.youtube.com/@thebrixstudios/shorts">See every build on YouTube</a>
+    </div>
+  </section>
+
+  <!-- FEATURED BUILD, changed by hand. For another video change src, data-preview, poster, aria-label, the words, the four step pictures and data-at times (seconds), and the YouTube link. -->
   <section class="band latest" aria-labelledby="latest-title">
     <div class="inner">
-      <video id="film" controls playsinline loop preload="none" poster="media/lighthouse-poster.webp" src="media/lighthouse.mp4" width="720" height="1280"
+      <div class="film">
+      <video id="film" controls playsinline loop preload="none" poster="media/lighthouse-poster.webp" src="media/lighthouse.mp4" data-preview="media/lighthouse-preview.mp4" width="720" height="1280"
         aria-label="The lighthouse build, 39 seconds. No speech, only brick clicks and music."></video>
+      <button type="button" id="play" hidden><span>Play with sound</span></button>
+      </div>
       <div>
         <h2 id="latest-title">55 pieces, one lighthouse, and the light comes on at night</h2>
         <p>It starts as an empty cutting mat. The rocks go down first, then the striped tower, the lamp and the roof. Then the sun sets.</p>
@@ -167,29 +218,6 @@ footer p + p { margin-top: 14px; }
         </ul>
         <a class="out" href="https://www.youtube.com/shorts/hSWjYJ17SdE">Watch it on YouTube</a>
       </div>
-    </div>
-  </section>
-
-  <section class="band builds" aria-labelledby="builds-title">
-    <div class="inner">
-      <h2 id="builds-title">Every build so far</h2>
-      <ul class="prints">
-        <!-- update_builds.py adds a card for each new YouTube upload under the next line. You can reword a card; it is never changed again. -->
-<!-- NEW UPLOADS GO HERE -->
-        <li class="print">
-          <img src="media/build-lighthouse.webp" alt="The finished red and white brick lighthouse on a blue cutting mat, with a small boat beside it" width="864" height="1080" loading="lazy">
-          <h3>Lighthouse</h3>
-          <p>55 pieces. Its lamp lights up at night.</p>
-          <a href="https://www.youtube.com/shorts/hSWjYJ17SdE" aria-label="Watch the lighthouse on YouTube">Watch on YouTube</a>
-        </li>
-        <!-- Keep this one last. -->
-        <li class="print">
-          <div class="plate"></div>
-          <h3>The next build goes here</h3>
-          <p>Follow Brix Studios to see what it turns into.</p>
-          <a href="#follow-title">Choose where to follow</a>
-        </li>
-      </ul>
     </div>
   </section>
 
@@ -226,16 +254,39 @@ footer p + p { margin-top: 14px; }
 </footer>
 
 <script>
-const film = document.getElementById("film");
+const film = document.getElementById("film"), play = document.getElementById("play");
 const steps = [...document.querySelectorAll(".steps button")];
 document.querySelector(".steps").hidden = false; // the buttons need this script, so they only show with it
-for (const b of steps) b.addEventListener("click", () => {
-  const jump = () => { film.currentTime = Number(b.dataset.at); };
+
+// Until someone plays the film, a silent clip under 5 seconds runs once when it scrolls into view.
+const full = film.src;
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+  film.src = film.dataset.preview;
+  film.muted = true;
+  film.loop = film.controls = play.hidden = false;
+  new IntersectionObserver(([e], seen) => {
+    if (!e.isIntersecting) return;
+    seen.disconnect();
+    if (!play.hidden) film.play().catch(() => {}); // refused, for example to save battery: the picture and button stay
+  }, { threshold: .3 }).observe(film);
+}
+function start(at) {
+  if (!play.hidden) {
+    film.src = full;
+    film.muted = false;
+    film.loop = film.controls = play.hidden = true;
+  }
+  const jump = () => { film.currentTime = at; };
   if (film.readyState) jump(); else film.addEventListener("loadedmetadata", jump, { once: true });
-  film.scrollIntoView({ block: "nearest", behavior: "instant" }); // on phones the buttons sit below the video
   film.play().catch(() => {}); // a browser may refuse to start it; the controls still work
+}
+play.addEventListener("click", () => { start(0); film.focus({ preventScroll: true }); }); // the button is gone, so the keyboard moves to the film
+for (const b of steps) b.addEventListener("click", () => {
+  start(Number(b.dataset.at));
+  film.scrollIntoView({ block: "nearest", behavior: "instant" }); // on phones the buttons sit below the video
 });
 film.addEventListener("timeupdate", () => {
+  if (!play.hidden) return; // the preview has its own times
   const now = steps.findLast(b => film.currentTime >= Number(b.dataset.at));
   for (const b of steps) b.setAttribute("aria-current", b === now);
 });

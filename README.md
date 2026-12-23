@@ -7,13 +7,13 @@ Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube
 - The same videos go to every app, so only YouTube is read. Instagram needs a developer app with keys that expire.
 - You can reword a card. It is never changed again.
 - A video deleted from YouTube keeps its card: remove its `<li>` from `site/index.html` yourself.
-- The feed lists only the latest 15 uploads. Older cards stay.
+- The page shows the newest seven cards. Older ones stay in `site/index.html`, hidden, and the link under them leads to every Short on YouTube.
 - If YouTube can't be read, the site stays up, GitHub reports a failed run, and the next run tries again.
 - GitHub switches the schedule off after 60 days without changes in the project. Switch it back on under Actions.
 
 ## Where it lives
 https://thebrixstudios.github.io, published from this project's `main` branch. Every change to `main` goes live by itself.
-If the address ever changes, change it in the two `og:` lines at the top of `site/index.html` too.
+If the address ever changes, change it everywhere at the top of `site/index.html` too.
 
 GitHub Pages isn't for online shops. If the site starts selling, move `site/` to a host such as Netlify. Don't use Cloudflare Pages: it can't send part of a file, which iPhones usually need to play video (checked 23 Dec 2026).
 
@@ -23,6 +23,7 @@ Edit on GitHub with the pencil, not the copy on your PC. GitHub's copy gains new
 ## Change the featured video
 Upload the new video and pictures to `site/media` on GitHub. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 240 x 240.
 Web copy of a video (needs ffmpeg): `ffmpeg -i FINAL.mp4 -vf scale=720:1280 -c:v libx264 -crf 25 -g 60 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart site/media/NAME.mp4`
+Silent preview, which plays once by itself: keep it under 5 seconds, with no flashes: `ffmpeg -ss START -t 4.4 -i FINAL.mp4 -an -vf scale=720:1280,fps=30 -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart site/media/NAME-preview.mp4`
 
 A real LEGO set needs its set number and credit, and the footer's "original design" line must stay true.
 

@@ -41,7 +41,7 @@ def add_new(page, feed, save_cover):
     if page.count(MARK) != 1:
         raise ValueError("site/index.html must contain the NEW UPLOADS GO HERE line once")
     for v in reversed(list(uploads(feed))):  # oldest first, so the newest ends on top
-        if v[0] not in page.split(MARK)[1]:  # cards you wrote or edited are never touched; the featured video sits above the line
+        if v[0] not in page.split(MARK)[1].split("</ul>")[0]:  # look only in the list of cards: the featured video links to YouTube too
             save_cover(v[0])
             page = page.replace(MARK, MARK + card(*v))
     return page
