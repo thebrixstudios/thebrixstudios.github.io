@@ -1,5 +1,5 @@
 """Adds new YouTube uploads to site/index.html as cards. Run: python update_builds.py"""
-import datetime, html, pathlib, re, urllib.error, urllib.request
+import datetime, html, http.client, pathlib, re, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 
 CHANNEL = "UCAF_Dh1LaCldSQdZeDb5ueg"  # youtube.com/@thebrixstudios
@@ -11,6 +11,18 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 def get(url):
     with urllib.request.urlopen(url, timeout=30) as r:
         return r.read()
+
+
+def read_feed(waits=(10, 30, 60)):
+    """YouTube's feed fails now and then, also with a 404, and works again a moment later."""
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}"
+    for wait in waits:
+        try:
+            return get(url)
+        except (OSError, http.client.HTTPException) as e:  # no answer, an error page, or cut off halfway
+            print(f"::warning::YouTube's feed: {e}. Trying again in {wait} seconds.")  # GitHub shows this on the run's page
+            time.sleep(wait)
+    return get(url)
 
 
 def uploads(feed):
@@ -61,7 +73,7 @@ def save_cover(vid):
 if __name__ == "__main__":
     index = SITE / "index.html"
     old = index.read_text(encoding="utf-8")
-    new = add_new(old, get(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}"), save_cover)
+    new = add_new(old, read_feed(), save_cover)
     if new != old:
         index.write_text(new, encoding="utf-8", newline="\n")
     print("Added new uploads." if new != old else "Nothing new.")

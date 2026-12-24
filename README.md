@@ -8,7 +8,7 @@ Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube
 - You can reword a card. It is never changed again.
 - A video deleted from YouTube keeps its card: remove its `<li>` from `site/index.html` yourself.
 - The page shows up to seven cards: three on phones, five on tablets. Older ones stay in `site/index.html`, hidden, and the link under them leads to every Short on YouTube.
-- If YouTube can't be read, the site stays up, GitHub reports a failed run, and the next run tries again.
+- If YouTube can't be read after four tries, the site stays up, GitHub reports a failed run, and the next run tries again.
 - GitHub switches the schedule off after 60 days without changes in the project. Switch it back on under Actions.
 
 ## Where it lives
@@ -45,6 +45,8 @@ The plates, tiles, buttons, headings and logos are rendered by `art/bricks.py`. 
 4. In `site/index.html`, change the picture's `alt`, `width` and `height` to match, and the `width` and `height` of its phone `<source>`. Then set its `--w` in the CSS, once for phones and once for wide screens: the width divided by 16, without the last 3/4.
 
 The letters live in `art/letters.py`. Card titles, labels and buttons use them as a font, `site/fonts/bricks.woff`, so new video titles are built from bricks by themselves; after changing a letter, run `python art/brickfont.py` (needs fonttools). Longer text is printed on tiles: wrap it in `<span class="tile">`. An emoji in a title shows as an ordinary emoji.
+
+The row of BRIX studs under the footer, `site/media/stud-row.avif`, is the brand's own raised stud, coloured to the page's yellow (#f6c23b).
 
 The four social logos and the "Coming soon" question mark are brick mosaics drawn in `art/logos.py`, one letter for each brick.
 

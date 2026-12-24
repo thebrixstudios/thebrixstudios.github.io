@@ -1,5 +1,6 @@
 """Run: python test_update_builds.py"""
-import re
+import contextlib, io, re, urllib.error
+import update_builds
 from update_builds import MARK, SITE, add_new
 
 def entry(vid, title, day, kind="shorts/"):
@@ -27,6 +28,27 @@ try:
     add_new("no marker", f, saved.append); raise SystemExit("missing marker was accepted")
 except ValueError:
     pass
+
+tries = []
+def shaky(url):  # fails twice, then works
+    tries.append(url)
+    if len(tries) < 3:
+        raise urllib.error.HTTPError(url, 503, "Service Unavailable", None, None)
+    return b"feed"
+def down(url):
+    tries.append(url)
+    raise urllib.error.URLError("no answer")
+real, update_builds.get = update_builds.get, shaky
+with contextlib.redirect_stdout(io.StringIO()):  # its warnings would show on every run's page
+    assert update_builds.read_feed(waits=(0, 0, 0)) == b"feed" and len(tries) == 3
+tries, update_builds.get = [], down
+try:
+    with contextlib.redirect_stdout(io.StringIO()):
+        update_builds.read_feed(waits=(0, 0, 0))
+    raise SystemExit("a dead feed was accepted")
+except urllib.error.URLError:
+    assert len(tries) == 4  # it gives up, so GitHub reports the run
+update_builds.get = real
 
 for name in ("index.html", "404.html"):  # every picture, video and font the pages name must exist
     for path in re.findall(r"/?((?:media|fonts)/[\w.-]+)", (SITE / name).read_text(encoding="utf-8")):
