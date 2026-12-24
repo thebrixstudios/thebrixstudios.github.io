@@ -71,7 +71,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
 #follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 47; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 40; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
 /* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
@@ -159,7 +159,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .latest p, .jump { margin-top: calc(3 * var(--u)); }
 .jump h3 { font-size: var(--small); }
 .steps { margin-top: calc(2 * var(--u)); display: grid; grid-template-columns: repeat(var(--across, 2), calc(var(--step, 24) * var(--u))); gap: calc(2 * var(--u)); }
-.steps button { display: block; width: 100%; padding: 0; border-style: none; color: #000; font: inherit; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; cursor: pointer; }
+.steps button { display: block; width: 100%; padding: 0; border-style: none; color: #000; font: inherit; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; overflow-wrap: anywhere; cursor: pointer; }
 .steps img { width: 100%; height: calc(var(--step, 24) * var(--u)); object-fit: cover; }
 .steps button:hover, .steps [aria-current="true"] { outline: 4px solid var(--wall); }
 .steps button:focus-visible { outline: 4px solid #fff; }
@@ -208,7 +208,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 73; } #about-title { --w: 100; }
+  #latest-title { --w: 57; } #about-title { --w: 100; }
   .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
   .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
   .actions .btn { --b: 32; padding-inline: var(--u); }
@@ -293,10 +293,10 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
         <!-- update_builds.py adds a card for each new YouTube upload under the next line. You can reword a card; it is never changed again. -->
 <!-- NEW UPLOADS GO HERE -->
         <li class="print">
-          <img src="media/yt--Q0oYhaMV-Y.jpg" alt="" loading="lazy">
-          <h3>A LEGO Christmas Tree in 69 Pieces</h3>
-          <p>24 December 2026</p>
-          <a href="https://www.youtube.com/shorts/-Q0oYhaMV-Y" aria-label="Watch on YouTube: A LEGO Christmas Tree in 69 Pieces">Watch on YouTube</a>
+          <img src="media/yt--Q0oYhaMV-Y.jpg" alt="The finished brick Christmas tree in the snow at night, with a clear red brick on top and two small presents beside it" width="800" height="987" loading="lazy">
+          <h3>Christmas tree</h3>
+          <p>69 pieces. In the video, the last one comes by van.</p>
+          <a href="https://www.youtube.com/shorts/-Q0oYhaMV-Y" aria-label="Watch on YouTube: Christmas tree">Watch on YouTube</a>
           <a class="more" href="/builds/christmas-tree/">Free instructions</a>
         </li>
         <li class="print">
@@ -319,26 +319,26 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   </section>
 
   <!-- FEATURED BUILD, changed by hand. For another video change src, data-preview, poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures and data-at times (seconds), and the YouTube link. -->
-  <section class="band latest" aria-label="The lighthouse">
+  <section class="band latest" aria-label="The Christmas tree">
     <div class="inner">
       <div class="film">
-      <video id="film" controls playsinline loop preload="none" poster="media/lighthouse-poster.webp" src="media/lighthouse.mp4" data-preview="media/lighthouse-preview.mp4" width="720" height="1280"
-        aria-label="The lighthouse build, 39 seconds. No speech, only brick clicks and music."></video>
+      <video id="film" controls playsinline loop preload="none" poster="media/christmas-tree-poster.webp" src="media/christmas-tree.mp4" data-preview="media/christmas-tree-preview.mp4" width="720" height="1280"
+        aria-label="The Christmas tree build, 19 seconds. No speech, only brick clicks and music."></video>
       <button type="button" id="play" hidden><span>Play with sound</span></button>
       </div>
       <div class="story">
-        <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="764" height="732"><img class="word" src="media/word-latest.avif" alt="55 pieces, one lighthouse, and the light comes on at night" width="1180" height="476"></picture></h2>
-        <p><span class="tile">It starts with loose bricks on a cutting mat. The rocks go down first, then the striped tower, the lamp and the roof. Then the sun sets. There's no talking, so it works with the sound off.</span></p>
+        <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="652" height="732"><img class="word" src="media/word-latest.avif" alt="69 pieces, one tree, and the last piece comes by van" width="924" height="476"></picture></h2>
+        <p><span class="tile">A white van sets off with one red brick on its roof. Meanwhile the tree goes up, layer by layer. Then the van brings the top piece. No talking, so it works with the sound off.</span></p>
         <div class="jump" hidden>
           <h3>Jump to a step</h3>
           <ol class="steps">
-            <li><button type="button" data-at="2"><img src="media/step-base.avif" alt="" width="480" height="480">1 Rocks</button></li>
-            <li><button type="button" data-at="16"><img src="media/step-tower.avif" alt="" width="480" height="480">2 Tower</button></li>
-            <li><button type="button" data-at="22"><img src="media/step-lamp.avif" alt="" width="480" height="480">3 Lamp</button></li>
-            <li><button type="button" data-at="30"><img src="media/step-light.avif" alt="" width="480" height="480">4 Light</button></li>
+            <li><button type="button" data-at="0"><img src="media/step-van.avif" alt="" width="480" height="480">1 Van</button></li>
+            <li><button type="button" data-at="1.7"><img src="media/step-branches.avif" alt="" width="480" height="480">2 Tree</button></li>
+            <li><button type="button" data-at="10"><img src="media/step-baubles.avif" alt="" width="480" height="480">3 Baubles</button></li>
+            <li><button type="button" data-at="14"><img src="media/step-top.avif" alt="" width="480" height="480">4 Top</button></li>
           </ol>
         </div>
-        <a class="out btn" href="https://www.youtube.com/shorts/hSWjYJ17SdE">Watch it on YouTube</a>
+        <a class="out btn" href="https://www.youtube.com/shorts/-Q0oYhaMV-Y">Watch it on YouTube</a>
       </div>
     </div>
   </section>
@@ -380,7 +380,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
       </ul>
     </nav>
     <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
-    <p><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse is an original design, not an official set. This page has no cookies, trackers or sign-up forms.</span></p>
+    <p><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse and the Christmas tree are original designs, not official sets. This page has no cookies, trackers or sign-up forms.</span></p>
     <p><span class="tile">Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</span></p>
     <a class="top" href="#top">Back to top</a>
   </div>
