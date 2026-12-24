@@ -1,6 +1,6 @@
 # Brix Studios website
 
-One page. Everything the public sees is in `site/`. New YouTube uploads add themselves.
+A home page, and a page with free building instructions for each build in `site/builds/`. Everything the public sees is in `site/`. New YouTube uploads add themselves to the home page.
 
 ## How new videos appear
 Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube feed, adds a card with the cover, title and date for each new upload, and publishes the page. GitHub may start a run late.
@@ -18,7 +18,8 @@ If the address ever changes, change it at the top of `site/index.html`, in `site
 GitHub Pages isn't for online shops. If the site starts selling, move `site/` to a host such as Netlify. Don't use Cloudflare Pages: it can't send part of a file, which iPhones usually need to play video (checked 23 Dec 2026).
 
 ## Change something later
-Edit on GitHub with the pencil, not the copy on your PC. GitHub's copy gains new cards by itself, so uploading an old copy would delete them.
+GitHub's copy gains new cards by itself. Before changing the copy on the PC, run `git pull --rebase --autostash`, so an old copy never replaces them.
+The build pages are written by a tool in the video project. Don't edit them by hand: the next run overwrites them.
 
 ## Change the featured video
 Upload the new video and pictures to `site/media` on GitHub. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480.
