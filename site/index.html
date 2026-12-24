@@ -134,7 +134,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .about .print > * { margin-inline: 0; }
 .about li + li::before { content: ""; position: absolute; top: calc((var(--pic) / 2 - 1) * var(--u)); left: calc(-1.5 * var(--u)); width: var(--u); height: calc(2 * var(--u)); background: #000; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .plate { --pic: 36; display: grid; place-items: center; background: #6c6e68 url(media/plate-grey.avif) 0 0 / calc(8 * var(--u)); } /* the coming build */
-.plate img { width: calc(24.75 * var(--u)); }
+.plate img { width: calc(24.75 * var(--u)); translate: calc(.375 * var(--u)) calc(.375 * var(--u)); } /* half of the shadow's 3/4 stud, so the bricks stand on the studs */
 
 @media (max-width: 639.98px) { /* phones: the picture beside the words, so the three steps read as one list */
   .about .print { display: grid; grid-template: auto 1fr / calc(16 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); min-height: calc(23 * var(--u)); } /* 23 studs show the whole lighthouse */
@@ -215,7 +215,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .intro nav { grid-column: 1 / -1; margin-top: calc(3 * var(--u)); }
   .follow { --w: 11; }
   .prints, .builds .prints { --cards: 4; --card: 32; --pic: 40; --gap: 2; --label: var(--small); }
-  .builds .prints:has(> :last-child:nth-child(3)) { --cards: 3; --card: 42; --pic: 52; --gap: 4; }
+  .builds .prints:has(> :last-child:is(:nth-child(3), :nth-child(5), :nth-child(6))) { --cards: 3; --card: 42; --pic: 52; --gap: 4; } /* five or six: two rows of three, so the last card doesn't stand alone */
   .about .prints { --cards: 3; --card: 42; --pic: 42; }
   @supports selector(&) { /* browsers that cannot nest rules keep the tablet cards */
     .builds .prints:has(> :last-child:nth-child(2)) { /* two cards: the picture on the left, the words on the right */
