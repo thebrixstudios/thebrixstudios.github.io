@@ -66,6 +66,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
+#follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
 h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 47; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
@@ -284,7 +285,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
         <li class="print">
           <img src="media/build-lighthouse.webp" alt="The finished red and white brick lighthouse on a blue cutting mat, with a small boat beside it" width="864" height="1080" loading="lazy">
           <h3>Lighthouse</h3>
-          <p>55 pieces. Its lamp lights up at night.</p>
+          <p>55 pieces. In the video, its lamp lights up at night.</p>
           <a href="https://www.youtube.com/shorts/hSWjYJ17SdE" aria-label="Watch on YouTube: Lighthouse">Watch on YouTube</a>
           <a class="more" href="/builds/lighthouse/">Free instructions</a>
         </li>
