@@ -1,5 +1,5 @@
 """Run: python test_update_builds.py"""
-import contextlib, io, re, urllib.error
+import contextlib, io, pathlib, re, tempfile, urllib.error
 import update_builds
 from update_builds import MARK, SITE, add_new
 
@@ -47,8 +47,30 @@ try:
         update_builds.read_feed(waits=(0, 0, 0))
     raise SystemExit("a dead feed was accepted")
 except urllib.error.URLError:
-    assert len(tries) == 4  # it gives up, so GitHub reports the run
-update_builds.get = real
+    assert len(tries) == 4  # it gives up, and main() makes that a warning
+
+wait, update_builds.time.sleep = update_builds.time.sleep, lambda seconds: None
+for trouble in (down,                                                       # no feed
+                lambda url: b"<html>sorry",                                 # a page instead of the feed
+                lambda url: feed(),                                         # a feed without videos
+                lambda url: feed(entry("ZZZZZZZZZZZ", "New", "2026-12-30")) if "feeds" in url else b"",  # an empty cover
+                lambda url: feed(entry("ZZZZZZZZZZZ", "New", "2026-12-30")) if "feeds" in url else down(url)):  # no cover
+    update_builds.get = trouble
+    before = {p: p.stat().st_mtime_ns for p in SITE.rglob("*")}
+    with contextlib.redirect_stdout(io.StringIO()) as said:
+        update_builds.main()  # YouTube's trouble doesn't fail the run
+    assert "::warning::YouTube could not be read" in said.getvalue()
+    assert before == {p: p.stat().st_mtime_ns for p in SITE.rglob("*")}     # and changes nothing in the site
+with tempfile.TemporaryDirectory() as d:                                    # and when all goes well, page and cover are written
+    update_builds.SITE = pathlib.Path(d)
+    (update_builds.SITE / "media").mkdir()
+    (update_builds.SITE / "index.html").write_text(page, encoding="utf-8")
+    update_builds.get = lambda url: feed(entry("ZZZZZZZZZZZ", "New", "2026-12-30")) if "feeds" in url else b"cover"
+    with contextlib.redirect_stdout(io.StringIO()):
+        update_builds.main()
+    assert "yt-ZZZZZZZZZZZ.jpg" in (update_builds.SITE / "index.html").read_text(encoding="utf-8")
+    assert (update_builds.SITE / "media/yt-ZZZZZZZZZZZ.jpg").read_bytes() == b"cover"
+update_builds.get, update_builds.time.sleep, update_builds.SITE = real, wait, SITE
 
 for name in ("index.html", "404.html"):  # every picture, video and font the pages name must exist
     for path in re.findall(r"/?((?:media|fonts)/[\w.-]+)", (SITE / name).read_text(encoding="utf-8")):
