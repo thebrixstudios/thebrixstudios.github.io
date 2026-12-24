@@ -23,8 +23,9 @@ jobs:
         with:
           ref: main # a re-run would otherwise use the old page
       - run: python3 test_update_builds.py
+      - run: python3 test_check_site.py
       - id: update
-        continue-on-error: true # a failed update must not stop your own changes going live
+        continue-on-error: true # a failed update must not stop your own changes going live; YouTube not answering is only a warning
         run: |
           python3 update_builds.py
           git add site
@@ -34,6 +35,7 @@ jobs:
             git commit -m "Add new YouTube uploads"
             git push
           fi
+      - run: python3 check_site.py # a broken page stops here, and the site stays as it was
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -47,4 +49,4 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - if: steps.update.outcome == 'failure'
-        run: echo "Adding new videos failed. See the update step above for why. The site is still up and the next run tries again." && exit 1
+        run: echo "New videos could not be added or saved, and YouTube did answer. See the update step above for why. The site itself was published." && exit 1

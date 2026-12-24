@@ -8,12 +8,21 @@ Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube
 - You can reword a card. It is never changed again.
 - A video deleted from YouTube keeps its card: remove its `<li>` from `site/index.html` yourself.
 - The page shows up to seven cards: three on phones, five on tablets. Older ones stay in `site/index.html`, hidden, and the link under them leads to every Short on YouTube.
-- If YouTube can't be read after four tries, the site stays up, GitHub reports a failed run, and the next run tries again.
+- If YouTube can't be read after four tries, the run shows a warning and stays green, the site is published as it is, and the next run tries again. So a red run needs a look: a test, the page check, the update itself or GitHub's publishing failed.
+- If that warning comes back at every run for days, new videos have to be added by hand, and the channel's number in `update_builds.py` may be wrong.
 - GitHub switches the schedule off after 60 days without changes in the project. Switch it back on under Actions.
+
+## The page check
+Before every publication GitHub runs `check_site.py` on everything in `site/`. If it finds a mistake, nothing is published, the site stays as it was, and the run's page names the mistake.
+- Every page: a language, its own title, one main heading, words in every link, button and heading, an `alt` on every picture (empty if it is decoration), no `id` used twice.
+- Every page but `404.html` also: its own description and its right address in `canonical`.
+- `site/sitemap.xml` names every public page once, and no other. Not public are `404.html` and a page that says `noindex`, as a build page does until its video is out.
+- Every link, picture, video, font and PDF inside the site exists, with the same capital letters, and isn't empty.
+- Links to other sites are not tried: their trouble must not stop us.
 
 ## Where it lives
 https://thebrixstudios.com, published from this project's `main` branch. The domain is registered at Spaceship, where its DNS points to GitHub, and it is set under Settings > Pages; the old address, thebrixstudios.github.io, forwards to it. Every change to `main` goes live by itself.
-If the address ever changes, change it at the top of `site/index.html`, in `site/robots.txt` and in `site/sitemap.xml` too.
+If the address ever changes, change it at the top of `site/index.html`, in `site/robots.txt`, in `site/sitemap.xml` and at the top of `check_site.py` too.
 
 GitHub Pages isn't for online shops. If the site starts selling, move `site/` to a host such as Netlify. Don't use Cloudflare Pages: it can't send part of a file, which iPhones usually need to play video (checked 23 Dec 2026).
 
@@ -31,7 +40,8 @@ A real LEGO set needs its set number and credit, and the footer's "original desi
 ## Commands
 - See the page: open `site/index.html` in a browser
 - Look for new uploads now: on GitHub, Actions, Website, "Run workflow"
-- Test: `python test_update_builds.py`
+- Check the pages: `python check_site.py`
+- Test the two scripts: `python test_update_builds.py` and `python test_check_site.py`
 
 ## The bricks
 

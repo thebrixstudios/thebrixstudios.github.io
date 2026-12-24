@@ -28,7 +28,7 @@ def read_feed(waits=(10, 30, 60)):
 def uploads(feed):
     """Newest first: (id, title, date, link)."""
     for e in ET.fromstring(feed).findall("a:entry", NS):
-        vid = e.findtext("yt:videoId", namespaces=NS)
+        vid = e.findtext("yt:videoId", "", NS)
         if not re.fullmatch(r"[\w-]{11}", vid):
             raise ValueError(f"odd video id: {vid!r}")
         raw = e.findtext("a:title", namespaces=NS)
@@ -59,21 +59,35 @@ def add_new(page, feed, save_cover):
     return page
 
 
-def save_cover(vid):
+def cover(vid):
     for name in ("oardefault", "maxresdefault", "hqdefault"):  # upright Short cover first, then wide ones
         try:
-            (SITE / f"media/yt-{vid}.jpg").write_bytes(get(f"https://i.ytimg.com/vi/{vid}/{name}.jpg"))
-            return
+            if picture := get(f"https://i.ytimg.com/vi/{vid}/{name}.jpg"):
+                return picture
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
-    raise RuntimeError(f"no cover picture for {vid}")
+    raise OSError(f"no cover picture for {vid}")
 
 
-if __name__ == "__main__":
+def main():
     index = SITE / "index.html"
     old = index.read_text(encoding="utf-8")
-    new = add_new(old, read_feed(), save_cover)
+    covers = {}
+    try:
+        feed = read_feed()
+        if b"<entry>" not in feed:
+            raise OSError("its feed has no videos in it")  # the channel has some
+        new = add_new(old, feed, lambda vid: covers.update({vid: cover(vid)}))
+    except (OSError, http.client.HTTPException, ET.ParseError) as e:  # YouTube's trouble, not ours: nothing is changed and the run stays green
+        print(f"::warning::YouTube could not be read, so no new videos were added: {e}. The next run tries again.")
+        return
+    for vid, picture in covers.items():
+        (SITE / f"media/yt-{vid}.jpg").write_bytes(picture)
     if new != old:
         index.write_text(new, encoding="utf-8", newline="\n")
     print("Added new uploads." if new != old else "Nothing new.")
+
+
+if __name__ == "__main__":
+    main()
