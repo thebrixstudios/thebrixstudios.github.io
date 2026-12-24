@@ -115,8 +115,11 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .print a { --b: calc(var(--card) - 4); margin-top: auto; padding-inline: var(--u); font-size: var(--label, var(--small)); }
 .print a::before { content: ""; position: absolute; inset: 0; } /* the whole card opens the link */
 .builds .print:hover { filter: brightness(1.05); } /* on the card: a filter on the link would shrink its click area */
+.print .more { position: relative; background: var(--mat); color: #fff; border-image-source: url(media/block-blue.avif); margin-top: 0; } /* a second button on the card: the building instructions */
+.print .more::before { content: none; }
 .print a:focus-visible { outline: 0; }
 .print a:focus-visible::before { outline: 4px solid var(--wall); outline-offset: 3px; }
+.print .more:focus-visible { outline: 4px solid #000; outline-offset: 2px; }
 .builds .print:nth-child(n+4):not(:last-child) { display: none; } /* phones: the newest three, then the coming one */
 .builds .prints { --pic: 60; }
 .about .prints { /* one instruction sheet, with an arrow from each step to the next */
@@ -210,6 +213,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
     .builds .prints:has(> :last-child:nth-child(2)) { /* two cards: the picture on the left, the words on the right */
       --card: 66; --pic: 40;
       & .print { display: grid; grid-template: 1fr auto auto 1fr / calc(34 * var(--u)) 1fr; padding: 0; }
+      &:has(.more) .print { grid-template-rows: 1fr auto auto calc(7 * var(--u)) 1fr; } /* a place for the second button on both cards, so titles and buttons stay in line */
       & .print > * { grid-column: 2; }
       & .print > :first-child { grid-area: 1 / 1 / -1; margin: 0; }
       & h3 { align-self: end; font-size: 1.75rem; }
@@ -282,6 +286,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
           <h3>Lighthouse</h3>
           <p>55 pieces. Its lamp lights up at night.</p>
           <a href="https://www.youtube.com/shorts/hSWjYJ17SdE" aria-label="Watch on YouTube: Lighthouse">Watch on YouTube</a>
+          <a class="more" href="/builds/lighthouse/">Free instructions</a>
         </li>
         <!-- Keep this one last. -->
         <li class="print">
