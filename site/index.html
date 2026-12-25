@@ -177,7 +177,8 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 .sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: cover; }
 .links { display: flex; flex-wrap: wrap; padding: var(--u); color: #000; font-size: var(--small); }
 .links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
-.links a { display: block; padding: calc(1.5 * var(--u)) var(--u); text-decoration: none; }
+.links a { display: flex; align-items: center; gap: var(--u); padding: calc(1.5 * var(--u)) var(--u); text-decoration: none; }
+.links img { width: calc(5 * var(--u)); }
 .links a:hover { text-decoration: underline; }
 .top { justify-self: start; padding: .75rem 0; font-size: var(--small); }
 
@@ -245,6 +246,8 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .all { --b: 48; }
   footer .inner { grid-template-columns: repeat(2, 1fr); gap: calc(4 * var(--u)); }
   footer .flat { grid-area: 1 / 2; align-self: start; }
+  .links a { flex-direction: column; line-height: 1; } /* the logo above its name: beside it, four don't fit */
+  .links img { width: calc(7 * var(--u)); }
   .sign { grid-row: 1 / 3; }
   .write { grid-area: 2 / 2; }
   .top { grid-column: 1; }
@@ -378,10 +381,10 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
     <img class="sign" src="media/logo-sign.webp" alt="Brix Studios" width="762" height="226" loading="lazy">
     <nav class="flat" aria-label="Brix Studios on social media">
       <ul class="links">
-        <li><a href="https://www.youtube.com/@thebrixstudios">YouTube</a></li>
-        <li><a href="https://www.instagram.com/thebrixstudios/">Instagram</a></li>
-        <li><a href="https://www.tiktok.com/@thebrixstudios">TikTok</a></li>
-        <li><a href="https://www.facebook.com/thebrixstudios">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@thebrixstudios"><img src="media/logo-youtube.avif" alt="" width="67" height="67" loading="lazy">YouTube</a></li>
+        <li><a href="https://www.instagram.com/thebrixstudios/"><img src="media/logo-instagram.avif" alt="" width="67" height="67" loading="lazy">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@thebrixstudios"><img src="media/logo-tiktok.avif" alt="" width="67" height="67" loading="lazy">TikTok</a></li>
+        <li><a href="https://www.facebook.com/thebrixstudios"><img src="media/logo-facebook.avif" alt="" width="67" height="67" loading="lazy">Facebook</a></li>
       </ul>
     </nav>
     <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
