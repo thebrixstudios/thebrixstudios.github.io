@@ -102,6 +102,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 
 /* Opening: the desk, then the plate */
 .desk img { width: 100%; }
+.intro.band { padding-top: 0; }
 .intro .inner { display: grid; gap: calc(4 * var(--u)); }
 .follow { display: grid; grid-template-columns: repeat(4, calc(var(--w) * var(--u))); gap: calc(2 * var(--u)); }
 .follow a { display: block; height: calc(var(--w) * var(--u)); font-size: .875rem; }
@@ -133,8 +134,11 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .about .print { padding: 0; background: none; border-image: none; box-shadow: none; }
 .about .print > * { margin-inline: 0; }
 .about li + li::before { content: ""; position: absolute; top: calc((var(--pic) / 2 - 1) * var(--u)); left: calc(-1.5 * var(--u)); width: var(--u); height: calc(2 * var(--u)); background: #000; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.plate { --pic: 36; display: grid; place-items: center; background: #6c6e68 url(media/plate-grey.avif) 0 0 / calc(8 * var(--u)); } /* the coming build */
-.plate img { width: calc(24.75 * var(--u)); translate: calc(.375 * var(--u)) calc(.375 * var(--u)); } /* half of the shadow's 3/4 stud, so the bricks stand on the studs */
+.plate { /* the coming build, on large BRIX studs: about 10 small ones wide, and only whole ones; what is left over stays smooth, above and below */
+  --pic: 36; --stud: calc(var(--card) / round(var(--card) / 10, 1)); display: grid; place-items: center;
+  padding-block: calc(max(0, (mod(var(--pic) + 1, var(--stud)) - 1) / 2) * var(--u)); background: url(media/plate-grey.avif) 0 0 / calc(10 * var(--u)) auto round repeat content-box, #7d8079;
+}
+.plate img { filter: drop-shadow(.3rem .4rem .25rem #0006); width: calc(24.75 * var(--u)); translate: calc(.375 * var(--u)) calc(.375 * var(--u)); } /* half of the shadow's 3/4 stud, so the bricks are in the middle */
 
 @media (max-width: 639.98px) { /* phones: the picture beside the words, so the three steps read as one list */
   .about .print { display: grid; grid-template: auto 1fr / calc(16 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); min-height: calc(23 * var(--u)); } /* 23 studs show the whole lighthouse */
@@ -167,7 +171,8 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 footer { color: #fff; }
 footer.band { padding-bottom: 0; }
 .write { overflow-wrap: anywhere; } /* the address, at double text size */
-footer::after { content: ""; display: block; height: calc(10 * var(--u)); margin-top: calc(6 * var(--u)); background: #f6c23b url(media/stud-row.avif) 0 50% / calc(10 * var(--u)) round no-repeat; } /* the BRIX stud (brand/GUIDE.md), as on the back of the PDF manuals; "round" keeps every stud whole */
+.intro::before, footer::after { content: ""; display: block; height: calc(10 * var(--u)); margin-top: calc(6 * var(--u)); background: #f6c23b url(media/stud-row.avif) 0 50% / calc(10 * var(--u)) round no-repeat; } /* the BRIX stud (brand/GUIDE.md), as on the back of the PDF manuals; "round" keeps every stud whole */
+.intro::before { margin: 0 0 calc(4 * var(--u)); } /* and a row under the desk */
 footer .inner { display: grid; gap: calc(3 * var(--u)); }
 .sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: cover; }
 .links { display: flex; flex-wrap: wrap; padding: var(--u); color: #000; font-size: var(--small); }

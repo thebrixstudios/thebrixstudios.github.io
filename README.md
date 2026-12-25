@@ -56,7 +56,7 @@ The plates, tiles, buttons, headings and logos are rendered by `art/bricks.py`. 
 
 The letters live in `art/letters.py`. Card titles, labels and buttons use them as a font, `site/fonts/bricks.woff`, so new video titles are built from bricks by themselves; after changing a letter, run `python art/brickfont.py` (needs fonttools). Longer text is printed on tiles: wrap it in `<span class="tile">`. An emoji in a title shows as an ordinary emoji.
 
-The row of BRIX studs under the footer, `site/media/stud-row.avif`, is the brand's own raised stud, coloured to the page's yellow (#f6c23b).
+The row of BRIX studs, `site/media/stud-row.avif`, is the brand's own raised stud, coloured to the page's yellow (#f6c23b). It stands under the desk picture and under the footer. The grey plate of the "Coming soon" card, `site/media/plate-grey.avif`, is the same stud in #6c6e68 (288 pixels, one stud).
 
 The four social logos and the "Coming soon" question mark are brick mosaics drawn in `art/logos.py`, one letter for each brick.
 
