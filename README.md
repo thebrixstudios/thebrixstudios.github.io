@@ -1,13 +1,14 @@
 # Brix Studios website
 
-A home page, and a page with free building instructions for each build in `site/builds/`. Everything the public sees is in `site/`. New YouTube uploads add themselves to the home page.
+A home page, a page with every build (`site/builds/index.html`), and a page with free building instructions for each build in `site/builds/`. Everything the public sees is in `site/`. New YouTube uploads add themselves to the home page.
 
 ## How new videos appear
 Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube feed, adds a card with the cover, title and date for each new upload, and publishes the page. GitHub may start a run late.
 - The same videos go to every app, so only YouTube is read. Instagram needs a developer app with keys that expire.
 - You can reword a card. It is never changed again.
 - A video deleted from YouTube keeps its card: remove its `<li>` from `site/index.html` yourself.
-- The page shows up to seven cards: three on phones, five on tablets. Older ones stay in `site/index.html`, hidden, and the link under them leads to every Short on YouTube.
+- The home page shows up to seven cards: three on phones, five on tablets. Older ones stay in `site/index.html`, hidden, and the button under them leads to the page with every build.
+- The same script writes that page, `site/builds/index.html`, from the home page's cards, at every run and every push. Don't edit it: change the card, or the page's own words and style in `all_builds()` in `update_builds.py`. To see it on the PC after changing a card, run `python update_builds.py`.
 - If YouTube can't be read after four tries, the run shows a warning and stays green, the site is published as it is, and the next run tries again. So a red run needs a look: a test, the page check, the update itself or GitHub's publishing failed.
 - If that warning comes back at every run for days, new videos have to be added by hand, and the channel's number in `update_builds.py` may be wrong.
 - GitHub switches the schedule off after 60 days without changes in the project. Switch it back on under Actions.
@@ -22,7 +23,7 @@ Before every publication GitHub runs `check_site.py` on everything in `site/`. I
 
 ## Where it lives
 https://thebrixstudios.com, published from this project's `main` branch. The domain is registered at Spaceship, where its DNS points to GitHub, and it is set under Settings > Pages; the old address, thebrixstudios.github.io, forwards to it. Every change to `main` goes live by itself.
-If the address ever changes, change it at the top of `site/index.html`, in `site/robots.txt`, in `site/sitemap.xml` and at the top of `check_site.py` too.
+If the address ever changes, change it at the top of `site/index.html`, in `site/robots.txt`, in `site/sitemap.xml`, in `all_builds()` in `update_builds.py` and at the top of `check_site.py` too.
 
 GitHub Pages isn't for online shops. If the site starts selling, move `site/` to a host such as Netlify. Don't use Cloudflare Pages: it can't send part of a file, which iPhones usually need to play video (checked 23 Dec 2026).
 
