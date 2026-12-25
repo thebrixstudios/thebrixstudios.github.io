@@ -5,7 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from letters import FONT
 from logos import LOGOS
 OUT, *ONLY = sys.argv[sys.argv.index("--") + 1:]
-COLOURS = {"yellow": "f6c23b", "blue": "1d49bd", "navy": "1a2b47", "black": "141414", "white": "e6e6e2", "grey": "6c6e68", "red": "c91a09"}
+COLOURS = {"yellow": "f6c23b", "blue": "1d49bd", "navy": "1a2b47", "black": "141414", "white": "e6e6e2", "red": "c91a09"}
 # The headings, one brick a dot. A new heading: add it here, render it by name, and put its words in the page's alt text.
 WORDS = {
     "h1": ("black", ["BUILD • CREATE • ANIMATE"]),  # the official tagline: never reword it
@@ -79,7 +79,7 @@ def shoot(name, x, y, wide, high, px, clear=False):
 def wanted(name): return not ONLY or name in ONLY
 
 
-for colour in ("yellow", "blue", "navy", "black", "grey"):  # the baseplate everything stands on; 8x8 studs that repeat without a seam
+for colour in ("yellow", "blue", "navy", "black"):  # the baseplate everything stands on; 8x8 studs that repeat without a seam
     if not wanted(f"plate-{colour}"): continue
     floor(0, colour)
     for x in range(-2, 10):
