@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas tree: building instructions | Brix Studios</title>
+<title>Christmas tree: free brick building instructions | Brix Studios</title>
 <meta name="description" content="A Christmas tree with three layers of snow, 18 baubles and two presents, in 69 pieces. Follow 23 steps, from the red base to the clear red brick on top.">
 <meta name="theme-color" content="#f6c23b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Christmas tree: building instructions">
+<meta property="og:title" content="Christmas tree: free brick building instructions">
 <meta property="og:description" content="A Christmas tree with three layers of snow, 18 baubles and two presents, in 69 pieces. Follow 23 steps, from the red base to the clear red brick on top.">
 <meta property="og:url" content="https://thebrixstudios.com/builds/christmas-tree/">
 <meta property="og:image" content="https://thebrixstudios.com/builds/christmas-tree/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The finished Christmas tree: green slopes with three layers of snow, red and gold baubles, a clear red brick on top and two small presents beside it">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://thebrixstudios.com/builds/christmas-tree/">
 <link rel="icon" href="/media/icon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="/media/icon-180.png">
@@ -59,7 +60,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
 #follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 47; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 40; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
 /* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
@@ -90,6 +91,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 
 /* Opening: the desk, then the plate */
 .desk img { width: 100%; }
+.intro.band { padding-top: 0; }
 .intro .inner { display: grid; gap: calc(4 * var(--u)); }
 .follow { display: grid; grid-template-columns: repeat(4, calc(var(--w) * var(--u))); gap: calc(2 * var(--u)); }
 .follow a { display: block; height: calc(var(--w) * var(--u)); font-size: .875rem; }
@@ -121,8 +123,11 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .about .print { padding: 0; background: none; border-image: none; box-shadow: none; }
 .about .print > * { margin-inline: 0; }
 .about li + li::before { content: ""; position: absolute; top: calc((var(--pic) / 2 - 1) * var(--u)); left: calc(-1.5 * var(--u)); width: var(--u); height: calc(2 * var(--u)); background: #000; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.plate { --pic: 36; display: grid; place-items: center; background: #6c6e68 url(/media/plate-grey.avif) 0 0 / calc(8 * var(--u)); } /* the coming build */
-.plate img { width: calc(24.75 * var(--u)); }
+.plate { /* the coming build, on large BRIX studs: about 10 small ones wide, and only whole ones; what is left over stays smooth, above and below */
+  --pic: 36; --stud: calc(var(--card) / round(var(--card) / 10, 1)); display: grid; place-items: center;
+  padding-block: calc(max(0, (mod(var(--pic) + 1, var(--stud)) - 1) / 2) * var(--u)); background: url(/media/plate-grey.avif) 0 0 / calc(10 * var(--u)) auto round repeat content-box, #7d8079;
+}
+.plate img { filter: drop-shadow(.3rem .4rem .25rem #0006); width: calc(24.75 * var(--u)); translate: calc(.375 * var(--u)) calc(.375 * var(--u)); } /* half of the shadow's 3/4 stud, so the bricks are in the middle */
 
 @media (max-width: 639.98px) { /* phones: the picture beside the words, so the three steps read as one list */
   .about .print { display: grid; grid-template: auto 1fr / calc(16 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); min-height: calc(23 * var(--u)); } /* 23 studs show the whole lighthouse */
@@ -147,7 +152,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .latest p, .jump { margin-top: calc(3 * var(--u)); }
 .jump h3 { font-size: var(--small); }
 .steps { margin-top: calc(2 * var(--u)); display: grid; grid-template-columns: repeat(var(--across, 2), calc(var(--step, 24) * var(--u))); gap: calc(2 * var(--u)); }
-.steps button { display: block; width: 100%; padding: 0; border-style: none; color: #000; font: inherit; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; cursor: pointer; }
+.steps button { display: block; width: 100%; padding: 0; border-style: none; color: #000; font: inherit; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; overflow-wrap: anywhere; cursor: pointer; }
 .steps img { width: 100%; height: calc(var(--step, 24) * var(--u)); object-fit: cover; }
 .steps button:hover, .steps [aria-current="true"] { outline: 4px solid var(--wall); }
 .steps button:focus-visible { outline: 4px solid #fff; }
@@ -155,12 +160,14 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 footer { color: #fff; }
 footer.band { padding-bottom: 0; }
 .write { overflow-wrap: anywhere; } /* the address, at double text size */
-footer::after { content: ""; display: block; height: calc(10 * var(--u)); margin-top: calc(6 * var(--u)); background: #f6c23b url(/media/stud-row.avif) 0 50% / calc(10 * var(--u)) round no-repeat; } /* the BRIX stud (brand/GUIDE.md), as on the back of the PDF manuals; "round" keeps every stud whole */
+.intro::before, footer::after { content: ""; display: block; height: calc(10 * var(--u)); margin-top: calc(6 * var(--u)); background: #f6c23b url(/media/stud-row.avif) 0 50% / calc(10 * var(--u)) round no-repeat; } /* the BRIX stud (brand/GUIDE.md), as on the back of the PDF manuals; "round" keeps every stud whole */
+.intro::before { margin: 0 0 calc(4 * var(--u)); } /* and a row under the desk */
 footer .inner { display: grid; gap: calc(3 * var(--u)); }
 .sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: cover; }
 .links { display: flex; flex-wrap: wrap; padding: var(--u); color: #000; font-size: var(--small); }
 .links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
-.links a { display: block; padding: calc(1.5 * var(--u)) var(--u); text-decoration: none; }
+.links a { display: flex; align-items: center; gap: var(--u); padding: calc(1.5 * var(--u)) var(--u); text-decoration: none; }
+.links img { width: calc(5 * var(--u)); }
 .links a:hover { text-decoration: underline; }
 .top { justify-self: start; padding: .75rem 0; font-size: var(--small); }
 
@@ -196,14 +203,14 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 73; } #about-title { --w: 100; }
+  #latest-title { --w: 57; } #about-title { --w: 100; }
   .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
   .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
   .actions .btn { --b: 32; padding-inline: var(--u); }
   .intro nav { grid-column: 1 / -1; margin-top: calc(3 * var(--u)); }
   .follow { --w: 11; }
   .prints, .builds .prints { --cards: 4; --card: 32; --pic: 40; --gap: 2; --label: var(--small); }
-  .builds .prints:has(> :last-child:nth-child(3)) { --cards: 3; --card: 42; --pic: 52; --gap: 4; }
+  .builds .prints:has(> :last-child:is(:nth-child(3), :nth-child(5), :nth-child(6))) { --cards: 3; --card: 42; --pic: 52; --gap: 4; } /* five or six: two rows of three, so the last card doesn't stand alone */
   .about .prints { --cards: 3; --card: 42; --pic: 42; }
   @supports selector(&) { /* browsers that cannot nest rules keep the tablet cards */
     .builds .prints:has(> :last-child:nth-child(2)) { /* two cards: the picture on the left, the words on the right */
@@ -228,6 +235,8 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .all { --b: 48; }
   footer .inner { grid-template-columns: repeat(2, 1fr); gap: calc(4 * var(--u)); }
   footer .flat { grid-area: 1 / 2; align-self: start; }
+  .links a { flex-direction: column; line-height: 1; } /* the logo above its name: beside it, four don't fit */
+  .links img { width: calc(7 * var(--u)); }
   .sign { grid-row: 1 / 3; }
   .write { grid-area: 2 / 2; }
   .top { grid-column: 1; }
@@ -263,14 +272,14 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   <section class="band">
     <div class="inner build">
       <nav aria-label="Brix Studios"><a class="home" href="/">Brix Studios</a></nav>
-      <h1>Christmas tree: building instructions</h1>
+      <h1>Christmas tree: free brick building instructions</h1>
       <div class="pair">
       <div class="card main"><img src="build.webp" width="960" height="1167" alt="The finished Christmas tree: green slopes with three layers of snow, red and gold baubles, a clear red brick on top and two small presents beside it"></div>
       <div class="words">
       <p><span class="tile">A Christmas tree with three layers of snow, 18 baubles and two presents, in 69 pieces. Follow 23 steps, from the red base to the clear red brick on top. The white van in the video is not part of these instructions.</span></p>
       <dl class="card facts"><div><dt>Pieces</dt><dd>69</dd></div><div><dt>Difficulty</dt><dd>Easy</dd></div><div><dt>Building time</dt><dd>About 20 minutes (estimate)</dd></div><div><dt>Finished size</dt><dd>8 x 8 x 16 cm</dd></div></dl>
       <a class="btn first" href="the-last-piece-manual.pdf" download>DOWNLOAD THE PDF</a>
-      <p><span class="tile">Free, no sign-up. 4.8 MB.</span></p>
+      <p><span class="tile">Free PDF for building it with LEGO® bricks. No sign-up, 4.8 MB.</span></p>
       <a class="btn second" href="https://www.youtube.com/shorts/-Q0oYhaMV-Y">WATCH THE BUILD</a>
       </div>
       </div>
@@ -289,10 +298,10 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
     <img class="sign" src="/media/logo-sign.webp" alt="Brix Studios" width="762" height="226" loading="lazy">
     <nav class="flat" aria-label="Brix Studios on social media">
       <ul class="links">
-        <li><a href="https://www.youtube.com/@thebrixstudios">YouTube</a></li>
-        <li><a href="https://www.instagram.com/thebrixstudios/">Instagram</a></li>
-        <li><a href="https://www.tiktok.com/@thebrixstudios">TikTok</a></li>
-        <li><a href="https://www.facebook.com/thebrixstudios">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@thebrixstudios"><img src="/media/logo-youtube.avif" alt="" width="67" height="67" loading="lazy">YouTube</a></li>
+        <li><a href="https://www.instagram.com/thebrixstudios/"><img src="/media/logo-instagram.avif" alt="" width="67" height="67" loading="lazy">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@thebrixstudios"><img src="/media/logo-tiktok.avif" alt="" width="67" height="67" loading="lazy">TikTok</a></li>
+        <li><a href="https://www.facebook.com/thebrixstudios"><img src="/media/logo-facebook.avif" alt="" width="67" height="67" loading="lazy">Facebook</a></li>
       </ul>
     </nav>
     <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
