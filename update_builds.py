@@ -1,10 +1,11 @@
-"""Adds new YouTube uploads to site/index.html as cards. Run: python update_builds.py"""
+"""Adds new YouTube uploads to site/index.html as cards, and writes site/builds/index.html, the page with every build, from those cards. Run: python update_builds.py"""
 import datetime, html, http.client, pathlib, re, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 
 CHANNEL = "UCAF_Dh1LaCldSQdZeDb5ueg"  # youtube.com/@thebrixstudios
 SITE = pathlib.Path(__file__).parent / "site"
 MARK = "<!-- NEW UPLOADS GO HERE -->\n"
+LAST = "        <!-- Keep this one last. -->\n"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 
@@ -59,6 +60,93 @@ def add_new(page, feed, save_cover):
     return page
 
 
+def all_builds(home):
+    """The page with every build: the home page's cards, look and footer. The home page itself hides the older cards."""
+    def part(pattern):
+        if not (found := re.search(pattern, home, re.S)):
+            raise ValueError(f"site/index.html has nothing like {pattern}")
+        return found[0]
+    if home.count(MARK) != 1 or home.split(MARK)[1].count(LAST) != 1:
+        raise ValueError("site/index.html must contain the NEW UPLOADS GO HERE line once, and after it the Keep this one last line once")
+    here = lambda text: re.sub(r"""((?:src|srcset)="|url\()(media|fonts)/""", r"\1/\2/", text)  # this page is one folder down
+    cards = here(home.split(MARK)[1].split(LAST)[0])
+    cards = re.sub(r'<h3>(?P<name>[^<]*)</h3>(?:(?!</li>).)*?<a class="more"(?! aria-label)(?= href="[^"]*">(?P<words>[^<]*)<)',
+                   lambda m: m[0] + ' aria-label="' + f"{m['words']}: {m['name']}".replace('"', "&quot;") + '"', cards, flags=re.S)  # or a screen reader says the same words for every build
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{part('<meta http-equiv="Content-Security-Policy".*?>')}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All brick builds and free instructions | Brix Studios</title>
+<meta name="description" content="Every Brix Studios brick build in one place, newest first. Watch how each one is made, and look for the free building instructions.">
+<meta name="theme-color" content="#f6c23b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All brick builds and free instructions">
+<meta property="og:description" content="Every Brix Studios brick build in one place, newest first.">
+<meta property="og:url" content="https://thebrixstudios.com/builds/">
+{part('<meta property="og:image".*?(?=<link)')}<link rel="canonical" href="https://thebrixstudios.com/builds/">
+<link rel="icon" href="/media/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/media/icon-180.png">
+<!-- Written by update_builds.py from the cards on the home page: change them there, or the next run overwrites it. -->
+{here(part("<style>.*?</style>"))}
+<style>
+/* every build */
+.home {{ display: inline-block; padding: calc(2 * var(--u)) 0 0; font-size: var(--small); }}
+.head {{ display: grid; gap: calc(3 * var(--u)); }}
+.head h1 {{ font-size: 2.1875rem; font-weight: 400; line-height: 1.2; }}
+.every {{ background-color: var(--mat); background-image: url(/media/plate-blue.avif); }}
+.every .prints {{ margin-top: 0; }}
+.unseen {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }} /* for screen readers */
+.every .print:hover {{ filter: brightness(1.05); }}
+.every .btn:focus-visible {{ outline-color: #fff; }}
+@media (max-width: 639.98px) {{ /* phones: the picture beside the words, so many builds stay a short page */
+  .every .print {{ --b: 26; display: grid; grid-template: auto auto 1fr auto / calc(18 * var(--u)) 1fr; gap: var(--u) calc(2 * var(--u)); min-height: calc(30 * var(--u)); padding: 0 calc(2 * var(--u)) calc(2 * var(--u)) 0; }}
+  .every .print > * {{ grid-column: 2; }}
+  .every .print > :not(:first-child) {{ margin-inline: 0; }}
+  .every .print > img {{ grid-area: 1 / 1 / -1; height: 0; min-height: calc(100% + 2 * var(--u)); margin: 0; }}
+  .every .print h3 {{ margin-top: calc(2 * var(--u)); }}
+  .every .print p {{ font-size: 1rem; }}
+  .every .print a {{ width: auto; align-self: end; padding: calc(1.5 * var(--u)) var(--u); font-size: .875rem; }}
+}}
+@media (min-width: 816px) and (max-width: 1179.98px) {{ .every .prints {{ --cards: 3; --card: 30; --pic: 36; --gap: 4; --label: 1.09375rem; }} }}
+</style>
+</head>
+<body>
+<main>
+  <section class="band">
+    <div class="inner head">
+      <nav aria-label="Brix Studios"><a class="home" href="/">Brix Studios</a></nav>
+      <h1>All builds</h1>
+      <p><span class="tile">Every build, newest first. Look for the free building instructions.</span></p>
+    </div>
+  </section>
+  <section class="band every">
+    <div class="inner">
+      <h2 class="unseen">Newest first</h2>
+      <ul class="prints">
+{cards}      </ul>
+      <a class="all btn" href="https://www.youtube.com/@thebrixstudios/shorts">See every video on YouTube</a>
+    </div>
+  </section>
+</main>
+
+{here(part("<footer.*?</footer>"))}
+</body>
+</html>
+"""
+
+
+def write_all_builds():
+    """Always, so a card that was reworded by hand is right there too."""
+    page = all_builds((SITE / "index.html").read_text(encoding="utf-8"))
+    file = SITE / "builds/index.html"
+    if not file.is_file() or file.read_text(encoding="utf-8") != page:
+        file.parent.mkdir(exist_ok=True)
+        file.write_text(page, encoding="utf-8", newline="\n")
+        print("Wrote the page with all builds.")
+
+
 def cover(vid):
     for name in ("oardefault", "maxresdefault", "hqdefault"):  # upright Short cover first, then wide ones
         try:
@@ -91,3 +179,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    write_all_builds()

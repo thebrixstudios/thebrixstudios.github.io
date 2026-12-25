@@ -1,7 +1,7 @@
 """Run: python test_update_builds.py"""
 import contextlib, io, pathlib, re, tempfile, urllib.error
 import update_builds
-from update_builds import MARK, SITE, add_new
+from update_builds import LAST, MARK, SITE, add_new, all_builds
 
 def entry(vid, title, day, kind="shorts/"):
     return (f'<entry><yt:videoId>{vid}</yt:videoId><title>{title}</title>'
@@ -28,6 +28,22 @@ try:
     add_new("no marker", f, saved.append); raise SystemExit("missing marker was accepted")
 except ValueError:
     pass
+
+home = (SITE / "index.html").read_text(encoding="utf-8")
+real_cards = home.split(MARK)[1].split(LAST)[0].count('<li class="print">')
+many = add_new(home, feed(*(entry(f"{n:011}", f"Film {n} &amp; co", "2026-12-28") for n in range(9))), lambda vid: None)
+every = all_builds(many)
+assert every.count('<li class="print">') == real_cards + 9 and "Coming soon" not in every  # the older ones too, which the home page hides
+assert every.index("Film 0 &amp; co") < every.index("Film 8 &amp; co")      # in the home page's order
+assert not re.search(r"""["(](?:media|fonts)/""", every)                    # nothing is looked for in builds/
+worded = '<li class="print"><h3>The "Big" \\1 Cat</h3><a href="x">Watch</a><a class="more" href="/builds/cat/">Free instructions</a></li>\n'  # a card reworded by hand
+every = all_builds(many.replace(MARK, MARK + worded))
+assert '<a class="more" aria-label="Free instructions: The &quot;Big&quot; \\1 Cat" href="/builds/cat/">' in every and "Free instructions: Film" not in every
+for gone in (MARK, LAST, "</footer>", "</style>"):
+    try:
+        all_builds(home.replace(gone, "")); raise SystemExit(f"a home page without {gone!r} was accepted")
+    except ValueError:
+        pass
 
 tries = []
 def shaky(url):  # fails twice, then works
@@ -64,11 +80,16 @@ for trouble in (down,                                                       # no
 with tempfile.TemporaryDirectory() as d:                                    # and when all goes well, page and cover are written
     update_builds.SITE = pathlib.Path(d)
     (update_builds.SITE / "media").mkdir()
-    (update_builds.SITE / "index.html").write_text(page, encoding="utf-8")
+    (update_builds.SITE / "index.html").write_text(home, encoding="utf-8")
     update_builds.get = lambda url: feed(entry("ZZZZZZZZZZZ", "New", "2026-12-30")) if "feeds" in url else b"cover"
     with contextlib.redirect_stdout(io.StringIO()):
         update_builds.main()
-    assert "yt-ZZZZZZZZZZZ.jpg" in (update_builds.SITE / "index.html").read_text(encoding="utf-8")
+        update_builds.write_all_builds()
+    for name in ("index.html", "builds/index.html"):
+        assert "yt-ZZZZZZZZZZZ.jpg" in (update_builds.SITE / name).read_text(encoding="utf-8"), name
+    written = (update_builds.SITE / "builds/index.html").stat().st_mtime_ns
+    update_builds.write_all_builds()
+    assert written == (update_builds.SITE / "builds/index.html").stat().st_mtime_ns  # nothing new, nothing written
     assert (update_builds.SITE / "media/yt-ZZZZZZZZZZZ.jpg").read_bytes() == b"cover"
 update_builds.get, update_builds.time.sleep, update_builds.SITE = real, wait, SITE
 
