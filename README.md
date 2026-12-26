@@ -32,9 +32,14 @@ GitHub's copy gains new cards by itself. Before changing the copy on the PC, run
 The build pages are written by a tool in the video project. Don't edit them by hand: the next run overwrites them.
 
 ## Change the featured video
-Upload the new video and pictures to `site/media` on GitHub. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480.
+Done with every new video, together with its card: the big film and "How the builds are made" always show the newest one. Put the new video and pictures in `site/media`. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480. No picture or word gives away the ending.
 Web copy of a video (needs ffmpeg): `ffmpeg -i FINAL.mp4 -vf scale=720:1280 -c:v libx264 -crf 25 -g 60 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart site/media/NAME.mp4`
 Silent preview, which plays once by itself: keep it under 5 seconds, with no flashes: `ffmpeg -ss START -t 4.4 -i FINAL.mp4 -an -vf scale=720:1280,fps=30 -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart site/media/NAME-preview.mp4`
+
+The heading is made of bricks: see "The bricks" below. The pictures under "How the builds are made":
+
+- Design: the build's own 3D model, pulled apart. Pack the model without the scenery (`python tools/pack_ldr.py`, in the video project), then `MODEL=...MODEL_Packed.mpd RENDER_OUT=DIR HANDHELD=0 PROFILE=quality-preview`, with the settings of `tools/look.txt`, before `blender -b --factory-startup --python render_cactus.py -- --blend` in its `tools` folder writes `DIR/MODEL_check.blend`. Then, here, `blender -b DIR/MODEL_check.blend --python art/exploded.py -- OUT.png` and `python art/design.py OUT.png`.
+- Build and Animate: frames of the film, 960 x 960, and for phones 504 x 720 (`made-build-phone.avif`, `made-animate-phone.avif`).
 
 A real LEGO set needs its set number and credit, and the footer's "original design" line must stay true.
 
@@ -59,6 +64,8 @@ The letters live in `art/letters.py`. Card titles, labels and buttons use them a
 
 The row of BRIX studs, `site/media/stud-row.avif`, is the brand's own raised stud, coloured to the page's yellow (#f6c23b). It stands under the desk picture and under the footer. The grey plate of the "Coming soon" card, `site/media/plate-grey.avif`, is the same stud in #6c6e68 (288 pixels, one stud).
 
+The logo in the footer, `site/media/logo-sign.webp`, is the brick-built one from the channel's cover, cut out of its yellow wall by `art/cut_sign.py` (its first lines say where the logo on the wall is).
+
 The four social logos and the "Coming soon" question mark are brick mosaics drawn in `art/logos.py`, one letter for each brick.
 
-The pictures under "How the builds are made" are real ones: `art/exploded.py` renders the first from the lighthouse's own 3D model and `art/design.py` puts it on the blue grid, and the other two are frames of the lighthouse film. The desk photo is the channel's cover without the red tagline sign, because the headline below it says the same words.
+The pictures under "How the builds are made" are real ones: `art/exploded.py` renders the first from the newest build's own 3D model and `art/design.py` puts it on the blue grid, and the other two are frames of its film. The desk photo is the channel's cover without the red tagline sign, because the headline below it says the same words.
