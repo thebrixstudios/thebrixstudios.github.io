@@ -172,6 +172,7 @@ footer.band { padding-bottom: 0; }
 footer .inner { display: grid; gap: calc(3 * var(--u)); }
 .sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: contain; object-position: 0; } /* art/cut_sign.py */
 footer .tile a { padding-block: .5em; } /* a bigger place to tap; the lines stay where they are */
+footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear of the words and lines round it */
 .links { display: flex; flex-wrap: wrap; font-size: var(--small); }
 .links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
 .links a { display: flex; align-items: center; gap: calc(1.5 * var(--u)); padding: calc(1.5 * var(--u)) 0; text-decoration: none; }
