@@ -160,6 +160,7 @@ footer.band { padding-bottom: 0; }
 .intro::before { margin: 0 0 calc(4 * var(--u)); } /* and a row under the desk */
 footer .inner { display: grid; gap: calc(3 * var(--u)); }
 .sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: contain; object-position: 0; } /* art/cut_sign.py */
+footer .tile a { padding-block: .5em; } /* a bigger place to tap; the lines stay where they are */
 .links { display: flex; flex-wrap: wrap; font-size: var(--small); }
 .links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
 .links a { display: flex; align-items: center; gap: calc(1.5 * var(--u)); padding: calc(1.5 * var(--u)) 0; text-decoration: none; }
@@ -248,7 +249,8 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* the build page */
-.home { display: inline-block; padding: calc(2 * var(--u)) 0 0; font-size: var(--small); }
+.home { display: inline-block; padding-top: calc(2 * var(--u)); }
+.home img { width: calc(34 * var(--u)); }
 .build { display: grid; gap: calc(4 * var(--u)); }
 .build h1 { font-size: 2.1875rem; font-weight: 400; line-height: 1.2; }
 .build h2 { font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
@@ -269,7 +271,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 <main>
   <section class="band">
     <div class="inner build">
-      <nav aria-label="Brix Studios"><a class="home" href="/">Brix Studios</a></nav>
+      <nav aria-label="Brix Studios"><a class="home" href="/"><img src="/media/logo-sign.webp" alt="Brix Studios" width="680" height="199"></a></nav>
       <h1>Lighthouse: free brick building instructions</h1>
       <div class="pair">
       <div class="card main"><img src="build.webp" width="960" height="1143" alt="The finished lighthouse: a red and white tower on grey rocks, with a small red tug boat beside it"></div>
@@ -287,7 +289,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
     <div class="inner build">
       <h2>Inside the instructions</h2>
       <div class="look"><div class="card"><img src="page-1.webp" width="640" height="865" alt="Steps 3 and 4: grey bricks close the square, and the first red round brick goes in" loading="lazy"></div><div class="card"><img src="page-2.webp" width="640" height="865" alt="Step 17: the clear lamp room goes around the yellow lamp" loading="lazy"></div><div class="card"><img src="page-3.webp" width="640" height="865" alt="The parts list, with every part, its number and its colour" loading="lazy"></div></div>
-      <a class="btn" href="/#builds-title">SEE MORE BUILDS</a>
+      <a class="btn" href="/builds/">SEE MORE BUILDS</a>
     </div>
   </section>
 </main>
@@ -305,7 +307,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
     <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
     <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse is an original design, not an official set. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
     <p><span class="tile">Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</span></p>
-    <a class="top" href="/">Back to all builds</a>
+    <a class="top" href="/builds/">Back to all builds</a>
   </div>
 </footer>
 </body>
