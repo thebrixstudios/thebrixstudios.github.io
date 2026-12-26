@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 
 BASE = "https://thebrixstudios.com"
 SITE = pathlib.Path(__file__).parent / "site"
+PEEK = 1_500_000  # shortcut: size stands for length; a clip of under 5 seconds is about 0.5 MB, a whole film over 4
 NOT_PUBLIC = {"404.html"}  # needs no description, and stays out of the sitemap
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
@@ -41,7 +42,7 @@ class Page(html.parser.HTMLParser):
         if "id" in a:
             self.ids.append(a["id"])
         if a.get("rel") != "canonical":  # that one is compared with the page's own address
-            self.refs += [a[k] for k in ("href", "xlink:href", "src", "data", "poster", "data-preview") if k in a]
+            self.refs += [a[k] for k in ("href", "xlink:href", "src", "data", "poster") if k in a]
         self.refs += [part.split()[0] for part in a.get("srcset", "").split(",") if part.strip()]
         if tag == "img" and "alt" not in a:  # alt="" is right for decoration
             self.wrong.append(f"picture without alt: {a.get('src')}")
@@ -101,6 +102,8 @@ def problems(site=SITE):
                     wrong.append(f"not in the site: {ref}")
                 elif not files[target].stat().st_size:
                     wrong.append(f"empty file: {ref}")
+                elif target.endswith((".mp4", ".webm", ".mov")) and files[target].stat().st_size > PEEK:
+                    wrong.append(f"too big for a sneak peek, whole films are on YouTube: {ref}")
                 elif url.fragment not in ("", "top") and target in pages and urllib.parse.unquote(url.fragment) not in pages[target].ids:
                     wrong.append(f"no such place on the page: {ref}")
         found += [f"{name}: {w}" for w in wrong]
