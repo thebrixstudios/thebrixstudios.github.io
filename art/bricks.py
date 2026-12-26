@@ -16,6 +16,7 @@ WORDS = {
     "newest-phone": ("white", ["NEWEST", "BUILDS"]),
     "latest": ("white", ["14 PAIRS OF", "GEARS, A GATE", "AND A TORTOISE"]),
     "latest-phone": ("white", ["14 PAIRS", "OF GEARS,", "A GATE", "AND A", "TORTOISE"]),
+    "soon": ("white", ["COMING", "SOON"]),  # above a new film's teaser, until it is out
     "about": ("black", ["HOW THE BUILDS", "ARE MADE"]),
     "about-wide": ("black", ["HOW THE BUILDS ARE MADE"]),
     "about-phone": ("black", ["HOW THE", "BUILDS", "ARE MADE"]),
