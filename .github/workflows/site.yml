@@ -9,10 +9,21 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: website
 jobs:
+  wait: # the hourly run waits for a film's hour when one is ready in next/ (release.py); your own pushes never wait
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 release.py wait
   website:
+    needs: wait
+    if: ${{ !cancelled() }} # also when there was nothing to wait for
+    concurrency:
+      group: website
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -24,11 +35,13 @@ jobs:
           ref: main # a re-run would otherwise use the old page
       - run: python3 test_update_builds.py
       - run: python3 test_check_site.py
+      - run: python3 test_release.py
       - id: update
         continue-on-error: true # a failed update must not stop your own changes going live; YouTube not answering is only a warning
         run: |
+          python3 release.py
           python3 update_builds.py
-          git add site
+          git add -A .
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

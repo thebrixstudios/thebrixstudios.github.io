@@ -31,6 +31,14 @@ GitHub Pages isn't for online shops. If the site starts selling, move `site/` to
 GitHub's copy gains new cards by itself. Before changing the copy on the PC, run `git pull --rebase --autostash`, so an old copy never replaces them.
 The build pages are written by a tool in the video project. Don't edit them by hand: the next run overwrites them.
 
+## Let the site switch to a new film at its hour
+
+`release.py` copies the files in `next/site/` over `site/` at the time in `next/when.json`; its first lines say how to prepare them. GitHub starts its hourly run late, so a run that starts up to 3 hours early waits for the hour. Links to a film without an address yet are written as `https://www.youtube.com/@thebrixstudios/shorts#new`; the first hourly run that finds the film on YouTube puts its own address there.
+
+- `next/` can be read by everyone: no PDF and no whole film in it.
+- Don't change `site/index.html` before the hour, or the release stops. If you must, write the new `python release.py stamp` into `next/when.json`.
+- To call it off, delete `next/` and push.
+
 ## Change the featured video
 Done with every new video, together with its card: the big film and "How the builds are made" always show the newest one. The page shows only a sneak peek, never the whole film; both links go to YouTube. Put the new clip and pictures in `site/media`. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480. No picture or word gives away the ending.
 Sneak peek (needs ffmpeg), silent, plays once by itself: keep it under 5 seconds, with no flashes and without the ending: `ffmpeg -ss START -t 4.4 -i FINAL.mp4 -an -vf scale=720:1280,fps=30 -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart site/media/NAME-preview.mp4`
@@ -38,7 +46,7 @@ Sneak peek (needs ffmpeg), silent, plays once by itself: keep it under 5 seconds
 The heading is made of bricks: see "The bricks" below. The pictures under "How the builds are made":
 
 - Design: the build's own 3D model, pulled apart. Pack the model without the scenery (`python tools/pack_ldr.py`, in the video project), then `MODEL=...MODEL_Packed.mpd RENDER_OUT=DIR HANDHELD=0 PROFILE=quality-preview`, with the settings of `tools/look.txt`, before `blender -b --factory-startup --python render_cactus.py -- --blend` in its `tools` folder writes `DIR/MODEL_check.blend`. Then, here, `blender -b DIR/MODEL_check.blend --python art/exploded.py -- OUT.png` and `python art/design.py OUT.png`.
-- Build and Animate: frames of the film, 960 x 960, and for phones 504 x 720 (`made-build-phone.avif`, `made-animate-phone.avif`).
+- Build and Animate: frames of the film, 960 x 960, and for phones 504 x 720 (`made-build-phone.avif`, `made-animate-phone.avif`). If the film shows no building, `art/halfbuilt.py` renders the same model half built for Build (its first lines say how).
 
 A real LEGO set needs its set number and credit, and the footer's "original design" line must stay true.
 
@@ -46,7 +54,7 @@ A real LEGO set needs its set number and credit, and the footer's "original desi
 - See the page: open `site/index.html` in a browser
 - Look for new uploads now: on GitHub, Actions, Website, "Run workflow"
 - Check the pages: `python check_site.py`
-- Test the two scripts: `python test_update_builds.py` and `python test_check_site.py`
+- Test the three scripts: `python test_update_builds.py`, `python test_check_site.py` and `python test_release.py`
 
 ## The bricks
 

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Only this site's own files may load, so nothing slipped into a video title can run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brix Studios: 3D Brick Build Animations</title>
+<meta name="description" content="Short 3D animations of original brick models, built one piece at a time. Free step-by-step building instructions to download, no sign-up.">
+<meta name="theme-color" content="#f6c23b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brix Studios">
+<meta property="og:description" content="Original brick builds in 3D animation, one piece at a time. With free building instructions.">
+<meta property="og:url" content="https://thebrixstudios.com/">
+<meta property="og:site_name" content="Brix Studios">
+<meta property="og:image" content="https://thebrixstudios.com/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A desk with a yellow brick wall and a sign that says Brix Studios: Build, Create, Animate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://thebrixstudios.com/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+ {"@type": "WebSite", "name": "Brix Studios", "alternateName": ["The Brix Studios", "thebrixstudios.com"], "url": "https://thebrixstudios.com/"},
+ {"@type": "Organization", "name": "Brix Studios", "alternateName": "The Brix Studios", "url": "https://thebrixstudios.com/", "logo": "https://thebrixstudios.com/media/icon-180.png",
+  "description": "Brix Studios makes short 3D animations of brick models being built, one piece at a time.", "email": "hello@thebrixstudios.com",
+  "sameAs": ["https://www.youtube.com/@thebrixstudios", "https://www.instagram.com/thebrixstudios/", "https://www.tiktok.com/@thebrixstudios", "https://www.facebook.com/thebrixstudios"]}
+]}
+</script>
+<link rel="icon" href="media/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="preload" href="fonts/bricks.woff" as="font" type="font/woff" crossorigin>
+<script src="site.js" defer></script>
+<style>
+@font-face { font-family: Bricks; src: url(fonts/bricks.woff) format("woff"); font-weight: 100 900; font-display: block; } /* art/brickfont.py */
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Regular.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --wall: #f6c23b;    /* the yellow plate */
+  --tile: #000;       /* the logo plate */
+  --sea: #1a2b47;     /* the dark blue plate */
+  --mat: #2b4db9;     /* the blue plate */
+  --paper: #fff;
+  --smooth: #f3c146; --edge: #fff8; /* a smooth tile in the plate's own colour, and the light on its edge */
+  --shadow: 1px 2px 4px rgb(0 0 0 / .5);
+  /* The whole page stands on one baseplate. --u is one stud, always whole pixels. Every width, height and gap below counts studs,
+     and every line of text is a whole number of studs high, so everything lands on the grid. --n is how many studs wide the page is; keep it even. */
+  --u: 6px; --n: 50;
+  --text: 1.3125rem;  /* 7 pixels of text size is 1 pixel of brick: use 14, 21, 28 or 35 pixels, divided by 16 */
+  --small: 1.09375rem;
+  --line: 1.25em; --row: 2.25rem;
+}
+@supports (width: round(up, 1px, 1px)) { :root { --u: round(down, 100vw / 53, 1px); --line: round(up, 1.15em, var(--u)); --row: round(up, 2.1rem, var(--u)); } }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; font: 400 var(--text)/var(--line) Bricks, system-ui, sans-serif; background: var(--wall); color: var(--tile); }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+h3, p { font-size: inherit; font-weight: 400; line-height: var(--line); text-wrap: balance; }
+ul, ol { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* The plate, rendered by art/bricks.py. Its studs start at the left edge of .inner */
+.band { padding: calc(6 * var(--u)) 0; background: var(--wall) url(media/plate-yellow.avif) 50% 0 / calc(8 * var(--u)); }
+.inner { width: calc(var(--n) * var(--u)); margin-inline: auto; }
+.builds { background-color: var(--mat); background-image: url(media/plate-blue.avif); }
+.latest { --smooth: #303c54; --edge: #fff3; background-color: var(--sea); background-image: url(media/plate-navy.avif); }
+footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); background-image: url(media/plate-black.avif); }
+
+/* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
+.word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
+#follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 37; } #about-title { --w: 36; }
+.follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
+
+/* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
+.tile {
+  display: block; padding: 0 var(--u); font: 400 1.125rem/var(--row) Plex, system-ui, sans-serif;
+  background: linear-gradient(var(--edge) 1px, #0000 1px, #0000 calc(100% - 2px), #0005 calc(100% - 2px)) 0 0 / 100% var(--row) var(--smooth);
+  box-shadow: var(--shadow); text-wrap: pretty;
+}
+
+/* Smooth tiles for pictures and small words */
+.print, .steps li { background: var(--paper); border-image: url(media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow); }
+.film { box-shadow: var(--shadow); }
+
+/* Buttons keep their studs */
+.btn, .film span, .print a {
+  display: block; width: calc(var(--b) * var(--u)); padding: calc(2 * var(--u)); color: #000; font-size: var(--small); line-height: var(--line); text-align: center; text-decoration: none;
+  background: var(--wall); border-image: url(media/block-yellow.avif) 25% fill / var(--u) round; box-shadow: var(--shadow);
+}
+.btn { --b: 50; margin-top: calc(4 * var(--u)); }
+.actions { display: grid; gap: calc(2 * var(--u)); }
+.actions .btn { margin: 0; }
+.first { color: #fff; background-color: var(--mat); border-image-source: url(media/block-blue.avif); }
+.second { background-color: var(--paper); border-image-source: url(media/block-white.avif); }
+.btn:hover, .film a:hover span, .follow a:hover { filter: brightness(1.1); }
+.btn:active, .follow a:active { transform: translateY(2px); } /* it clicks down */
+.btn:focus-visible { outline-color: #fff; }
+.actions .btn:focus-visible, .follow a:focus-visible { outline-color: #000; }
+
+/* Opening: the desk, then the plate */
+.desk img { width: 100%; }
+.intro.band { padding-top: 0; }
+.intro .inner { display: grid; gap: calc(4 * var(--u)); }
+.follow { display: grid; grid-template-columns: repeat(4, calc(var(--w) * var(--u))); gap: calc(2 * var(--u)); }
+.follow a { display: block; height: calc(var(--w) * var(--u)); font-size: .875rem; }
+.tile span { display: inline-block; } /* a phrase stays on one line */
+.intro nav { display: grid; gap: calc(4 * var(--u)); margin-top: calc(2 * var(--u)); }
+
+/* Cards: the builds on the blue plate, and how they are made on the yellow one. --card and --pic are studs wide and high */
+.prints { --cards: 1; --card: 50; --pic: 50; --gap: 3; display: grid; grid-template-columns: repeat(var(--cards), calc(var(--card) * var(--u))); gap: calc(var(--gap) * var(--u)); margin-top: calc(4 * var(--u)); }
+.print { position: relative; display: flex; flex-direction: column; gap: var(--u) 0; padding-bottom: calc(2 * var(--u)); color: #000; }
+.print > :not(:first-child) { margin-inline: calc(2 * var(--u)); }
+.print > picture { display: contents; }
+.print source { display: none; } /* or it takes a place in the grid */
+.print > img, .print picture img, .plate { width: 100%; height: calc(var(--pic) * var(--u)); margin-bottom: var(--u); object-fit: cover; }
+.print h3 { font-size: 1.3125rem; overflow-wrap: anywhere; }
+.print p { font: 400 1.125rem/1.45 Plex, system-ui, sans-serif; text-wrap: pretty; }
+.print a { --b: calc(var(--card) - 4); margin-top: auto; padding-inline: var(--u); font-size: var(--label, var(--small)); }
+.print a::before { content: ""; position: absolute; inset: 0; } /* the whole card opens the link */
+.builds .print:hover { filter: brightness(1.05); } /* on the card: a filter on the link would shrink its click area */
+.print .more { position: relative; background: var(--mat); color: #fff; border-image-source: url(media/block-blue.avif); margin-top: 0; } /* a second button on the card: the building instructions */
+.print .more::before { content: none; }
+.print a:focus-visible { outline: 0; }
+.print a:focus-visible::before { outline: 4px solid var(--wall); outline-offset: 3px; }
+.print .more:focus-visible { outline: 4px solid #000; outline-offset: 2px; }
+.builds .print:nth-child(n+4):not(:last-child) { display: none; } /* phones: the newest three, then the coming one */
+.builds .prints { --pic: 60; }
+.about .prints { /* one instruction sheet, with an arrow from each step to the next */
+  --gap: 2; --card: 46; padding: calc(2 * var(--u)); background: var(--paper); border-image: url(media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow);
+}
+.about .print { padding: 0; background: none; border-image: none; box-shadow: none; }
+.about .print > * { margin-inline: 0; }
+.about li + li::before { content: ""; position: absolute; top: calc((var(--pic) / 2 - 1) * var(--u)); left: calc(-1.5 * var(--u)); width: var(--u); height: calc(2 * var(--u)); background: #000; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.plate { /* the coming build, on large BRIX studs: about 10 small ones wide, and only whole ones; what is left over stays smooth, above and below */
+  --pic: 36; --stud: calc(var(--card) / round(var(--card) / 10, 1)); display: grid; place-items: center;
+  padding-block: calc(max(0, (mod(var(--pic) + 1, var(--stud)) - 1) / 2) * var(--u)); background: url(media/plate-grey.avif) 0 0 / calc(10 * var(--u)) auto round repeat content-box, #7d8079;
+}
+.plate img { filter: drop-shadow(.3rem .4rem .25rem #0006); width: calc(24.75 * var(--u)); translate: calc(.375 * var(--u)) calc(.375 * var(--u)); } /* half of the shadow's 3/4 stud, so the bricks are in the middle */
+
+@media (max-width: 639.98px) { /* phones: the picture beside the words, so the three steps read as one list */
+  .about .print { display: grid; grid-template: auto 1fr / calc(16 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); min-height: calc(23 * var(--u)); } /* 23 studs show the whole build */
+  .about .print img { grid-area: 1 / 1 / -1; height: 0; min-height: 100%; margin: 0; } /* as tall as the words */
+  .about .print p { overflow-wrap: anywhere; }
+  .about li + li::before { top: calc(-1.5 * var(--u)); left: calc(7 * var(--u)); width: calc(2 * var(--u)); height: var(--u); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+}
+
+/* Featured build: the page goes dark with the video */
+.latest { color: #fff; }
+.latest .inner { display: grid; gap: calc(4 * var(--u)); }
+.film { --b: 40; position: relative; width: calc(50 * var(--u)); height: calc(89 * var(--u)); }
+.film video { width: 100%; height: 100%; object-fit: cover; background: var(--sea); }
+.film a { /* covers the sneak peek, so a tap anywhere on it opens the film on YouTube */
+  position: absolute; inset: 0; width: 100%; padding: 0 0 calc(4 * var(--u)); display: grid; place-items: end center;
+  color: #000; text-decoration: none;
+}
+.film span::before { content: ""; display: inline-block; width: .75em; height: .9em; margin-right: .6em; vertical-align: -.06em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } /* the play mark */
+.film a:focus-visible { outline-color: #fff; }
+.latest p, .jump { margin-top: calc(3 * var(--u)); }
+.jump h3 { font-size: var(--small); }
+.steps { margin-top: calc(2 * var(--u)); display: grid; grid-template-columns: repeat(var(--across, 2), calc(var(--step, 24) * var(--u))); gap: calc(2 * var(--u)); }
+.steps li { color: #000; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; overflow-wrap: anywhere; }
+.steps img { width: 100%; height: calc(var(--step, 24) * var(--u)); object-fit: cover; }
+
+footer { color: #fff; }
+footer.band { padding-bottom: 0; }
+.write { overflow-wrap: anywhere; } /* the address */
+.intro::before, footer::after { content: ""; display: block; height: calc(10 * var(--u)); margin-top: calc(6 * var(--u)); background: #f6c23b url(media/stud-row.avif) 0 50% / calc(10 * var(--u)) round no-repeat; } /* the BRIX stud (brand/GUIDE.md), as on the back of the PDF manuals; "round" keeps every stud whole */
+.intro::before { margin: 0 0 calc(4 * var(--u)); } /* and a row under the desk */
+footer .inner { display: grid; gap: calc(3 * var(--u)); }
+.sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: contain; object-position: 0; } /* art/cut_sign.py */
+footer .tile a { padding-block: .5em; } /* a bigger place to tap; the lines stay where they are */
+footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear of the words and lines round it */
+.links { display: flex; flex-wrap: wrap; font-size: var(--small); }
+.links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
+.links a { display: flex; align-items: center; gap: calc(1.5 * var(--u)); padding: calc(1.5 * var(--u)) 0; text-decoration: none; }
+.links img { width: calc(5 * var(--u)); }
+.links a:hover { text-decoration: underline; }
+.top { justify-self: start; padding: .75rem 0; font-size: var(--small); }
+
+@media (min-width: 640px) {
+  :root { --n: 98; --text: 1.75rem; --small: 1.3125rem; }
+  h1 { --w: 98; } #follow-title { --w: 58; } #builds-title { --w: 56; } #about-title { --w: 60; }
+  .desk img { height: min(38vw, 52svh); object-fit: cover; object-position: 50% 56%; }
+  .actions { grid-template-columns: 1fr 1fr; }
+  .actions .btn { --b: 48; }
+  .intro .tile { font-size: max(1.0625rem, 2.45 * var(--u)); }
+  .intro nav { grid-template-columns: 1fr auto; column-gap: calc(2 * var(--u)); align-items: center; }
+  .follow { --w: 7; }
+  .prints, .builds .prints { --cards: 2; --card: 48; --pic: 56; --gap: 2; }
+  .plate { --pic: inherit; }
+  .about .prints { --cards: 3; --card: 30; --pic: 30; }
+  .builds .print:nth-child(4):not(:last-child), .builds .print:nth-child(5):not(:last-child) { display: flex; }
+  .latest .inner { grid-template-columns: calc(47 * var(--u)) 1fr; grid-template-rows: auto 1fr; gap: calc(3 * var(--u)) calc(4 * var(--u)); }
+  .story { display: contents; }
+  .film { --b: 43; width: auto; height: calc(84 * var(--u)); grid-row: 1 / 3; }
+  .latest p, .jump, .out { margin-top: 0; }
+  .jump, .out { grid-column: 1 / -1; }
+  .steps { --across: 4; --step: 23; }
+  .all { --b: 66; }
+  .sign { width: calc(44 * var(--u)); height: calc(13 * var(--u)); }
+  .links { justify-content: space-between; }
+  .links li { flex: none; }
+  .links a { padding: 0; }
+}
+@supports (width: round(up, 1px, 1px)) { @media (min-width: 640px) { :root { --u: round(down, 100vw / 102, 1px); } .intro .tile { --row: round(up, max(2.1rem, 5 * var(--u)), var(--u)); } } }
+@media (min-width: 816px) { /* three across, once their buttons fit on one line; two or four cards stay two across */
+  .builds .prints { --cards: 3; --card: 30; --pic: 36; --gap: 4; --label: 1.09375rem; }
+  .builds .prints:has(> :last-child:nth-child(2)), .builds .prints:has(> :last-child:nth-child(4)) { --cards: 2; --card: 48; --pic: 56; --gap: 2; --label: var(--small); }
+}
+@media (min-width: 1180px) {
+  :root { --u: 8px; --n: 134; }
+  #latest-title { --w: 59; } #about-title { --w: 100; }
+  .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
+  .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
+  .actions .btn { --b: 32; padding-inline: var(--u); }
+  .intro nav { grid-column: 1 / -1; margin-top: calc(3 * var(--u)); }
+  .follow { --w: 11; }
+  .prints, .builds .prints { --cards: 4; --card: 32; --pic: 40; --gap: 2; --label: var(--small); }
+  .builds .prints:has(> :last-child:is(:nth-child(3), :nth-child(5), :nth-child(6))) { --cards: 3; --card: 42; --pic: 52; --gap: 4; } /* five or six: two rows of three, so the last card doesn't stand alone */
+  .about .prints { --cards: 3; --card: 42; --pic: 42; }
+  @supports selector(&) { /* browsers that cannot nest rules keep the tablet cards */
+    .builds .prints:has(> :last-child:nth-child(2)) { /* two cards: the picture on the left, the words on the right */
+      --card: 66; --pic: 40;
+      & .print { display: grid; grid-template: 1fr auto auto 1fr / calc(34 * var(--u)) 1fr; padding: 0; }
+      &:has(.more) .print { grid-template-rows: 1fr auto auto calc(7 * var(--u)) 1fr; } /* a place for the second button on both cards, so titles and buttons stay in line */
+      & .print > * { grid-column: 2; }
+      & .print > :first-child { grid-area: 1 / 1 / -1; margin: 0; }
+      & h3 { align-self: end; font-size: 1.75rem; }
+      & p { min-height: 4.35em; } /* three lines, so both titles and both buttons line up */
+      & .print a { --b: 28; margin-top: var(--u); }
+    }
+  }
+  .about h3 { font-size: 1.75rem; }
+  .builds .prints:has(> :last-child:nth-child(4)) { --cards: 4; --card: 32; --pic: 40; }
+  .builds .print:nth-child(-n+7):not(:last-child) { display: flex; }
+  .latest .inner { grid-template: auto / calc(46 * var(--u)) 1fr; gap: calc(6 * var(--u)); }
+  .story { display: grid; gap: calc(3 * var(--u)); align-content: space-between; }
+  .film { --b: 38; height: calc(82 * var(--u)); grid-row: 1; }
+  .steps { --step: 19; }
+  .out { --b: 40; }
+  .all { --b: 48; }
+  footer .inner { grid-template: auto auto 1fr auto / repeat(2, 1fr); gap: 0 calc(4 * var(--u)); } /* the logo beside the apps; under them two blocks of text that start on one line */
+  footer nav { align-self: center; }
+  .links a { flex-direction: column; line-height: 1; } /* the logo above its name: beside it, four don't fit */
+  .links img { width: calc(7 * var(--u)); }
+  .write, .legal { margin-top: calc(4 * var(--u)); }
+  .write { grid-area: 2 / 2; }
+  .legal { grid-area: 2 / 1 / 4; }
+  .legal + p { grid-area: 3 / 2; }
+  .top { grid-area: 4 / 1; margin-top: calc(3 * var(--u)); }
+}
+@supports (width: round(up, 1px, 1px)) { @media (min-width: 1180px) { :root { --u: min(12px, round(down, 100vw / 138, 1px)); } } }
+@media (min-width: 640px) and (max-width: 714.98px), (min-width: 1180px) and (max-width: 1379.98px) { :root { --small: 1.09375rem; } } /* the narrower tablet and wide layouts: every button on one line */
+@media (min-width: 1380px) { /* room for larger words in the wide cards */
+  .print p { font-size: 1.25rem; }
+  .builds .prints:has(> :last-child:nth-child(2)) h3 { font-size: 2.1875rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="desk" id="top">
+  <picture>
+    <source media="(max-width: 639.98px)" type="image/avif" srcset="media/desk-phone.avif" width="1120" height="960">
+    <source media="(max-width: 639.98px)" srcset="media/desk-phone.webp" width="1120" height="960">
+    <source type="image/avif" srcset="media/desk-1440.avif 1440w, media/desk-2560.avif 2560w" sizes="100vw">
+    <img src="media/desk-1440.webp" srcset="media/desk-1440.webp 1440w, media/desk-2560.webp 2560w" sizes="100vw" width="2560" height="1440" fetchpriority="high"
+      alt="The Brix Studios workshop: the logo built on a yellow brick wall. In front of it are a half-built blue boat on a cutting mat, pencils and loose bricks.">
+  </picture>
+</header>
+
+<main>
+  <section class="band intro">
+    <div class="inner">
+      <h1><picture><source media="(max-width: 639.98px)" srcset="media/word-h1-phone.avif" width="540" height="348"><img class="word" src="media/word-h1.avif" alt="BUILD • CREATE • ANIMATE" width="1580" height="92"></picture></h1>
+      <p><span class="tile">Original brick builds in 3D animation, <span>one piece at a time.</span><br>With free building instructions.</span></p>
+      <div class="actions">
+        <a class="btn first" href="#builds-title">EXPLORE OUR BUILDS</a>
+        <a class="btn second" href="https://www.youtube.com/@thebrixstudios/shorts">WATCH OUR ANIMATIONS</a>
+      </div>
+      <nav aria-label="Follow for the next build">
+        <h2 id="follow-title"><picture><source media="(max-width: 639.98px)" srcset="media/word-follow-phone.avif" width="716" height="348"><img class="word" src="media/word-follow.avif" alt="Follow for the next build" width="940" height="220"></picture></h2>
+        <ul class="follow">
+          <li><a href="https://www.youtube.com/@thebrixstudios?sub_confirmation=1"><img src="media/logo-youtube.avif" alt="YouTube" width="67" height="67"></a></li>
+          <li><a href="https://www.instagram.com/thebrixstudios/"><img src="media/logo-instagram.avif" alt="Instagram" width="67" height="67"></a></li>
+          <li><a href="https://www.tiktok.com/@thebrixstudios"><img src="media/logo-tiktok.avif" alt="TikTok" width="67" height="67"></a></li>
+          <li><a href="https://www.facebook.com/thebrixstudios"><img src="media/logo-facebook.avif" alt="Facebook" width="67" height="67"></a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band builds" aria-label="Newest builds">
+    <div class="inner">
+      <h2 id="builds-title"><picture><source media="(max-width: 639.98px)" srcset="media/word-newest-phone.avif" width="444" height="220"><img class="word" src="media/word-newest.avif" alt="Newest builds" width="908" height="92" loading="lazy"></picture></h2>
+      <ul class="prints">
+        <!-- update_builds.py adds a card for each new YouTube upload under the next line. You can reword a card; it is never changed again. -->
+<!-- NEW UPLOADS GO HERE -->
+        <li class="print">
+          <img src="media/build-slow-gate.jpg" alt="A brick boy in blue turns a red crank beside large grey gears" width="800" height="987" loading="lazy">
+          <h3>Slow gate</h3>
+          <p>A small version in 240 pieces. In the video, a boy cranks the gate for a tortoise.</p>
+          <a href="https://www.youtube.com/@thebrixstudios/shorts#new" aria-label="Watch on YouTube: Slow gate">Watch on YouTube</a>
+          <a class="more" href="/builds/slow-gate/">Free instructions</a>
+        </li>
+        <li class="print">
+          <img src="media/yt-RJ6I_OgHL8s.jpg" alt="The finished brick cat machine: a turquoise fish machine with a red and white awning and a crank, and a grey cat with big eyes" width="800" height="987" loading="lazy">
+          <h3>Cat machine</h3>
+          <p>110 pieces. In the video, each coin buys the cat a fish.</p>
+          <a href="https://www.youtube.com/shorts/RJ6I_OgHL8s" aria-label="Watch on YouTube: Cat machine">Watch on YouTube</a>
+          <a class="more" href="/builds/cat-machine/">Free instructions</a>
+        </li>
+        <li class="print">
+          <img src="media/yt--Q0oYhaMV-Y.jpg" alt="The finished brick Christmas tree in the snow at night, with a clear red brick on top and two small presents beside it" width="800" height="987" loading="lazy">
+          <h3>Christmas tree</h3>
+          <p>69 pieces. In the video, the last one comes by van.</p>
+          <a href="https://www.youtube.com/shorts/-Q0oYhaMV-Y" aria-label="Watch on YouTube: Christmas tree">Watch on YouTube</a>
+          <a class="more" href="/builds/christmas-tree/">Free instructions</a>
+        </li>
+        <li class="print">
+          <img src="media/build-lighthouse.webp" alt="The finished red and white brick lighthouse on a blue cutting mat, with a small boat beside it" width="864" height="1080" loading="lazy">
+          <h3>Lighthouse</h3>
+          <p>55 pieces. In the video, its lamp lights up at night.</p>
+          <a href="https://www.youtube.com/shorts/hSWjYJ17SdE" aria-label="Watch on YouTube: Lighthouse">Watch on YouTube</a>
+          <a class="more" href="/builds/lighthouse/">Free instructions</a>
+        </li>
+        <!-- Keep this one last. -->
+        <li class="print">
+          <div class="plate"><img src="media/logo-soon.avif" alt="" width="396" height="396" loading="lazy"></div>
+          <h3>Coming soon</h3>
+          <p>The next build is in the works. Follow Brix Studios to see what it turns into.</p>
+          <a href="#follow-title">Follow for it</a>
+        </li>
+      </ul>
+      <a class="all btn" href="/builds/">See all builds</a>
+    </div>
+  </section>
+
+  <!-- FEATURED BUILD, changed by hand. With every new video (README.md, "Change the featured video"): change src (a silent sneak peek under 5 seconds, never the whole film), poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures, both YouTube links, and the three pictures of "How the builds are made" below. -->
+  <section class="band latest" aria-label="The slow gate">
+    <div class="inner">
+      <div class="film">
+      <video id="film" muted playsinline preload="none" poster="media/slow-gate-poster.webp" src="media/slow-gate-preview.mp4" width="720" height="1280"
+        aria-label="Sneak peek of the slow gate, 4 seconds, silent."></video>
+      <a href="https://www.youtube.com/@thebrixstudios/shorts#new"><span>Watch on YouTube</span></a>
+      </div>
+      <div class="story">
+        <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="604" height="604"><img class="word" src="media/word-latest.avif" alt="14 pairs of gears, a gate and a tortoise" width="956" height="348" loading="lazy"></picture></h2>
+        <p><span class="tile">A boy turns a small crank, and each pair of gears makes the turning five times slower. The red wheel at the end lifts the gate for a tortoise. No talking, so it works with the sound off.</span></p>
+        <div class="jump">
+          <h3>Steps in the video</h3>
+          <ol class="steps">
+            <li><img src="media/step-turn.avif" alt="" width="480" height="480" loading="lazy">1 Crank</li>
+            <li><img src="media/step-gears.avif" alt="" width="480" height="480" loading="lazy">2 Gears</li>
+            <li><img src="media/step-years.avif" alt="" width="480" height="480" loading="lazy">3 Years</li>
+            <li><img src="media/step-gate.avif" alt="" width="480" height="480" loading="lazy">4 Gate</li>
+          </ol>
+        </div>
+        <a class="out btn" href="https://www.youtube.com/@thebrixstudios/shorts#new">Watch the whole video</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band about" aria-label="How the builds are made">
+    <div class="inner">
+      <h2 id="about-title"><picture><source media="(max-width: 639.98px)" srcset="media/word-about-phone.avif" width="588" height="348"><source media="(min-width: 1180px)" srcset="media/word-about-wide.avif" width="1612" height="92"><img class="word" src="media/word-about.avif" alt="How the builds are made" width="972" height="220" loading="lazy"></picture></h2>
+      <ol class="prints">
+        <li class="print">
+          <picture><source media="(max-width: 639.98px)" srcset="media/made-design-phone.avif" width="504" height="720">
+          <img src="media/made-design.avif" alt="The small version of the slow gate as a 3D model on a blue grid, pulled apart to show how it fits together" width="960" height="960" loading="lazy"></picture>
+          <h3>01 Design</h3>
+          <p>Models are planned digitally, using accurate brick shapes and geometry.</p>
+        </li>
+        <li class="print">
+          <picture><source media="(max-width: 639.98px)" srcset="media/made-build-phone.avif" width="504" height="720">
+          <img src="media/made-build.avif" alt="The half-built small version of the slow gate: an arch in the air above the brown gate, and the tower of grey gears behind it" width="960" height="960" loading="lazy"></picture>
+          <h3>02 Build</h3>
+          <p>Every piece is assembled in 3D and checked for overlaps.</p>
+        </li>
+        <li class="print">
+          <picture><source media="(max-width: 639.98px)" srcset="media/made-animate-phone.avif" width="504" height="720">
+          <img src="media/made-animate.avif" alt="A guard cranks the spinning gears while a green tortoise waits at the shut gate" width="960" height="960" loading="lazy"></picture>
+          <h3>03 Animate</h3>
+          <p>The finished creation is brought to life through animation and visual storytelling. The clicks are recorded from real bricks.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="inner">
+    <img class="sign" src="media/logo-sign.webp" alt="Brix Studios" width="680" height="199" loading="lazy">
+    <nav aria-label="Brix Studios on social media">
+      <ul class="links">
+        <li><a href="https://www.youtube.com/@thebrixstudios"><img src="media/logo-youtube.avif" alt="" width="67" height="67" loading="lazy">YouTube</a></li>
+        <li><a href="https://www.instagram.com/thebrixstudios/"><img src="media/logo-instagram.avif" alt="" width="67" height="67" loading="lazy">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@thebrixstudios"><img src="media/logo-tiktok.avif" alt="" width="67" height="67" loading="lazy">TikTok</a></li>
+        <li><a href="https://www.facebook.com/thebrixstudios"><img src="media/logo-facebook.avif" alt="" width="67" height="67" loading="lazy">Facebook</a></li>
+      </ul>
+    </nav>
+    <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
+    <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse, the Christmas tree, the cat machine and the slow gate are original designs, not official sets. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
+    <p><span class="tile">Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</span></p>
+    <a class="top" href="#top">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>

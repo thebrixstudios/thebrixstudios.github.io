@@ -6,6 +6,7 @@ CHANNEL = "UCAF_Dh1LaCldSQdZeDb5ueg"  # youtube.com/@thebrixstudios
 SITE = pathlib.Path(__file__).parent / "site"
 MARK = "<!-- NEW UPLOADS GO HERE -->\n"
 LAST = "        <!-- Keep this one last. -->\n"
+SOON = "https://www.youtube.com/@thebrixstudios/shorts#new"  # stands on our pages for a film that is announced and has no address yet
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 
@@ -58,6 +59,13 @@ def add_new(page, feed, save_cover):
             save_cover(v[0])
             page = page.replace(MARK, MARK + card(*v))
     return page
+
+
+def own_address(home, feed):
+    """The announced film's own address once it is out; until then SOON. Its prepared card counts as its card."""
+    cards = home.split(MARK)[-1].split("</ul>")[0]
+    unseen = [link for vid, _, _, link in uploads(feed) if vid not in cards]
+    return unseen[-1] if SOON in cards and unseen else SOON  # the oldest one we don't have yet: anything newer gets a card of its own
 
 
 def all_builds(home):
@@ -167,12 +175,15 @@ def main():
         feed = read_feed()
         if b"<entry>" not in feed:
             raise OSError("its feed has no videos in it")  # the channel has some
-        new = add_new(old, feed, lambda vid: covers.update({vid: cover(vid)}))
+        link = own_address(old, feed)
+        new = add_new(old.replace(SOON, link), feed, lambda vid: covers.update({vid: cover(vid)}))
     except (OSError, http.client.HTTPException, ET.ParseError) as e:  # YouTube's trouble, not ours: nothing is changed and the run stays green
         print(f"::warning::YouTube could not be read, so no new videos were added: {e}. The next run tries again.")
         return
     for vid, picture in covers.items():
         (SITE / f"media/yt-{vid}.jpg").write_bytes(picture)
+    for page in SITE.glob("builds/*/index.html") if link != SOON else ():
+        page.write_text(page.read_text(encoding="utf-8").replace(SOON, link), encoding="utf-8", newline="\n")
     if new != old:
         index.write_text(new, encoding="utf-8", newline="\n")
     print("Added new uploads." if new != old else "Nothing new.")
