@@ -18,7 +18,7 @@ Before every publication GitHub runs `check_site.py` on everything in `site/`. I
 - Every page: a language, its own title, one main heading, words in every link, button and heading, an `alt` on every picture (empty if it is decoration), no `id` used twice.
 - Every page but `404.html` also: its own description and its right address in `canonical`.
 - `site/sitemap.xml` names every public page once, and no other. Not public are `404.html` and a page that says `noindex`, as a build page does until its video is out.
-- Every link, picture, video, font and PDF inside the site exists, with the same capital letters, and isn't empty.
+- Every link, picture, video, font and PDF inside the site exists, with the same capital letters, and isn't empty. A video on a page is 1.5 MB at most: a sneak peek, never the whole film.
 - Links to other sites are not tried: their trouble must not stop us.
 
 ## Where it lives
@@ -32,9 +32,8 @@ GitHub's copy gains new cards by itself. Before changing the copy on the PC, run
 The build pages are written by a tool in the video project. Don't edit them by hand: the next run overwrites them.
 
 ## Change the featured video
-Done with every new video, together with its card: the big film and "How the builds are made" always show the newest one. Put the new video and pictures in `site/media`. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480. No picture or word gives away the ending.
-Web copy of a video (needs ffmpeg): `ffmpeg -i FINAL.mp4 -vf scale=720:1280 -c:v libx264 -crf 25 -g 60 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart site/media/NAME.mp4`
-Silent preview, which plays once by itself: keep it under 5 seconds, with no flashes: `ffmpeg -ss START -t 4.4 -i FINAL.mp4 -an -vf scale=720:1280,fps=30 -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart site/media/NAME-preview.mp4`
+Done with every new video, together with its card: the big film and "How the builds are made" always show the newest one. The page shows only a sneak peek, never the whole film; both links go to YouTube. Put the new clip and pictures in `site/media`. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480. No picture or word gives away the ending.
+Sneak peek (needs ffmpeg), silent, plays once by itself: keep it under 5 seconds, with no flashes and without the ending: `ffmpeg -ss START -t 4.4 -i FINAL.mp4 -an -vf scale=720:1280,fps=30 -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart site/media/NAME-preview.mp4`
 
 The heading is made of bricks: see "The bricks" below. The pictures under "How the builds are made":
 

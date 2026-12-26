@@ -6,7 +6,7 @@ HOME = f"""<!doctype html><html lang="en"><head><title>Home</title><meta name="d
 <link rel="canonical" href="{BASE}/"><meta property="og:image" content="{BASE}/media/share.jpg"><style>body {{ background: url(media/wall.avif) }}/* was url(media/old.avif) */</style>
 <script type="application/ld+json">{{"@id": "{BASE}/#organization", "logo": "{BASE}/media/logo.png"}}</script></head>
 <body style="background: url(media/b.jpg)"><h1><img src="media/a.jpg" alt="Brix"></h1><img src="media/a.jpg" alt="" srcset="media/a.jpg 1x, media/b.jpg 2x">
-<video id="film" src="media/film.mp4" poster="media/a.jpg" data-preview="media/clip.mp4"></video><h2 id="list">Builds</h2><h3 id="café">Curl(ing) stone</h3><a href="#caf%C3%A9">Stone</a>
+<video id="film" src="media/clip.mp4" poster="media/a.jpg"></video><h2 id="list">Builds</h2><h3 id="café">Curl(ing) stone</h3><a href="#caf%C3%A9">Stone</a>
 <a href="/builds/tree/">Tree</a> <a href="#list">List</a> <a href="#top">Up</a> <a href="https://example.com/gone">Elsewhere</a> <a href="mailto:a@example.com">Mail</a><button aria-label="Play"></button></body></html>"""
 TREE = f"""<!doctype html><html lang="en"><head><title>Tree</title><meta name="description" content="A tree."><link rel="canonical" href="{BASE}/builds/tree/"></head>
 <body><h1>Tree</h1><a href="tree.pdf">PDF</a> <a href="/#list">Builds</a></body></html>"""
@@ -16,7 +16,7 @@ MAP = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{B
 
 def check(page=None, old="", new="", drop=None, extra=None):
     """The mistakes found in the small site after one change."""
-    texts = {"index.html": HOME, "builds/tree/index.html": TREE, "404.html": LOST, "sitemap.xml": MAP, **{f"media/{n}": "x" for n in ("a.jpg", "b.jpg", "share.jpg", "logo.png", "wall.avif", "film.mp4", "clip.mp4")}, "builds/tree/tree.pdf": "x"}
+    texts = {"index.html": HOME, "builds/tree/index.html": TREE, "404.html": LOST, "sitemap.xml": MAP, **{f"media/{n}": "x" for n in ("a.jpg", "b.jpg", "share.jpg", "logo.png", "wall.avif", "clip.mp4")}, "builds/tree/tree.pdf": "x"}
     if page:
         assert texts[page].count(old) == 1, (page, old)
         texts[page] = texts[page].replace(old, new)
@@ -61,7 +61,7 @@ for planted, expected in [
     (dict(page=tree, old='"tree.pdf"', new='"http://www.thebrixstudios.com/lost.pdf"'), f"{tree}: not in the site: http://www.thebrixstudios.com/lost.pdf"),
     (dict(page="404.html", old="Not found", new="Home"), "index.html: same title as 404.html"),
     (dict(extra={tree: soon}), f"sitemap.xml: {BASE}/builds/tree/ is not a public page"),
-    (dict(drop="media/film.mp4"), "index.html: not in the site: media/film.mp4"),
+    (dict(extra={"media/clip.mp4": "x" * 1_500_001}), "index.html: too big for a sneak peek, whole films are on YouTube: media/clip.mp4"),
     (dict(drop="media/clip.mp4"), "index.html: not in the site: media/clip.mp4"),
     (dict(page="sitemap.xml", old=f"<url><loc>{BASE}/builds/tree/</loc></url>"), f"sitemap.xml: {BASE}/builds/tree/ is missing"),
     (dict(page="sitemap.xml", old="</urlset>", new=f"<url><loc>{BASE}/old/</loc></url></urlset>"), f"sitemap.xml: {BASE}/old/ is not a public page"),

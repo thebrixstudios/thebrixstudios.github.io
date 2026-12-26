@@ -82,7 +82,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 }
 
 /* Smooth tiles for pictures and small words */
-.print, .steps button { background: var(--paper); border-image: url(media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow); }
+.print, .steps li { background: var(--paper); border-image: url(media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow); }
 .film { box-shadow: var(--shadow); }
 
 /* Buttons keep their studs */
@@ -95,7 +95,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .actions .btn { margin: 0; }
 .first { color: #fff; background-color: var(--mat); border-image-source: url(media/block-blue.avif); }
 .second { background-color: var(--paper); border-image-source: url(media/block-white.avif); }
-.btn:hover, .film button:hover span, .follow a:hover { filter: brightness(1.1); }
+.btn:hover, .film a:hover span, .follow a:hover { filter: brightness(1.1); }
 .btn:active, .follow a:active { transform: translateY(2px); } /* it clicks down */
 .btn:focus-visible { outline-color: #fff; }
 .actions .btn:focus-visible, .follow a:focus-visible { outline-color: #000; }
@@ -152,20 +152,17 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .latest .inner { display: grid; gap: calc(4 * var(--u)); }
 .film { --b: 40; position: relative; width: calc(50 * var(--u)); height: calc(89 * var(--u)); }
 .film video { width: 100%; height: 100%; object-fit: cover; background: var(--sea); }
-.film button { /* covers the silent preview, so a tap anywhere on it plays the film */
+.film a { /* covers the sneak peek, so a tap anywhere on it opens the film on YouTube */
   position: absolute; inset: 0; width: 100%; padding: 0 0 calc(4 * var(--u)); display: grid; place-items: end center;
-  border: 0; background: none; color: #000; font: inherit; cursor: pointer;
+  color: #000; text-decoration: none;
 }
 .film span::before { content: ""; display: inline-block; width: .75em; height: .9em; margin-right: .6em; vertical-align: -.06em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } /* the play mark */
-.film button[hidden] { display: none; }
-.film button:focus-visible { outline-color: #fff; }
+.film a:focus-visible { outline-color: #fff; }
 .latest p, .jump { margin-top: calc(3 * var(--u)); }
 .jump h3 { font-size: var(--small); }
 .steps { margin-top: calc(2 * var(--u)); display: grid; grid-template-columns: repeat(var(--across, 2), calc(var(--step, 24) * var(--u))); gap: calc(2 * var(--u)); }
-.steps button { display: block; width: 100%; padding: 0; border-style: none; color: #000; font: inherit; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.steps li { color: #000; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; overflow-wrap: anywhere; }
 .steps img { width: 100%; height: calc(var(--step, 24) * var(--u)); object-fit: cover; }
-.steps button:hover, .steps [aria-current="true"] { outline: 4px solid var(--wall); }
-.steps button:focus-visible { outline: 4px solid #fff; }
 
 footer { color: #fff; }
 footer.band { padding-bottom: 0; }
@@ -334,27 +331,27 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
     </div>
   </section>
 
-  <!-- FEATURED BUILD, changed by hand. With every new video (README.md, "Change the featured video"): change src, data-preview, poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures and data-at times (seconds), the YouTube link, and the three pictures of "How the builds are made" below. -->
+  <!-- FEATURED BUILD, changed by hand. With every new video (README.md, "Change the featured video"): change src (a silent sneak peek under 5 seconds, never the whole film), poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures, both YouTube links, and the three pictures of "How the builds are made" below. -->
   <section class="band latest" aria-label="The cat machine">
     <div class="inner">
       <div class="film">
-      <video id="film" controls playsinline loop preload="none" poster="media/cat-machine-poster.webp" src="media/cat-machine.mp4" data-preview="media/cat-machine-preview.mp4" width="720" height="1280"
-        aria-label="The cat machine build, 25 seconds. No speech, only brick clicks and music."></video>
-      <button type="button" id="play" hidden><span>Play with sound</span></button>
+      <video id="film" muted playsinline preload="none" poster="media/cat-machine-poster.webp" src="media/cat-machine-preview.mp4" width="720" height="1280"
+        aria-label="Sneak peek of the cat machine build, 4 seconds, silent."></video>
+      <a href="https://www.youtube.com/shorts/RJ6I_OgHL8s"><span>Watch on YouTube</span></a>
       </div>
       <div class="story">
         <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="700" height="604"><img class="word" src="media/word-latest.avif" alt="110 pieces, three fish and a cat with its own plan" width="940" height="476" loading="lazy"></picture></h2>
         <p><span class="tile">A fish machine that works: one coin, one turn of the crank, and a gear and rack push out one fish. A grey cat waits beside it. No talking, so it works with the sound off.</span></p>
-        <div class="jump" hidden>
-          <h3>Jump to a step</h3>
+        <div class="jump">
+          <h3>Steps in the video</h3>
           <ol class="steps">
-            <li><button type="button" data-at="2.2"><img src="media/step-hatch.avif" alt="" width="480" height="480" loading="lazy">1 Hatch</button></li>
-            <li><button type="button" data-at="5"><img src="media/step-crank.avif" alt="" width="480" height="480" loading="lazy">2 Crank</button></li>
-            <li><button type="button" data-at="13"><img src="media/step-roof.avif" alt="" width="480" height="480" loading="lazy">3 Roof</button></li>
-            <li><button type="button" data-at="15.2"><img src="media/step-fish.avif" alt="" width="480" height="480" loading="lazy">4 Fish</button></li>
+            <li><img src="media/step-hatch.avif" alt="" width="480" height="480" loading="lazy">1 Hatch</li>
+            <li><img src="media/step-crank.avif" alt="" width="480" height="480" loading="lazy">2 Crank</li>
+            <li><img src="media/step-roof.avif" alt="" width="480" height="480" loading="lazy">3 Roof</li>
+            <li><img src="media/step-fish.avif" alt="" width="480" height="480" loading="lazy">4 Fish</li>
           </ol>
         </div>
-        <a class="out btn" href="https://www.youtube.com/shorts/RJ6I_OgHL8s">Watch it on YouTube</a>
+        <a class="out btn" href="https://www.youtube.com/shorts/RJ6I_OgHL8s">Watch the whole video</a>
       </div>
     </div>
   </section>
