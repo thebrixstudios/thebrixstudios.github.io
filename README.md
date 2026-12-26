@@ -3,7 +3,7 @@
 A home page, a page with every build (`site/builds/index.html`), and a page with free building instructions for each build in `site/builds/`. Everything the public sees is in `site/`. New YouTube uploads add themselves to the home page.
 
 ## How new videos appear
-Every hour GitHub runs `update_builds.py`. It reads the channel's public YouTube feed, adds a card with the cover, title and date for each new upload, and publishes the page. GitHub may start a run late.
+Twice an hour GitHub runs `update_builds.py`. It reads the channel's public YouTube feed, adds a card with the cover, title and date for each new upload, and publishes the page. GitHub may start a run late.
 - The same videos go to every app, so only YouTube is read. Instagram needs a developer app with keys that expire.
 - You can reword a card. It is never changed again.
 - A video deleted from YouTube keeps its card: remove its `<li>` from `site/index.html` yourself.
@@ -38,6 +38,12 @@ The build pages are written by a tool in the video project. Don't edit them by h
 - `next/` can be read by everyone: no PDF and no whole film in it.
 - Don't change `site/index.html` before the hour, or the release stops. If you must, write the new `python release.py stamp` into `next/when.json`.
 - To call it off, delete `next/` and push.
+
+The PDF opens by itself too, once the film is out. It waits in `locked/` together with its finished page, encrypted. Its key is the film's own YouTube description, which nobody outside can read before the film is public. From the time in `locked/when.json` on, the timed runs look for the film and open the file.
+
+- The description on YouTube must be the one the file was locked with. Changed it? Lock the file again.
+- Never write that description anywhere public before the film is out.
+- To call it off, delete `locked/` and push.
 
 ## Change the featured video
 Done with every new video, together with its card: the big film and "How the builds are made" always show the newest one. The page shows only a sneak peek, never the whole film; both links go to YouTube. Put the new clip and pictures in `site/media`. In `site/index.html`, find `FEATURED BUILD` and change everything the note there lists. The poster is 720 x 1280, the step pictures 480 x 480. No picture or word gives away the ending.
