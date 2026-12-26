@@ -1,7 +1,7 @@
 name: Website
 on:
   schedule:
-    - cron: "17 * * * *" # every hour; GitHub may start it late
+    - cron: "17,47 * * * *" # twice an hour; GitHub may start it late, or leave one out
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,10 +10,10 @@ permissions:
   pages: write
   id-token: write
 jobs:
-  wait: # the hourly run waits for a film's hour when one is ready in next/ (release.py); your own pushes never wait
+  wait: # the timed run waits for a film's hour when one is ready in next/ or locked/ (release.py); your own pushes never wait
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 190
+    timeout-minutes: 230
     steps:
       - uses: actions/checkout@v7
         with:
