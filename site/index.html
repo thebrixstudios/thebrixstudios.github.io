@@ -38,7 +38,7 @@
 :root {
   --wall: #f6c23b;    /* the yellow plate */
   --tile: #000;       /* the logo plate */
-  --sea: #1a2b47;     /* the lighthouse's night */
+  --sea: #1a2b47;     /* the dark blue plate */
   --mat: #2b4db9;     /* the blue plate */
   --paper: #fff;
   --smooth: #f3c146; --edge: #fff8; /* a smooth tile in the plate's own colour, and the light on its edge */
@@ -71,7 +71,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
 #follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 40; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 43; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
 /* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
@@ -82,7 +82,7 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 }
 
 /* Smooth tiles for pictures and small words */
-.flat, .print, .steps button { background: var(--paper); border-image: url(media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow); }
+.print, .steps button { background: var(--paper); border-image: url(media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow); }
 .film { box-shadow: var(--shadow); }
 
 /* Buttons keep their studs */
@@ -141,10 +141,9 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 .plate img { filter: drop-shadow(.3rem .4rem .25rem #0006); width: calc(24.75 * var(--u)); translate: calc(.375 * var(--u)) calc(.375 * var(--u)); } /* half of the shadow's 3/4 stud, so the bricks are in the middle */
 
 @media (max-width: 639.98px) { /* phones: the picture beside the words, so the three steps read as one list */
-  .about .print { display: grid; grid-template: auto 1fr / calc(16 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); min-height: calc(23 * var(--u)); } /* 23 studs show the whole lighthouse */
+  .about .print { display: grid; grid-template: auto 1fr / calc(16 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); min-height: calc(23 * var(--u)); } /* 23 studs show the whole build */
   .about .print img { grid-area: 1 / 1 / -1; height: 0; min-height: 100%; margin: 0; } /* as tall as the words */
   .about .print p { overflow-wrap: anywhere; }
-  .about li:last-child img { object-position: 20%; }
   .about li + li::before { top: calc(-1.5 * var(--u)); left: calc(7 * var(--u)); width: calc(2 * var(--u)); height: var(--u); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 }
 
@@ -170,14 +169,14 @@ h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-ti
 
 footer { color: #fff; }
 footer.band { padding-bottom: 0; }
-.write { overflow-wrap: anywhere; } /* the address, at double text size */
+.write { overflow-wrap: anywhere; } /* the address */
 .intro::before, footer::after { content: ""; display: block; height: calc(10 * var(--u)); margin-top: calc(6 * var(--u)); background: #f6c23b url(media/stud-row.avif) 0 50% / calc(10 * var(--u)) round no-repeat; } /* the BRIX stud (brand/GUIDE.md), as on the back of the PDF manuals; "round" keeps every stud whole */
 .intro::before { margin: 0 0 calc(4 * var(--u)); } /* and a row under the desk */
 footer .inner { display: grid; gap: calc(3 * var(--u)); }
-.sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: cover; }
-.links { display: flex; flex-wrap: wrap; padding: var(--u); color: #000; font-size: var(--small); }
+.sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: contain; object-position: 0; } /* art/cut_sign.py */
+.links { display: flex; flex-wrap: wrap; font-size: var(--small); }
 .links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
-.links a { display: flex; align-items: center; gap: var(--u); padding: calc(1.5 * var(--u)) var(--u); text-decoration: none; }
+.links a { display: flex; align-items: center; gap: calc(1.5 * var(--u)); padding: calc(1.5 * var(--u)) 0; text-decoration: none; }
 .links img { width: calc(5 * var(--u)); }
 .links a:hover { text-decoration: underline; }
 .top { justify-self: start; padding: .75rem 0; font-size: var(--small); }
@@ -205,7 +204,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .sign { width: calc(44 * var(--u)); height: calc(13 * var(--u)); }
   .links { justify-content: space-between; }
   .links li { flex: none; }
-  .links a { padding: var(--u); }
+  .links a { padding: 0; }
 }
 @supports (width: round(up, 1px, 1px)) { @media (min-width: 640px) { :root { --u: round(down, 100vw / 102, 1px); } .intro .tile { --row: round(up, max(2.1rem, 5 * var(--u)), var(--u)); } } }
 @media (min-width: 816px) { /* three across, once their buttons fit on one line; two or four cards stay two across */
@@ -214,7 +213,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 57; } #about-title { --w: 100; }
+  #latest-title { --w: 58; } #about-title { --w: 100; }
   .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
   .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
   .actions .btn { --b: 32; padding-inline: var(--u); }
@@ -244,13 +243,15 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
   .steps { --step: 19; }
   .out { --b: 40; }
   .all { --b: 48; }
-  footer .inner { grid-template-columns: repeat(2, 1fr); gap: calc(4 * var(--u)); }
-  footer .flat { grid-area: 1 / 2; align-self: start; }
+  footer .inner { grid-template: auto auto 1fr auto / repeat(2, 1fr); gap: 0 calc(4 * var(--u)); } /* the logo beside the apps; under them two blocks of text that start on one line */
+  footer nav { align-self: center; }
   .links a { flex-direction: column; line-height: 1; } /* the logo above its name: beside it, four don't fit */
   .links img { width: calc(7 * var(--u)); }
-  .sign { grid-row: 1 / 3; }
+  .write, .legal { margin-top: calc(4 * var(--u)); }
   .write { grid-area: 2 / 2; }
-  .top { grid-column: 1; }
+  .legal { grid-area: 2 / 1 / 4; }
+  .legal + p { grid-area: 3 / 2; }
+  .top { grid-area: 4 / 1; margin-top: calc(3 * var(--u)); }
 }
 @supports (width: round(up, 1px, 1px)) { @media (min-width: 1180px) { :root { --u: min(12px, round(down, 100vw / 138, 1px)); } } }
 @media (min-width: 640px) and (max-width: 714.98px), (min-width: 1180px) and (max-width: 1379.98px) { :root { --small: 1.09375rem; } } /* the narrower tablet and wide layouts: every button on one line */
@@ -333,27 +334,27 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
     </div>
   </section>
 
-  <!-- FEATURED BUILD, changed by hand. For another video change src, data-preview, poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures and data-at times (seconds), and the YouTube link. -->
-  <section class="band latest" aria-label="The Christmas tree">
+  <!-- FEATURED BUILD, changed by hand. With every new video (README.md, "Change the featured video"): change src, data-preview, poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures and data-at times (seconds), the YouTube link, and the three pictures of "How the builds are made" below. -->
+  <section class="band latest" aria-label="The cat machine">
     <div class="inner">
       <div class="film">
-      <video id="film" controls playsinline loop preload="none" poster="media/christmas-tree-poster.webp" src="media/christmas-tree.mp4" data-preview="media/christmas-tree-preview.mp4" width="720" height="1280"
-        aria-label="The Christmas tree build, 19 seconds. No speech, only brick clicks and music."></video>
+      <video id="film" controls playsinline loop preload="none" poster="media/cat-machine-poster.webp" src="media/cat-machine.mp4" data-preview="media/cat-machine-preview.mp4" width="720" height="1280"
+        aria-label="The cat machine build, 25 seconds. No speech, only brick clicks and music."></video>
       <button type="button" id="play" hidden><span>Play with sound</span></button>
       </div>
       <div class="story">
-        <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="652" height="732"><img class="word" src="media/word-latest.avif" alt="69 pieces, one tree, and the last piece comes by van" width="924" height="476" loading="lazy"></picture></h2>
-        <p><span class="tile">A white van sets off with one red brick on its roof. Meanwhile the tree goes up, layer by layer. Then the van brings the top piece. No talking, so it works with the sound off.</span></p>
+        <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="700" height="604"><img class="word" src="media/word-latest.avif" alt="110 pieces, three fish and a cat with its own plan" width="940" height="476" loading="lazy"></picture></h2>
+        <p><span class="tile">A fish machine that works: one coin, one turn of the crank, and a gear and rack push out one fish. A grey cat waits beside it. No talking, so it works with the sound off.</span></p>
         <div class="jump" hidden>
           <h3>Jump to a step</h3>
           <ol class="steps">
-            <li><button type="button" data-at="0"><img src="media/step-van.avif" alt="" width="480" height="480" loading="lazy">1 Van</button></li>
-            <li><button type="button" data-at="1.7"><img src="media/step-branches.avif" alt="" width="480" height="480" loading="lazy">2 Tree</button></li>
-            <li><button type="button" data-at="10"><img src="media/step-baubles.avif" alt="" width="480" height="480" loading="lazy">3 Baubles</button></li>
-            <li><button type="button" data-at="14"><img src="media/step-top.avif" alt="" width="480" height="480" loading="lazy">4 Top</button></li>
+            <li><button type="button" data-at="2.2"><img src="media/step-hatch.avif" alt="" width="480" height="480" loading="lazy">1 Hatch</button></li>
+            <li><button type="button" data-at="5"><img src="media/step-crank.avif" alt="" width="480" height="480" loading="lazy">2 Crank</button></li>
+            <li><button type="button" data-at="13"><img src="media/step-roof.avif" alt="" width="480" height="480" loading="lazy">3 Roof</button></li>
+            <li><button type="button" data-at="15.2"><img src="media/step-fish.avif" alt="" width="480" height="480" loading="lazy">4 Fish</button></li>
           </ol>
         </div>
-        <a class="out btn" href="https://www.youtube.com/shorts/-Q0oYhaMV-Y">Watch it on YouTube</a>
+        <a class="out btn" href="https://www.youtube.com/shorts/RJ6I_OgHL8s">Watch it on YouTube</a>
       </div>
     </div>
   </section>
@@ -364,17 +365,19 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
       <ol class="prints">
         <li class="print">
           <picture><source media="(max-width: 639.98px)" srcset="media/made-design-phone.avif" width="504" height="720">
-          <img src="media/made-design.avif" alt="The lighthouse as a 3D model on a blue grid, pulled apart into its pieces" width="960" height="960" loading="lazy"></picture>
+          <img src="media/made-design.avif" alt="The cat machine as a 3D model on a blue grid, pulled apart into its pieces" width="960" height="960" loading="lazy"></picture>
           <h3>01 Design</h3>
           <p>Models are planned digitally, using accurate brick shapes and geometry.</p>
         </li>
         <li class="print">
-          <img src="media/made-build.avif" alt="A long grey brick in the air above the lighthouse's base, with loose red and white bricks around it on a cutting mat" width="960" height="960" loading="lazy">
+          <picture><source media="(max-width: 639.98px)" srcset="media/made-build-phone.avif" width="504" height="720">
+          <img src="media/made-build.avif" alt="A turquoise brick in the air above the half-built machine, with a grey brick cat beside it and loose bricks in a tray" width="960" height="960" loading="lazy"></picture>
           <h3>02 Build</h3>
           <p>Every piece is assembled in 3D and checked for overlaps.</p>
         </li>
         <li class="print">
-          <img src="media/made-animate.avif" alt="The finished lighthouse at sea at night, its beam shining across the water" width="960" height="960" loading="lazy">
+          <picture><source media="(max-width: 639.98px)" srcset="media/made-animate-phone.avif" width="504" height="720">
+          <img src="media/made-animate.avif" alt="The finished machine with its crank, and the cat looking at the orange fish in front of it" width="960" height="960" loading="lazy"></picture>
           <h3>03 Animate</h3>
           <p>The finished creation is brought to life through animation and visual storytelling. The clicks are recorded from real bricks.</p>
         </li>
@@ -385,8 +388,8 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 
 <footer class="band">
   <div class="inner">
-    <img class="sign" src="media/logo-sign.webp" alt="Brix Studios" width="762" height="226" loading="lazy">
-    <nav class="flat" aria-label="Brix Studios on social media">
+    <img class="sign" src="media/logo-sign.webp" alt="Brix Studios" width="680" height="199" loading="lazy">
+    <nav aria-label="Brix Studios on social media">
       <ul class="links">
         <li><a href="https://www.youtube.com/@thebrixstudios"><img src="media/logo-youtube.avif" alt="" width="67" height="67" loading="lazy">YouTube</a></li>
         <li><a href="https://www.instagram.com/thebrixstudios/"><img src="media/logo-instagram.avif" alt="" width="67" height="67" loading="lazy">Instagram</a></li>
@@ -395,7 +398,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
       </ul>
     </nav>
     <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
-    <p><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse, the Christmas tree and the cat machine are original designs, not official sets. This page has no cookies, trackers or sign-up forms.</span></p>
+    <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse, the Christmas tree and the cat machine are original designs, not official sets. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
     <p><span class="tile">Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</span></p>
     <a class="top" href="#top">Back to top</a>
   </div>

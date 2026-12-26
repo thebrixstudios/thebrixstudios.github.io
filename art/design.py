@@ -1,4 +1,4 @@
-"""python art/design.py EXPLODED.png : puts the render of art/exploded.py on a blue drawing grid, square, and for phones the pulled-apart tower alone (needs Pillow)"""
+"""python art/design.py EXPLODED.png : puts the render of art/exploded.py on a blue drawing grid, square, and for phones the pulled-apart build alone (needs Pillow)"""
 import sys
 from PIL import Image, ImageDraw
 art = Image.open(sys.argv[1]).convert("RGBA"); N = 1080
