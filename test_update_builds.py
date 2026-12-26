@@ -1,7 +1,7 @@
 """Run: python test_update_builds.py"""
 import contextlib, io, pathlib, re, tempfile, urllib.error
 import update_builds
-from update_builds import LAST, MARK, SITE, add_new, all_builds
+from update_builds import LAST, MARK, SITE, SOON, add_new, all_builds, own_address
 
 def entry(vid, title, day, kind="shorts/"):
     return (f'<entry><yt:videoId>{vid}</yt:videoId><title>{title}</title>'
@@ -29,7 +29,13 @@ try:
 except ValueError:
     pass
 
-home = (SITE / "index.html").read_text(encoding="utf-8")
+lighthouse, gate = entry("AAAAAAAAAAA", "Lighthouse", "2026-12-21"), entry("DDDDDDDDDDD", "Gate", "2026-12-27")
+waiting = page.replace(MARK, MARK + f'<li><a href="{SOON}">gate</a></li>\n')
+assert own_address(waiting, feed(lighthouse)) == SOON                      # announced, not out yet
+assert own_address(waiting, feed(gate, lighthouse)) == "https://www.youtube.com/shorts/DDDDDDDDDDD"
+assert own_address(page, f) == SOON                                        # nothing announced
+
+home = (SITE / "index.html").read_text(encoding="utf-8").replace(SOON, "https://www.youtube.com/shorts/EEEEEEEEEEE")  # also right while a film is announced
 real_cards = home.split(MARK)[1].split(LAST)[0].count('<li class="print">')
 many = add_new(home, feed(*(entry(f"{n:011}", f"Film {n} &amp; co", "2026-12-28") for n in range(9))), lambda vid: None)
 every = all_builds(many)
@@ -66,17 +72,21 @@ except urllib.error.URLError:
     assert len(tries) == 4  # it gives up, and main() makes that a warning
 
 wait, update_builds.time.sleep = update_builds.time.sleep, lambda seconds: None
+trial = tempfile.TemporaryDirectory()                                       # never the real site
+update_builds.SITE = pathlib.Path(trial.name)
+(update_builds.SITE / "index.html").write_text(home, encoding="utf-8")
 for trouble in (down,                                                       # no feed
                 lambda url: b"<html>sorry",                                 # a page instead of the feed
                 lambda url: feed(),                                         # a feed without videos
                 lambda url: feed(entry("ZZZZZZZZZZZ", "New", "2026-12-30")) if "feeds" in url else b"",  # an empty cover
                 lambda url: feed(entry("ZZZZZZZZZZZ", "New", "2026-12-30")) if "feeds" in url else down(url)):  # no cover
     update_builds.get = trouble
-    before = {p: p.stat().st_mtime_ns for p in SITE.rglob("*")}
+    before = {p: p.stat().st_mtime_ns for p in update_builds.SITE.rglob("*")}
     with contextlib.redirect_stdout(io.StringIO()) as said:
         update_builds.main()  # YouTube's trouble doesn't fail the run
     assert "::warning::YouTube could not be read" in said.getvalue()
-    assert before == {p: p.stat().st_mtime_ns for p in SITE.rglob("*")}     # and changes nothing in the site
+    assert before == {p: p.stat().st_mtime_ns for p in update_builds.SITE.rglob("*")}  # and changes nothing in the site
+trial.cleanup()
 with tempfile.TemporaryDirectory() as d:                                    # and when all goes well, page and cover are written
     update_builds.SITE = pathlib.Path(d)
     (update_builds.SITE / "media").mkdir()
@@ -91,6 +101,14 @@ with tempfile.TemporaryDirectory() as d:                                    # an
     update_builds.write_all_builds()
     assert written == (update_builds.SITE / "builds/index.html").stat().st_mtime_ns  # nothing new, nothing written
     assert (update_builds.SITE / "media/yt-ZZZZZZZZZZZ.jpg").read_bytes() == b"cover"
+    (update_builds.SITE / "index.html").write_text(home.replace(MARK, MARK + f'<li class="print"><a href="{SOON}">gate</a></li>\n'), encoding="utf-8")  # an announced film comes out
+    (update_builds.SITE / "builds/gate").mkdir()
+    (update_builds.SITE / "builds/gate/index.html").write_text(f'<a href="{SOON}">gate</a>', encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()):
+        update_builds.main()
+    for name in ("index.html", "builds/gate/index.html"):
+        text = (update_builds.SITE / name).read_text(encoding="utf-8")
+        assert SOON not in text and "shorts/ZZZZZZZZZZZ" in text and "yt-ZZZZZZZZZZZ" not in text, name  # its own address, no second card
 update_builds.get, update_builds.time.sleep, update_builds.SITE = real, wait, SITE
 
 for name in ("index.html", "404.html"):  # every picture, video and font the pages name must exist
