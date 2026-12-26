@@ -92,7 +92,8 @@ def all_builds(home):
 {here(part("<style>.*?</style>"))}
 <style>
 /* every build */
-.home {{ display: inline-block; padding: calc(2 * var(--u)) 0 0; font-size: var(--small); }}
+.home {{ display: inline-block; padding-top: calc(2 * var(--u)); }}
+.home img {{ width: calc(34 * var(--u)); }}
 .head {{ display: grid; gap: calc(3 * var(--u)); }}
 .head h1 {{ font-size: 2.1875rem; font-weight: 400; line-height: 1.2; }}
 .every {{ background-color: var(--mat); background-image: url(/media/plate-blue.avif); }}
@@ -116,7 +117,7 @@ def all_builds(home):
 <main>
   <section class="band">
     <div class="inner head">
-      <nav aria-label="Brix Studios"><a class="home" href="/">Brix Studios</a></nav>
+      <nav aria-label="Brix Studios"><a class="home" href="/"><img src="/media/logo-sign.webp" alt="Brix Studios" width="680" height="199"></a></nav>
       <h1>All builds</h1>
       <p><span class="tile">Every build, newest first. Look for the free building instructions.</span></p>
     </div>

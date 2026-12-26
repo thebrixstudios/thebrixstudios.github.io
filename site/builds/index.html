@@ -160,6 +160,7 @@ footer.band { padding-bottom: 0; }
 .intro::before { margin: 0 0 calc(4 * var(--u)); } /* and a row under the desk */
 footer .inner { display: grid; gap: calc(3 * var(--u)); }
 .sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: contain; object-position: 0; } /* art/cut_sign.py */
+footer .tile a { padding-block: .5em; } /* a bigger place to tap; the lines stay where they are */
 .links { display: flex; flex-wrap: wrap; font-size: var(--small); }
 .links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
 .links a { display: flex; align-items: center; gap: calc(1.5 * var(--u)); padding: calc(1.5 * var(--u)) 0; text-decoration: none; }
@@ -249,7 +250,8 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 </style>
 <style>
 /* every build */
-.home { display: inline-block; padding: calc(2 * var(--u)) 0 0; font-size: var(--small); }
+.home { display: inline-block; padding-top: calc(2 * var(--u)); }
+.home img { width: calc(34 * var(--u)); }
 .head { display: grid; gap: calc(3 * var(--u)); }
 .head h1 { font-size: 2.1875rem; font-weight: 400; line-height: 1.2; }
 .every { background-color: var(--mat); background-image: url(/media/plate-blue.avif); }
@@ -273,7 +275,7 @@ footer .inner { display: grid; gap: calc(3 * var(--u)); }
 <main>
   <section class="band">
     <div class="inner head">
-      <nav aria-label="Brix Studios"><a class="home" href="/">Brix Studios</a></nav>
+      <nav aria-label="Brix Studios"><a class="home" href="/"><img src="/media/logo-sign.webp" alt="Brix Studios" width="680" height="199"></a></nav>
       <h1>All builds</h1>
       <p><span class="tile">Every build, newest first. Look for the free building instructions.</span></p>
     </div>
