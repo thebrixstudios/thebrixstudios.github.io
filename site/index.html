@@ -333,27 +333,17 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
     </div>
   </section>
 
-  <!-- FEATURED BUILD, changed by hand. With every new video (README.md, "Change the featured video"): change src (a silent sneak peek under 5 seconds, never the whole film), poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures, both YouTube links, and the three pictures of "How the builds are made" below. -->
-  <section class="band latest" aria-label="The cat machine">
+  <!-- FEATURED BUILD: a teaser until the film is out. release.py then puts the prepared home page from next/ in its place. -->
+  <section class="band latest" aria-label="Coming soon: the slow gate">
     <div class="inner">
       <div class="film">
-      <video id="film" muted playsinline preload="none" poster="media/cat-machine-poster.webp" src="media/cat-machine-preview.mp4" width="720" height="1280"
-        aria-label="Sneak peek of the cat machine build, 4 seconds, silent."></video>
-      <a href="https://www.youtube.com/shorts/RJ6I_OgHL8s"><span>Watch on YouTube</span></a>
+      <video id="film" muted playsinline preload="none" poster="media/slow-gate-poster.webp" src="media/slow-gate-preview.mp4" width="720" height="1280"
+        aria-label="Sneak peek of the slow gate, 4 seconds, silent."></video>
       </div>
-      <div class="story">
-        <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="700" height="604"><img class="word" src="media/word-latest.avif" alt="110 pieces, three fish and a cat with its own plan" width="940" height="476" loading="lazy"></picture></h2>
-        <p><span class="tile">A fish machine that works: one coin, one turn of the crank, and a gear and rack push out one fish. A grey cat waits beside it. No talking, so it works with the sound off.</span></p>
-        <div class="jump">
-          <h3>Steps in the video</h3>
-          <ol class="steps">
-            <li><img src="media/step-hatch.avif" alt="" width="480" height="480" loading="lazy">1 Hatch</li>
-            <li><img src="media/step-crank.avif" alt="" width="480" height="480" loading="lazy">2 Crank</li>
-            <li><img src="media/step-roof.avif" alt="" width="480" height="480" loading="lazy">3 Roof</li>
-            <li><img src="media/step-fish.avif" alt="" width="480" height="480" loading="lazy">4 Fish</li>
-          </ol>
-        </div>
-        <a class="out btn" href="https://www.youtube.com/shorts/RJ6I_OgHL8s">Watch the whole video</a>
+      <div class="story" style="align-content: start">
+        <h2 id="latest-title" style="--w: 27"><img class="word" src="media/word-soon.avif" alt="Coming soon" width="444" height="220" loading="lazy"></h2>
+        <p><span class="tile">Our next film is the slow gate: a boy turns a small crank, and each pair of gears makes the turning five times slower. It comes out on 27 December, Philippine time. In New York that is the evening of 26 December. Until then, here is a silent sneak peek of 4 seconds.</span></p>
+        <a class="out btn" href="/builds/slow-gate/">See the slow gate</a>
       </div>
     </div>
   </section>
