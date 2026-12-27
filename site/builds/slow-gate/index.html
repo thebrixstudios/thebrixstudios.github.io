@@ -7,7 +7,6 @@
 <title>Slow gate: free brick building instructions | Brix Studios</title>
 <meta name="description" content="A small version of the gate from the film, in 240 pieces, with a tortoise that waits. Turn the crank and 14 pairs of gears pass it on, each wheel five times slower than the one before.">
 <meta name="theme-color" content="#f6c23b">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Slow gate: free brick building instructions">
 <meta property="og:description" content="A small version of the gate from the film, in 240 pieces, with a tortoise that waits. Turn the crank and 14 pairs of gears pass it on, each wheel five times slower than the one before.">
@@ -61,7 +60,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
 #follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 43; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 37; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
 /* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
@@ -202,7 +201,7 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
 }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 58; } #about-title { --w: 100; }
+  #latest-title { --w: 59; } #about-title { --w: 100; }
   .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
   .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
   .actions .btn { --b: 32; padding-inline: var(--u); }
@@ -267,10 +266,7 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
 .pair { display: grid; gap: calc(3 * var(--u)); }
 @media (min-width: 640px) { .look { grid-template-columns: repeat(3, 1fr); } .facts { grid-template-columns: repeat(4, auto); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(4 * var(--u)); align-items: start; } .pair .btn { width: 100%; } .pair .facts { grid-template-columns: 1fr 1fr; } }
 .words { display: grid; gap: calc(3 * var(--u)); }
-.latest h2 { font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
-.latest .story { display: grid; align-content: start; gap: calc(3 * var(--u)); }
 </style>
-<script src="/site.js" defer></script>
 </head>
 <body>
 <main>
@@ -283,22 +279,10 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
       <div class="words">
       <p><span class="tile">A small version of the gate from the film, in 240 pieces, with a tortoise that waits. Turn the crank and 14 pairs of gears pass it on, each wheel five times slower than the one before. The long wall, the village and the figures in the film are not part of these instructions. At half a turn of the crank a second, the red wheel needs about 387 years for one turn. Checked by computer, not yet built with real bricks.</span></p>
       <dl class="card facts"><div><dt>Pieces</dt><dd>240</dd></div><div><dt>Difficulty</dt><dd>Hard</dd></div><div><dt>Building time</dt><dd>About 80 minutes (estimate)</dd></div><div><dt>Finished size</dt><dd>17 x 10 x 21 cm</dd></div></dl>
-      <p><span class="tile">The free PDF for building it with LEGO® bricks opens here as soon as the video is out.</span></p>
-      
+      <a class="btn first" href="the-slow-gate-manual.pdf" download>DOWNLOAD THE PDF</a>
+      <p><span class="tile">Free PDF for building it with LEGO® bricks. No sign-up, 11.4 MB.</span></p>
+      <a class="btn second" href="https://www.youtube.com/shorts/tnfEDE4j6fA">WATCH THE BUILD</a>
       </div>
-      </div>
-    </div>
-  </section>
-  <section class="band latest" aria-label="The film">
-    <div class="inner">
-      <div class="film">
-      <video id="film" muted playsinline preload="none" poster="/media/slow-gate-poster.webp" src="/media/slow-gate-preview.mp4" width="720" height="1280"
-        aria-label="Sneak peek of the slow gate, 4 seconds, silent."></video>
-      <a href="https://www.youtube.com/@thebrixstudios/shorts#new"><span>Watch on YouTube</span></a>
-      </div>
-      <div class="story">
-        <h2>Watch the film</h2>
-        <p><span class="tile">Here is a silent sneak peek of 4 seconds. The film comes out on 27 December, Philippine time, on YouTube, Facebook, Instagram and TikTok.</span></p>
       </div>
     </div>
   </section>
