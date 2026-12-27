@@ -71,7 +71,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
 #follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 43; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 37; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
 /* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
@@ -212,7 +212,7 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
 }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 58; } #about-title { --w: 100; }
+  #latest-title { --w: 59; } #about-title { --w: 100; }
   .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
   .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
   .actions .btn { --b: 32; padding-inline: var(--u); }
@@ -301,6 +301,13 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
         <!-- update_builds.py adds a card for each new YouTube upload under the next line. You can reword a card; it is never changed again. -->
 <!-- NEW UPLOADS GO HERE -->
         <li class="print">
+          <img src="media/build-slow-gate.jpg" alt="A brick boy in blue turns a red crank beside large grey gears" width="800" height="987" loading="lazy">
+          <h3>Slow gate</h3>
+          <p>A small version in 240 pieces. In the video, a boy cranks the gate for a tortoise.</p>
+          <a href="https://www.youtube.com/@thebrixstudios/shorts#new" aria-label="Watch on YouTube: Slow gate">Watch on YouTube</a>
+          <a class="more" href="/builds/slow-gate/">Free instructions</a>
+        </li>
+        <li class="print">
           <img src="media/yt-RJ6I_OgHL8s.jpg" alt="The finished brick cat machine: a turquoise fish machine with a red and white awning and a crank, and a grey cat with big eyes" width="800" height="987" loading="lazy">
           <h3>Cat machine</h3>
           <p>110 pieces. In the video, each coin buys the cat a fish.</p>
@@ -333,17 +340,27 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
     </div>
   </section>
 
-  <!-- FEATURED BUILD: a teaser until the film is out. release.py then puts the prepared home page from next/ in its place. -->
-  <section class="band latest" aria-label="Coming soon: the slow gate">
+  <!-- FEATURED BUILD, changed by hand. With every new video (README.md, "Change the featured video"): change src (a silent sneak peek under 5 seconds, never the whole film), poster, aria-label, the words, the brick heading (art/bricks.py), the four step pictures, both YouTube links, and the three pictures of "How the builds are made" below. -->
+  <section class="band latest" aria-label="The slow gate">
     <div class="inner">
       <div class="film">
       <video id="film" muted playsinline preload="none" poster="media/slow-gate-poster.webp" src="media/slow-gate-preview.mp4" width="720" height="1280"
         aria-label="Sneak peek of the slow gate, 4 seconds, silent."></video>
+      <a href="https://www.youtube.com/@thebrixstudios/shorts#new"><span>Watch on YouTube</span></a>
       </div>
-      <div class="story" style="align-content: start">
-        <h2 id="latest-title" style="--w: 27"><img class="word" src="media/word-soon.avif" alt="Coming soon" width="444" height="220" loading="lazy"></h2>
-        <p><span class="tile">Our next film is the slow gate: a boy turns a small crank, and each pair of gears makes the turning five times slower. It comes out on 27 December, Philippine time. In New York that is the evening of 26 December. Until then, here is a silent sneak peek of 4 seconds.</span></p>
-        <a class="out btn" href="/builds/slow-gate/">See the slow gate</a>
+      <div class="story">
+        <h2 id="latest-title"><picture><source media="(max-width: 1179.98px)" srcset="media/word-latest-phone.avif" width="604" height="604"><img class="word" src="media/word-latest.avif" alt="14 pairs of gears, a gate and a tortoise" width="956" height="348" loading="lazy"></picture></h2>
+        <p><span class="tile">A boy turns a small crank, and each pair of gears makes the turning five times slower. The red wheel at the end lifts the gate for a tortoise. No talking, so it works with the sound off.</span></p>
+        <div class="jump">
+          <h3>Steps in the video</h3>
+          <ol class="steps">
+            <li><img src="media/step-turn.avif" alt="" width="480" height="480" loading="lazy">1 Crank</li>
+            <li><img src="media/step-gears.avif" alt="" width="480" height="480" loading="lazy">2 Gears</li>
+            <li><img src="media/step-years.avif" alt="" width="480" height="480" loading="lazy">3 Years</li>
+            <li><img src="media/step-gate.avif" alt="" width="480" height="480" loading="lazy">4 Gate</li>
+          </ol>
+        </div>
+        <a class="out btn" href="https://www.youtube.com/@thebrixstudios/shorts#new">Watch the whole video</a>
       </div>
     </div>
   </section>
@@ -354,19 +371,19 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
       <ol class="prints">
         <li class="print">
           <picture><source media="(max-width: 639.98px)" srcset="media/made-design-phone.avif" width="504" height="720">
-          <img src="media/made-design.avif" alt="The cat machine as a 3D model on a blue grid, pulled apart into its pieces" width="960" height="960" loading="lazy"></picture>
+          <img src="media/made-design.avif" alt="The small version of the slow gate as a 3D model on a blue grid, pulled apart to show how it fits together" width="960" height="960" loading="lazy"></picture>
           <h3>01 Design</h3>
           <p>Models are planned digitally, using accurate brick shapes and geometry.</p>
         </li>
         <li class="print">
           <picture><source media="(max-width: 639.98px)" srcset="media/made-build-phone.avif" width="504" height="720">
-          <img src="media/made-build.avif" alt="A turquoise brick in the air above the half-built machine, with a grey brick cat beside it and loose bricks in a tray" width="960" height="960" loading="lazy"></picture>
+          <img src="media/made-build.avif" alt="The half-built small version of the slow gate: an arch in the air above the brown gate, and the tower of grey gears behind it" width="960" height="960" loading="lazy"></picture>
           <h3>02 Build</h3>
           <p>Every piece is assembled in 3D and checked for overlaps.</p>
         </li>
         <li class="print">
           <picture><source media="(max-width: 639.98px)" srcset="media/made-animate-phone.avif" width="504" height="720">
-          <img src="media/made-animate.avif" alt="The finished machine with its crank, and the cat looking at the orange fish in front of it" width="960" height="960" loading="lazy"></picture>
+          <img src="media/made-animate.avif" alt="A guard cranks the spinning gears while a green tortoise waits at the shut gate" width="960" height="960" loading="lazy"></picture>
           <h3>03 Animate</h3>
           <p>The finished creation is brought to life through animation and visual storytelling. The clicks are recorded from real bricks.</p>
         </li>
@@ -387,7 +404,7 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
       </ul>
     </nav>
     <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
-    <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse, the Christmas tree and the cat machine are original designs, not official sets. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
+    <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse, the Christmas tree, the cat machine and the slow gate are original designs, not official sets. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
     <p><span class="tile">Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</span></p>
     <a class="top" href="#top">Back to top</a>
   </div>

@@ -60,7 +60,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
 #follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 43; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 37; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
 /* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
@@ -201,7 +201,7 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
 }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 58; } #about-title { --w: 100; }
+  #latest-title { --w: 59; } #about-title { --w: 100; }
   .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
   .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
   .actions .btn { --b: 32; padding-inline: var(--u); }
@@ -286,6 +286,13 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
       <h2 class="unseen">Newest first</h2>
       <ul class="prints">
         <li class="print">
+          <img src="/media/build-slow-gate.jpg" alt="A brick boy in blue turns a red crank beside large grey gears" width="800" height="987" loading="lazy">
+          <h3>Slow gate</h3>
+          <p>A small version in 240 pieces. In the video, a boy cranks the gate for a tortoise.</p>
+          <a href="https://www.youtube.com/@thebrixstudios/shorts#new" aria-label="Watch on YouTube: Slow gate">Watch on YouTube</a>
+          <a class="more" aria-label="Free instructions: Slow gate" href="/builds/slow-gate/">Free instructions</a>
+        </li>
+        <li class="print">
           <img src="/media/yt-RJ6I_OgHL8s.jpg" alt="The finished brick cat machine: a turquoise fish machine with a red and white awning and a crank, and a grey cat with big eyes" width="800" height="987" loading="lazy">
           <h3>Cat machine</h3>
           <p>110 pieces. In the video, each coin buys the cat a fish.</p>
@@ -324,7 +331,7 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
       </ul>
     </nav>
     <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
-    <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse, the Christmas tree and the cat machine are original designs, not official sets. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
+    <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The lighthouse, the Christmas tree, the cat machine and the slow gate are original designs, not official sets. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
     <p><span class="tile">Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</span></p>
     <a class="top" href="#top">Back to top</a>
   </div>
