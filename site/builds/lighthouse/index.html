@@ -265,6 +265,8 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
 .look { display: grid; gap: calc(2 * var(--u)); }
 .pair { display: grid; gap: calc(3 * var(--u)); }
 @media (min-width: 640px) { .look { grid-template-columns: repeat(3, 1fr); } .facts { grid-template-columns: repeat(4, auto); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(4 * var(--u)); align-items: start; } .pair .btn { width: 100%; } .pair .facts { grid-template-columns: 1fr 1fr; } }
+.get { display: grid; gap: calc(2 * var(--u)); }
+@media (min-width: 640px) { .get { grid-template-columns: 1fr 1fr; gap: calc(4 * var(--u)); align-items: center; } .get .btn { width: 100%; } }
 .words { display: grid; gap: calc(3 * var(--u)); }
 </style>
 </head>
@@ -274,14 +276,17 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
     <div class="inner build">
       <nav aria-label="Brix Studios"><a class="home" href="/"><img src="/media/logo-sign.webp" alt="Brix Studios" width="680" height="199"></a></nav>
       <h1>Lighthouse: free brick building instructions</h1>
+      <div class="get">
+      <a class="btn first" href="lights-out-manual.pdf" download>DOWNLOAD THE PDF</a>
+      <p><span class="tile">Free PDF for building it with LEGO® bricks. No sign-up, 4.7 MB.</span></p>
+      </div>
       <div class="pair">
       <div class="card main"><img src="build.webp" width="960" height="1143" alt="The finished lighthouse: a red and white tower on grey rocks, with a small red tug boat beside it"></div>
       <div class="words">
       <p><span class="tile">A red and white lighthouse with a small tug boat, in 55 pieces. Follow 22 steps, from the base plates to the little tug boat. The light in the video is part of the animation; the model&#x27;s lamp doesn&#x27;t light up.</span></p>
+      <p><span class="tile">Checked by computer, not yet built with real bricks.</span></p>
       <dl class="card facts"><div><dt>Pieces</dt><dd>55</dd></div><div><dt>Difficulty</dt><dd>Easy</dd></div><div><dt>Building time</dt><dd>About 15 minutes (estimate)</dd></div><div><dt>Finished size</dt><dd>8 x 8 x 15.5 cm</dd></div></dl>
-      <a class="btn first" href="lights-out-manual.pdf" download>DOWNLOAD THE PDF</a>
-      <p><span class="tile">Free PDF for building it with LEGO® bricks. No sign-up, 4.7 MB.</span></p>
-      <a class="btn second" href="https://www.youtube.com/shorts/hSWjYJ17SdE">WATCH THE BUILD</a>
+      <a class="btn second" href="https://www.youtube.com/shorts/hSWjYJ17SdE">WATCH ON YOUTUBE</a>
       </div>
       </div>
     </div>
