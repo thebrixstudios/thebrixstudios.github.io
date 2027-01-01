@@ -7,6 +7,7 @@ BASE = "https://thebrixstudios.com"
 SITE = pathlib.Path(__file__).parent / "site"
 PEEK = 1_500_000  # shortcut: size stands for length; a clip of under 5 seconds is about 0.5 MB, a whole film over 4
 NOT_PUBLIC = {"404.html"}  # needs no description, and stays out of the sitemap
+NEEDED = (".pdf", ".mp4", ".webm", ".mov", ".webp", ".avif", ".png", ".jpg", ".svg", ".woff", ".woff2")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -42,7 +43,10 @@ class Page(html.parser.HTMLParser):
         if "id" in a:
             self.ids.append(a["id"])
         if a.get("rel") != "canonical":  # that one is compared with the page's own address
-            self.refs += [a[k] for k in ("href", "xlink:href", "src", "data", "poster") if k in a]
+            self.refs += [a[k] for k in ("href", "xlink:href", "src", "data", "poster", "data-poster") if k in a]
+        self.refs += [a["href"] + file for file in a.get("data-more", "").split()]  # a card's other pictures, which site.js loads
+        if step := re.fullmatch(r"page-(\d+)", a.get("id", "")):
+            self.refs.append(f"small-{step[1]}.webp")  # the step's small picture, which steps.js loads
         self.refs += [part.split()[0] for part in a.get("srcset", "").split(",") if part.strip()]
         if tag == "img" and "alt" not in a:  # alt="" is right for decoration
             self.wrong.append(f"picture without alt: {a.get('src')}")
@@ -115,9 +119,20 @@ def problems(site=SITE):
     return found
 
 
+def unused(site=SITE):
+    """Files that no page uses: only a warning, they do no harm."""
+    used = set()
+    for p in site.rglob("*.html"):
+        at = f"{BASE}/{p.relative_to(site).as_posix()}"
+        used |= {urllib.parse.unquote(urllib.parse.urlsplit(urllib.parse.urljoin(at, ref.strip())).path).lstrip("/") for ref in Page(p.read_text(encoding="utf-8")).refs}
+    return [n for n in sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()) if n.endswith(NEEDED) and n not in used]
+
+
 if __name__ == "__main__":
     found = problems()
     for line in found:
         print(f"::error::{line}")  # GitHub shows this on the run's page
+    for name in unused():
+        print(f"::warning::no page uses {name}")
     print(f"{len(found)} to fix" if found else "All pages are fine.")
     sys.exit(bool(found))

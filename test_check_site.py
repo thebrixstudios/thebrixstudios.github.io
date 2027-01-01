@@ -1,6 +1,6 @@
 """Run: python test_check_site.py. Plants one mistake at a time in a small site and expects exactly that one to be found."""
 import pathlib, tempfile
-from check_site import BASE, problems
+from check_site import BASE, problems, unused
 
 HOME = f"""<!doctype html><html lang="en"><head><title>Home</title><meta name="description" content="All builds.">
 <link rel="canonical" href="{BASE}/"><meta property="og:image" content="{BASE}/media/share.jpg"><style>body {{ background: url(media/wall.avif) }}/* was url(media/old.avif) */</style>
@@ -9,14 +9,14 @@ HOME = f"""<!doctype html><html lang="en"><head><title>Home</title><meta name="d
 <video id="film" src="media/clip.mp4" poster="media/a.jpg"></video><h2 id="list">Builds</h2><h3 id="café">Curl(ing) stone</h3><a href="#caf%C3%A9">Stone</a>
 <a href="/builds/tree/">Tree</a> <a href="#list">List</a> <a href="#top">Up</a> <a href="https://example.com/gone">Elsewhere</a> <a href="mailto:a@example.com">Mail</a><button aria-label="Play"></button></body></html>"""
 TREE = f"""<!doctype html><html lang="en"><head><title>Tree</title><meta name="description" content="A tree."><link rel="canonical" href="{BASE}/builds/tree/"></head>
-<body><h1>Tree</h1><a href="tree.pdf">PDF</a> <a href="/#list">Builds</a></body></html>"""
+<body><h1>Tree</h1><a href="tree.pdf">PDF</a> <a href="/#list">Builds</a><video data-poster="/media/a.jpg"></video><a href="./" data-more="side.webp">Tree</a><div id="page-1"></div></body></html>"""
 LOST = '<!doctype html><html lang="en"><head><title>Not found</title></head><body><h1>Not here</h1><a href="/">Home</a></body></html>'
 MAP = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BASE}/</loc></url><url><loc>{BASE}/builds/tree/</loc></url></urlset>'
 
 
-def check(page=None, old="", new="", drop=None, extra=None):
+def check(page=None, old="", new="", drop=None, extra=None, look=problems):
     """The mistakes found in the small site after one change."""
-    texts = {"index.html": HOME, "builds/tree/index.html": TREE, "404.html": LOST, "sitemap.xml": MAP, **{f"media/{n}": "x" for n in ("a.jpg", "b.jpg", "share.jpg", "logo.png", "wall.avif", "clip.mp4")}, "builds/tree/tree.pdf": "x"}
+    texts = {"index.html": HOME, "builds/tree/index.html": TREE, "404.html": LOST, "sitemap.xml": MAP, **{f"media/{n}": "x" for n in ("a.jpg", "b.jpg", "share.jpg", "logo.png", "wall.avif", "clip.mp4")}, "builds/tree/tree.pdf": "x", "builds/tree/side.webp": "x", "builds/tree/small-1.webp": "x"}
     if page:
         assert texts[page].count(old) == 1, (page, old)
         texts[page] = texts[page].replace(old, new)
@@ -26,10 +26,11 @@ def check(page=None, old="", new="", drop=None, extra=None):
         for name, text in texts.items():
             (pathlib.Path(d) / name).parent.mkdir(parents=True, exist_ok=True)
             (pathlib.Path(d) / name).write_text(text, encoding="utf-8")
-        return problems(pathlib.Path(d))
+        return look(pathlib.Path(d))
 
 
 assert check() == [], check()
+assert check(look=unused) == [] and check(extra={"media/old.avif": "x"}, look=unused) == ["media/old.avif"]
 unlisted = f"<url><loc>{BASE}/builds/tree/</loc></url>"
 soon = TREE.replace("<head>", '<head><meta name="robots" content="noindex">')  # as tools/publish.py writes a page before its video is out
 assert check("sitemap.xml", unlisted, extra={"builds/tree/index.html": soon}) == []
@@ -52,6 +53,9 @@ for planted, expected in [
     (dict(page=tree, old="tree.pdf"), f"{tree}: empty link or file name"),
     (dict(drop="builds/tree/tree.pdf"), f"{tree}: not in the site: tree.pdf"),
     (dict(extra={"builds/tree/tree.pdf": ""}), f"{tree}: empty file: tree.pdf"),
+    (dict(drop="builds/tree/side.webp"), f"{tree}: not in the site: ./side.webp"),
+    (dict(drop="builds/tree/small-1.webp"), f"{tree}: not in the site: small-1.webp"),
+    (dict(page=tree, old="/media/a.jpg", new="/media/lost.jpg"), f"{tree}: not in the site: /media/lost.jpg"),
     (dict(drop="media/b.jpg"), "index.html: not in the site: media/b.jpg"),
     (dict(drop="media/wall.avif"), "index.html: not in the site: media/wall.avif"),
     (dict(drop="media/share.jpg"), f"index.html: not in the site: {BASE}/media/share.jpg"),

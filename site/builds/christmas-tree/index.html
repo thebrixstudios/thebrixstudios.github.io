@@ -1,320 +1,110 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas tree: free brick building instructions | Brix Studios</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" href="/fonts/rubik.woff" as="font" type="font/woff" crossorigin><title>Christmas tree: free brick building instructions | Brix Studios</title>
 <meta name="description" content="A Christmas tree with three layers of snow, 18 baubles and two presents, in 69 pieces. Follow 23 steps, from the red base to the clear red brick on top.">
-<meta name="theme-color" content="#f6c23b">
+<meta name="theme-color" content="#12395a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Christmas tree: free brick building instructions">
 <meta property="og:description" content="A Christmas tree with three layers of snow, 18 baubles and two presents, in 69 pieces. Follow 23 steps, from the red base to the clear red brick on top.">
 <meta property="og:url" content="https://thebrixstudios.com/builds/christmas-tree/">
+<meta property="og:site_name" content="Brix Studios">
 <meta property="og:image" content="https://thebrixstudios.com/builds/christmas-tree/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The finished Christmas tree: green slopes with three layers of snow, red and gold baubles, a clear red brick on top and two small presents beside it">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://thebrixstudios.com/builds/christmas-tree/">
-<link rel="icon" href="/media/icon-48.png" sizes="48x48">
-<link rel="apple-touch-icon" href="/media/icon-180.png">
-<!-- Written by tools/publish.py in the video project: change it there, or the next run overwrites it. The look comes from the home page. -->
-<style>
-@font-face { font-family: Bricks; src: url(/fonts/bricks.woff) format("woff"); font-weight: 100 900; font-display: block; } /* art/brickfont.py */
-@font-face { font-family: Plex; src: url(/fonts/IBMPlexSans-Regular.woff2) format("woff2"); font-display: swap; }
+<link rel="canonical" href="https://thebrixstudios.com/builds/christmas-tree/"><link rel="icon" href="/media/icon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/media/icon-180.png"><style>
+@font-face { font-family: Rubik; src: url(/fonts/rubik.woff) format("woff"); font-weight: 400 700; font-display: swap; }
+:root { --yellow: #febf32; --blue: #103756; --ink: #103756; --link: #24668f; --grey: #4c5d6e; --line: #dfe5ea; --soft: #f1f5f8; --plate: 36px; --pad: clamp(1rem, 3vw, 2.25rem); }
+* { box-sizing: border-box; margin: 0; } html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { font: 400 1rem/1.625 Rubik, system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: clip; overflow-wrap: anywhere; min-height: 100vh; display: flex; flex-direction: column; } main { flex: 1; }
+img, video { display: block; max-width: 100%; height: auto; } a { color: inherit; text-underline-offset: .2em; } ul, ol { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; letter-spacing: -.025em; } h1 { font-size: 1.75rem; line-height: 1.25; } h2 { font-size: 1.4rem; line-height: 1.25; } h3 { font-size: 1rem; line-height: 1.375; font-weight: 600; letter-spacing: 0; } p { color: #3c5063; } .small { color: var(--grey); font-size: .875rem; } .hero p, .panel p, footer p { color: inherit; }
+svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; } button { font: inherit; color: inherit; border: 0; cursor: pointer; } .hide, .skip { position: absolute; clip-path: inset(50%); } .skip:focus { position: static; clip-path: none; }
+.in { width: min(100% - 2rem, 72rem); margin-inline: auto; } section { padding: 1.5rem 0; } .first { padding-top: 1.25rem; } .hero + section { padding-top: 2.5rem; }
 
-:root {
-  --wall: #f6c23b;    /* the yellow plate */
-  --tile: #000;       /* the logo plate */
-  --sea: #1a2b47;     /* the dark blue plate */
-  --mat: #2b4db9;     /* the blue plate */
-  --paper: #fff;
-  --smooth: #f3c146; --edge: #fff8; /* a smooth tile in the plate's own colour, and the light on its edge */
-  --shadow: 1px 2px 4px rgb(0 0 0 / .5);
-  /* The whole page stands on one baseplate. --u is one stud, always whole pixels. Every width, height and gap below counts studs,
-     and every line of text is a whole number of studs high, so everything lands on the grid. --n is how many studs wide the page is; keep it even. */
-  --u: 6px; --n: 50;
-  --text: 1.3125rem;  /* 7 pixels of text size is 1 pixel of brick: use 14, 21, 28 or 35 pixels, divided by 16 */
-  --small: 1.09375rem;
-  --line: 1.25em; --row: 2.25rem;
-}
-@supports (width: round(up, 1px, 1px)) { :root { --u: round(down, 100vw / 53, 1px); --line: round(up, 1.15em, var(--u)); --row: round(up, 2.1rem, var(--u)); } }
-
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { overflow-x: clip; font: 400 var(--text)/var(--line) Bricks, system-ui, sans-serif; background: var(--wall); color: var(--tile); }
-img, video { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-underline-offset: .2em; }
-h3, p { font-size: inherit; font-weight: 400; line-height: var(--line); text-wrap: balance; }
-ul, ol { list-style: none; padding: 0; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-
-/* The plate, rendered by art/bricks.py. Its studs start at the left edge of .inner */
-.band { padding: calc(6 * var(--u)) 0; background: var(--wall) url(/media/plate-yellow.avif) 50% 0 / calc(8 * var(--u)); }
-.inner { width: calc(var(--n) * var(--u)); margin-inline: auto; }
-.builds { background-color: var(--mat); background-image: url(/media/plate-blue.avif); }
-.latest { --smooth: #303c54; --edge: #fff3; background-color: var(--sea); background-image: url(/media/plate-navy.avif); }
-footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); background-image: url(/media/plate-black.avif); }
-
-/* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
-.word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
-#follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 43; } #about-title { --w: 36; }
-.follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
-
-/* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
-.tile {
-  display: block; padding: 0 var(--u); font: 400 1.125rem/var(--row) Plex, system-ui, sans-serif;
-  background: linear-gradient(var(--edge) 1px, #0000 1px, #0000 calc(100% - 2px), #0005 calc(100% - 2px)) 0 0 / 100% var(--row) var(--smooth);
-  box-shadow: var(--shadow); text-wrap: pretty;
-}
-
-/* Smooth tiles for pictures and small words */
-.print, .steps li { background: var(--paper); border-image: url(/media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow); }
-.film { box-shadow: var(--shadow); }
-
-/* Buttons keep their studs */
-.btn, .film span, .print a {
-  display: block; width: calc(var(--b) * var(--u)); padding: calc(2 * var(--u)); color: #000; font-size: var(--small); line-height: var(--line); text-align: center; text-decoration: none;
-  background: var(--wall); border-image: url(/media/block-yellow.avif) 25% fill / var(--u) round; box-shadow: var(--shadow);
-}
-.btn { --b: 50; margin-top: calc(4 * var(--u)); }
-.actions { display: grid; gap: calc(2 * var(--u)); }
-.actions .btn { margin: 0; }
-.first { color: #fff; background-color: var(--mat); border-image-source: url(/media/block-blue.avif); }
-.second { background-color: var(--paper); border-image-source: url(/media/block-white.avif); }
-.btn:hover, .film a:hover span, .follow a:hover { filter: brightness(1.1); }
-.btn:active, .follow a:active { transform: translateY(2px); } /* it clicks down */
-.btn:focus-visible { outline-color: #fff; }
-.actions .btn:focus-visible, .follow a:focus-visible { outline-color: #000; }
-
-/* Opening: the desk, then the plate */
-.desk img { width: 100%; }
-.intro.band { padding-top: 0; }
-.intro .inner { display: grid; gap: calc(4 * var(--u)); }
-.follow { display: grid; grid-template-columns: repeat(4, calc(var(--w) * var(--u))); gap: calc(2 * var(--u)); }
-.follow a { display: block; height: calc(var(--w) * var(--u)); font-size: .875rem; }
-.tile span { display: inline-block; } /* a phrase stays on one line */
-.intro nav { display: grid; gap: calc(4 * var(--u)); margin-top: calc(2 * var(--u)); }
-
-/* Cards: the builds on the blue plate, and how they are made on the yellow one. --card and --pic are studs wide and high */
-.prints { --cards: 1; --card: 50; --pic: 50; --gap: 3; display: grid; grid-template-columns: repeat(var(--cards), calc(var(--card) * var(--u))); gap: calc(var(--gap) * var(--u)); margin-top: calc(4 * var(--u)); }
-.print { position: relative; display: flex; flex-direction: column; gap: var(--u) 0; padding-bottom: calc(2 * var(--u)); color: #000; }
-.print > :not(:first-child) { margin-inline: calc(2 * var(--u)); }
-.print > picture { display: contents; }
-.print source { display: none; } /* or it takes a place in the grid */
-.print > img, .print picture img, .plate { width: 100%; height: calc(var(--pic) * var(--u)); margin-bottom: var(--u); object-fit: cover; }
-.print h3 { font-size: 1.3125rem; overflow-wrap: anywhere; }
-.print p { font: 400 1.125rem/1.45 Plex, system-ui, sans-serif; text-wrap: pretty; }
-.print a { --b: calc(var(--card) - 4); margin-top: auto; padding-inline: var(--u); font-size: var(--label, var(--small)); }
-.print a::before { content: ""; position: absolute; inset: 0; } /* the whole card opens the link */
-.builds .print:hover { filter: brightness(1.05); } /* on the card: a filter on the link would shrink its click area */
-.print .more { position: relative; background: var(--mat); color: #fff; border-image-source: url(/media/block-blue.avif); margin-top: 0; } /* a second button on the card: the building instructions */
-.print .more::before { content: none; }
-.print a:focus-visible { outline: 0; }
-.print a:focus-visible::before { outline: 4px solid var(--wall); outline-offset: 3px; }
-.print .more:focus-visible { outline: 4px solid #000; outline-offset: 2px; }
-.builds .print:nth-child(n+4):not(:last-child) { display: none; } /* phones: the newest three, then the coming one */
-.builds .prints { --pic: 60; }
-.about .prints { /* one instruction sheet, with an arrow from each step to the next */
-  --gap: 2; --card: 46; padding: calc(2 * var(--u)); background: var(--paper); border-image: url(/media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow);
-}
-.about .print { padding: 0; background: none; border-image: none; box-shadow: none; }
-.about .print > * { margin-inline: 0; }
-.about li + li::before { content: ""; position: absolute; top: calc((var(--pic) / 2 - 1) * var(--u)); left: calc(-1.5 * var(--u)); width: var(--u); height: calc(2 * var(--u)); background: #000; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.plate { /* the coming build, on large BRIX studs: about 10 small ones wide, and only whole ones; what is left over stays smooth, above and below */
-  --pic: 36; --stud: calc(var(--card) / round(var(--card) / 10, 1)); display: grid; place-items: center;
-  padding-block: calc(max(0, (mod(var(--pic) + 1, var(--stud)) - 1) / 2) * var(--u)); background: url(/media/plate-grey.avif) 0 0 / calc(10 * var(--u)) auto round repeat content-box, #7d8079;
-}
-.plate img { filter: drop-shadow(.3rem .4rem .25rem #0006); width: calc(24.75 * var(--u)); translate: calc(.375 * var(--u)) calc(.375 * var(--u)); } /* half of the shadow's 3/4 stud, so the bricks are in the middle */
-
-@media (max-width: 639.98px) { /* phones: the picture beside the words, so the three steps read as one list */
-  .about .print { display: grid; grid-template: auto 1fr / calc(16 * var(--u)) 1fr; column-gap: calc(2 * var(--u)); min-height: calc(23 * var(--u)); } /* 23 studs show the whole build */
-  .about .print img { grid-area: 1 / 1 / -1; height: 0; min-height: 100%; margin: 0; } /* as tall as the words */
-  .about .print p { overflow-wrap: anywhere; }
-  .about li + li::before { top: calc(-1.5 * var(--u)); left: calc(7 * var(--u)); width: calc(2 * var(--u)); height: var(--u); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-}
-
-/* Featured build: the page goes dark with the video */
-.latest { color: #fff; }
-.latest .inner { display: grid; gap: calc(4 * var(--u)); }
-.film { --b: 40; position: relative; width: calc(50 * var(--u)); height: calc(89 * var(--u)); }
-.film video { width: 100%; height: 100%; object-fit: cover; background: var(--sea); }
-.film a { /* covers the sneak peek, so a tap anywhere on it opens the film on YouTube */
-  position: absolute; inset: 0; width: 100%; padding: 0 0 calc(4 * var(--u)); display: grid; place-items: end center;
-  color: #000; text-decoration: none;
-}
-.film span::before { content: ""; display: inline-block; width: .75em; height: .9em; margin-right: .6em; vertical-align: -.06em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } /* the play mark */
-.film a:focus-visible { outline-color: #fff; }
-.latest p, .jump { margin-top: calc(3 * var(--u)); }
-.jump h3 { font-size: var(--small); }
-.steps { margin-top: calc(2 * var(--u)); display: grid; grid-template-columns: repeat(var(--across, 2), calc(var(--step, 24) * var(--u))); gap: calc(2 * var(--u)); }
-.steps li { color: #000; font-size: var(--small); line-height: calc(var(--line) + 2 * var(--u)); text-align: center; overflow-wrap: anywhere; }
-.steps img { width: 100%; height: calc(var(--step, 24) * var(--u)); object-fit: cover; }
-
-footer { color: #fff; }
-footer.band { padding-bottom: 0; }
-.write { overflow-wrap: anywhere; } /* the address */
-.intro::before, footer::after { content: ""; display: block; height: calc(10 * var(--u)); margin-top: calc(6 * var(--u)); background: #f6c23b url(/media/stud-row.avif) 0 50% / calc(10 * var(--u)) round no-repeat; } /* the BRIX stud (brand/GUIDE.md), as on the back of the PDF manuals; "round" keeps every stud whole */
-.intro::before { margin: 0 0 calc(4 * var(--u)); } /* and a row under the desk */
-footer .inner { display: grid; gap: calc(3 * var(--u)); }
-.sign { width: calc(50 * var(--u)); height: calc(15 * var(--u)); object-fit: contain; object-position: 0; } /* art/cut_sign.py */
-footer .tile a { padding-block: .5em; } /* a bigger place to tap; the lines stay where they are */
-footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear of the words and lines round it */
-.links { display: flex; flex-wrap: wrap; font-size: var(--small); }
-.links li { flex: 1 0 50%; } /* two and two; a name too wide for half gets its own line */
-.links a { display: flex; align-items: center; gap: calc(1.5 * var(--u)); padding: calc(1.5 * var(--u)) 0; text-decoration: none; }
-.links img { width: calc(5 * var(--u)); }
-.links a:hover { text-decoration: underline; }
-.top { justify-self: start; padding: .75rem 0; font-size: var(--small); }
-
-@media (min-width: 640px) {
-  :root { --n: 98; --text: 1.75rem; --small: 1.3125rem; }
-  h1 { --w: 98; } #follow-title { --w: 58; } #builds-title { --w: 56; } #about-title { --w: 60; }
-  .desk img { height: min(38vw, 52svh); object-fit: cover; object-position: 50% 56%; }
-  .actions { grid-template-columns: 1fr 1fr; }
-  .actions .btn { --b: 48; }
-  .intro .tile { font-size: max(1.0625rem, 2.45 * var(--u)); }
-  .intro nav { grid-template-columns: 1fr auto; column-gap: calc(2 * var(--u)); align-items: center; }
-  .follow { --w: 7; }
-  .prints, .builds .prints { --cards: 2; --card: 48; --pic: 56; --gap: 2; }
-  .plate { --pic: inherit; }
-  .about .prints { --cards: 3; --card: 30; --pic: 30; }
-  .builds .print:nth-child(4):not(:last-child), .builds .print:nth-child(5):not(:last-child) { display: flex; }
-  .latest .inner { grid-template-columns: calc(47 * var(--u)) 1fr; grid-template-rows: auto 1fr; gap: calc(3 * var(--u)) calc(4 * var(--u)); }
-  .story { display: contents; }
-  .film { --b: 43; width: auto; height: calc(84 * var(--u)); grid-row: 1 / 3; }
-  .latest p, .jump, .out { margin-top: 0; }
-  .jump, .out { grid-column: 1 / -1; }
-  .steps { --across: 4; --step: 23; }
-  .all { --b: 66; }
-  .sign { width: calc(44 * var(--u)); height: calc(13 * var(--u)); }
-  .links { justify-content: space-between; }
-  .links li { flex: none; }
-  .links a { padding: 0; }
-}
-@supports (width: round(up, 1px, 1px)) { @media (min-width: 640px) { :root { --u: round(down, 100vw / 102, 1px); } .intro .tile { --row: round(up, max(2.1rem, 5 * var(--u)), var(--u)); } } }
-@media (min-width: 816px) { /* three across, once their buttons fit on one line; two or four cards stay two across */
-  .builds .prints { --cards: 3; --card: 30; --pic: 36; --gap: 4; --label: 1.09375rem; }
-  .builds .prints:has(> :last-child:nth-child(2)), .builds .prints:has(> :last-child:nth-child(4)) { --cards: 2; --card: 48; --pic: 56; --gap: 2; --label: var(--small); }
-}
-@media (min-width: 1180px) {
-  :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 58; } #about-title { --w: 100; }
-  .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
-  .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
-  .actions .btn { --b: 32; padding-inline: var(--u); }
-  .intro nav { grid-column: 1 / -1; margin-top: calc(3 * var(--u)); }
-  .follow { --w: 11; }
-  .prints, .builds .prints { --cards: 4; --card: 32; --pic: 40; --gap: 2; --label: var(--small); }
-  .builds .prints:has(> :last-child:is(:nth-child(3), :nth-child(5), :nth-child(6))) { --cards: 3; --card: 42; --pic: 52; --gap: 4; } /* five or six: two rows of three, so the last card doesn't stand alone */
-  .about .prints { --cards: 3; --card: 42; --pic: 42; }
-  @supports selector(&) { /* browsers that cannot nest rules keep the tablet cards */
-    .builds .prints:has(> :last-child:nth-child(2)) { /* two cards: the picture on the left, the words on the right */
-      --card: 66; --pic: 40;
-      & .print { display: grid; grid-template: 1fr auto auto 1fr / calc(34 * var(--u)) 1fr; padding: 0; }
-      &:has(.more) .print { grid-template-rows: 1fr auto auto calc(7 * var(--u)) 1fr; } /* a place for the second button on both cards, so titles and buttons stay in line */
-      & .print > * { grid-column: 2; }
-      & .print > :first-child { grid-area: 1 / 1 / -1; margin: 0; }
-      & h3 { align-self: end; font-size: 1.75rem; }
-      & p { min-height: 4.35em; } /* three lines, so both titles and both buttons line up */
-      & .print a { --b: 28; margin-top: var(--u); }
-    }
-  }
-  .about h3 { font-size: 1.75rem; }
-  .builds .prints:has(> :last-child:nth-child(4)) { --cards: 4; --card: 32; --pic: 40; }
-  .builds .print:nth-child(-n+7):not(:last-child) { display: flex; }
-  .latest .inner { grid-template: auto / calc(46 * var(--u)) 1fr; gap: calc(6 * var(--u)); }
-  .story { display: grid; gap: calc(3 * var(--u)); align-content: space-between; }
-  .film { --b: 38; height: calc(82 * var(--u)); grid-row: 1; }
-  .steps { --step: 19; }
-  .out { --b: 40; }
-  .all { --b: 48; }
-  footer .inner { grid-template: auto auto 1fr auto / repeat(2, 1fr); gap: 0 calc(4 * var(--u)); } /* the logo beside the apps; under them two blocks of text that start on one line */
-  footer nav { align-self: center; }
-  .links a { flex-direction: column; line-height: 1; } /* the logo above its name: beside it, four don't fit */
-  .links img { width: calc(7 * var(--u)); }
-  .write, .legal { margin-top: calc(4 * var(--u)); }
-  .write { grid-area: 2 / 2; }
-  .legal { grid-area: 2 / 1 / 4; }
-  .legal + p { grid-area: 3 / 2; }
-  .top { grid-area: 4 / 1; margin-top: calc(3 * var(--u)); }
-}
-@supports (width: round(up, 1px, 1px)) { @media (min-width: 1180px) { :root { --u: min(12px, round(down, 100vw / 138, 1px)); } } }
-@media (min-width: 640px) and (max-width: 714.98px), (min-width: 1180px) and (max-width: 1379.98px) { :root { --small: 1.09375rem; } } /* the narrower tablet and wide layouts: every button on one line */
-@media (min-width: 1380px) { /* room for larger words in the wide cards */
-  .print p { font-size: 1.25rem; }
-  .builds .prints:has(> :last-child:nth-child(2)) h3 { font-size: 2.1875rem; }
-}
+.bar { background: var(--blue); color: #fff; } .bar .in { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding-block: .75rem; } .bar img { height: 2.75rem; width: auto; } .bar a { text-decoration: none; } .wide a { padding: .5rem .75rem; border-radius: .625rem; } .wide a:hover { background: rgb(255 255 255 / .12); } .bar li { font-size: .9375rem; font-weight: 500; }
+.find { order: 3; flex: 1 1 100%; position: relative; color: var(--grey); } .find svg { position: absolute; left: 1rem; top: .8rem; } .find input { width: 100%; height: 2.85rem; padding: 0 1rem 0 2.9rem; border: 0; border-radius: 2rem; background: #fff; color: var(--ink); font: inherit; font-size: 1rem; } .find input::placeholder { color: var(--grey); opacity: 1; }
+.bar nav { margin-left: auto; } .menu > summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; list-style: none; } .menu > summary::-webkit-details-marker { display: none; } .menu { position: static; } .bar .in { position: relative; z-index: 5; } .menu ul { position: absolute; right: 0; top: 3.9rem; z-index: 6; min-width: 12rem; padding: .5rem 1.25rem; background: #fff; color: var(--ink); border-radius: .6rem; box-shadow: 0 6px 24px rgb(0 20 40 / .4); } .menu li a { display: flex; padding: .7rem 0; } .wide { display: none; }
+.bar :focus-visible, .hero :focus-visible, .panel :focus-visible, footer :focus-visible { outline-color: var(--yellow); } .menu ul :focus-visible { outline-color: var(--blue); }
+.btn { display: inline-block; max-width: 100%; padding: .75rem 1.4rem; font-weight: 600; border-radius: .875rem; background: var(--yellow); color: var(--blue); font-size: 1rem; line-height: 1.5; text-align: center; text-decoration: none; } .btn:hover { filter: brightness(1.08); }
+.red, .build .acts > .red:first-child { background: #ff2942; color: #fff; font-size: 1.1875rem; line-height: 1.26; font-weight: 700; } .line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #b9c3cd; }
+main > .hero { padding: 0; background: linear-gradient(170deg, #38629a, #4b77ae); color: #fff; overflow: hidden; } .hero > .in { padding-top: 1.75rem; display: grid; gap: 1rem; } .hero h1 { line-height: 1.18; } .hero p { margin: .9rem 0 1.4rem; } .hero .go2 { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; } .hero .go2 a:not(.btn) { padding: .5rem 0; line-height: 1.3; font-weight: 500; text-decoration: none; } .hero .go2 a:not(.btn):hover { text-decoration: underline; }
+.stand { display: flex; align-items: flex-end; justify-content: center; padding: 1.25rem 0 1.5rem; } .stand img { min-width: 0; margin-inline: -1.5%; position: relative; filter: drop-shadow(0 6px 5px rgb(0 10 30 / .55)); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1rem; margin-bottom: 1.25rem; } .more { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem 0; color: var(--link); font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; } .more:hover { text-decoration: underline; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem .75rem; } .cards li { position: relative; } .cards h3 { margin-top: .8rem; } .cards h3 a { text-decoration: none; } .cards h3 a::after { content: ""; position: absolute; inset: 0; } .cards li:hover h3 a { text-decoration: underline; } .cards .small { margin-top: .15rem; line-height: 1.45; font-size: .8125rem; }
+.shot { display: grid; place-items: center; aspect-ratio: 1; padding: 9%; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; } .shot img { width: 100%; height: 100%; object-fit: contain; min-height: 0; } .shots { display: flex; overflow: hidden; border-radius: 1rem; } .new { position: absolute; z-index: 2; top: .6rem; right: .6rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--yellow); color: var(--blue); font-size: 0.875rem; line-height: 1.3; font-weight: 600; pointer-events: none; }
+.dots { position: absolute; z-index: 2; left: 0; right: 0; top: 0; aspect-ratio: 1; display: flex; gap: .35rem; align-items: flex-end; justify-content: center; padding-bottom: .6rem; pointer-events: none; } .dots i { width: .4rem; height: .4rem; border-radius: 50%; background: rgb(255 255 255 / .5); } .dots .on { background: #fff; } .dots button { position: absolute; top: calc(50% - 1.125rem); left: .6rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgb(255 255 255 / .92); pointer-events: auto; } .dots button + button { left: auto; right: .6rem; } @media (hover: hover) { .dots { opacity: 0; } li:hover > .dots { opacity: 1; } } @media (hover: none) { .shots { position: relative; z-index: 1; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } }
+.circles { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; padding: .25rem .25rem .6rem; } .circles li { flex: 0 0 5rem; text-align: center; scroll-snap-align: start; } .circles a { display: block; text-decoration: none; font-size: .8125rem; line-height: 1.3; font-weight: 500; overflow-wrap: normal; } .circles a:hover { text-decoration: underline; } .circles .shot { border-radius: 50%; padding: 17%; margin-bottom: .6rem; }
+.panel > .in { background: var(--blue); color: #fff; border-radius: 1.5rem; overflow: hidden; display: grid; } .panel .words { padding: 1.75rem 1.5rem 1.25rem; align-self: center; } .panel h2 { margin: .8rem 0; } .panel .gold { display: flex; align-items: center; gap: .4rem; color: var(--yellow); font-size: 1.125rem; line-height: 1.2; font-weight: 600; } .panel .btn { margin: 1.4rem 0 .7rem; } .panel .small { color: #bcd0e2; }
+.wall { display: grid; gap: .8rem; align-content: center; overflow: hidden; padding: .25rem 0 1.5rem; } .wall div { display: flex; gap: .8rem; } .wall div:nth-child(2) { margin-left: -3.5rem; } .wall img, .wall video { flex: none; width: 7rem; height: 7rem; object-fit: cover; border-radius: 1rem; }
+details.q { border-bottom: 1px solid var(--line); } .q summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; cursor: pointer; font-size: 1.0625rem; font-weight: 600; list-style: none; } .q summary::-webkit-details-marker { display: none; } .q[open] summary svg { rotate: 45deg; } .q p { padding: 0 0 1.1rem; max-width: 65ch; }
+.crumb { padding: 1.1rem 0 .2rem; } .crumb ol { display: flex; flex-wrap: wrap; gap: 0 .5rem; align-items: baseline; font-size: .875rem; } .crumb li + li::before { content: "\203A"; margin-right: .5rem; color: var(--grey); } .crumb a { display: inline-block; padding: .3rem 0; text-decoration: none; } .crumb a:hover { text-decoration: underline; }
+.build { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } .build .btn { display: block; width: 100%; } .build .acts > .btn:first-child { font-size: 1.125rem; padding-block: .9rem; } .issue { display: flex; width: fit-content; align-items: center; gap: .5rem; margin: .8rem 0 0 auto; padding: .3rem 0; color: var(--grey); font-size: .875rem; font-weight: 500; text-decoration: none; } .issue svg { width: 1rem; } .issue:hover { text-decoration: underline; } .build .acts .small { margin-top: .6rem; text-align: center; } .facts { margin-top: .5rem; } .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; } .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 2rem; background: var(--soft); text-decoration: none; font-size: .875rem; font-weight: 500; line-height: 1.4; } a.pill:hover { text-decoration: underline; }
+.gal { position: relative; min-width: 0; } .gal > div:first-child { position: relative; } .views { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: .625rem; scrollbar-width: none; } .round { position: absolute; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgb(255 255 255 / .92); color: var(--ink); } .back, .next { top: calc(50% - 1.25rem); left: .75rem; } .next { left: auto; right: .75rem; } .zoom { top: .75rem; right: .75rem; }
+.thumbs { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; } .thumbs button { width: 4rem; aspect-ratio: 1; padding: .45rem; border-radius: .625rem; } .thumbs img { width: 100%; height: 100%; object-fit: contain; } .thumbs [aria-current=true] { outline: 2px solid var(--blue); outline-offset: 2px; } .thumbs button:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
+dialog { color: var(--ink); margin: auto; padding: 0; border: 0; width: min(96vw, 92dvh); max-width: none; max-height: none; border-radius: 1rem; overflow: hidden; } dialog::backdrop { background: rgb(5 20 35 / .85); }
+.about { display: grid; gap: 1.75rem; } .about p { margin-top: .8rem; max-width: 65ch; } .clip { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.25rem; align-items: center; } .clip video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 1rem; } .clip { order: -1; } .clip a { display: inline-block; padding: .5rem 0; color: var(--link); font-weight: 500; text-decoration: none; } .clip a:hover { text-decoration: underline; }
+.look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1.25rem); } .look img { width: 100%; border-radius: 1rem; }
+.box { margin-top: 1.25rem; padding: .75rem; border-radius: 1rem; background: var(--soft); } .paper { position: relative; } .pages { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: .875rem; } .page { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; } .page img { width: 100%; max-height: max(13rem, calc(100vh - 13rem)); object-fit: contain; border-radius: .875rem; background: #fff; } .page:last-child img { background: #a3c0d6; } #big { top: .6rem; right: .6rem; box-shadow: 0 0 0 1px #c9d3dc; }
+.ctrl { position: sticky; bottom: 0; z-index: 2; margin: 0 -.25rem; padding: .5rem .25rem; background: rgb(241 245 248 / .95); } .turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem; } .turn button { flex: none; display: flex; align-items: center; justify-content: center; gap: .35rem; min-width: 3.25rem; min-height: 3rem; padding: .6rem .9rem; border-radius: .875rem; background: #fff; box-shadow: inset 0 0 0 1px #c9d3dc; font-weight: 600; line-height: 1.4; white-space: nowrap; } .turn :disabled { opacity: .4; cursor: default; } .turn #next { background: var(--blue); color: #fff; box-shadow: none; } .turn #at { flex: 1 1 8rem; min-width: 0; padding-inline: .2rem; white-space: normal; gap: .6rem; background: none; box-shadow: none; color: var(--grey); font-weight: 400; } .turn #at:hover { background: #e3eaf0; } .turn b { color: var(--ink); font-weight: 600; }
+input[type=range] { appearance: none; display: block; width: 100%; height: 1.75rem; margin: 0; background: none; cursor: pointer; } ::-webkit-slider-runnable-track { height: .3rem; border-radius: 1rem; background: #b4c3d0; } ::-moz-range-track { height: .3rem; border-radius: 1rem; background: #b4c3d0; } ::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; margin-top: -.6rem; border: 4px solid #fff; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 1px #8fa3b4; } ::-moz-range-thumb { box-sizing: border-box; width: 1.5rem; height: 1.5rem; border: 4px solid #fff; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 1px #8fa3b4; }
+.do, #say { line-height: 1.5; } .page .do, #say { padding: .5rem .25rem .25rem; } .tip { margin: .2rem 0 .4rem; padding-left: .7rem; border-left: 4px solid var(--yellow); max-width: 65ch; } #say h3, .do h3 { font-size: 1.125rem; } #say ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } #say a { white-space: nowrap; }
+.over { width: min(94vw, 72rem); max-height: 86dvh; overflow-y: auto; padding: 1rem; } .over .top { position: sticky; top: -1rem; z-index: 1; margin: -1rem -1rem 0; padding: .75rem 1rem; background: #fff; } .over .round { position: static; } .over ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(6.5rem, 100%), 1fr)); gap: .6rem; } .over li button { display: block; width: 100%; padding: .25rem; border-radius: .5rem; background: #fff; box-shadow: inset 0 0 0 1px #c9d3dc; font-size: .875rem; } .over li img { width: 100%; } .over [aria-current=true] { box-shadow: inset 0 0 0 3px var(--blue); }
+.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(5rem, calc((100% - 1.2rem) / 3)), 1fr)); gap: .6rem; margin-bottom: 1.25rem; } .parts li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .75rem .6rem .5rem; border: 1px solid var(--line); border-radius: .625rem; font-size: .875rem; line-height: 1.35; text-align: center; } .parts strong, .parts .col { max-width: 100%; font-size: .75rem; overflow-wrap: break-word; } .parts strong { margin-top: .35rem; font-weight: 500; } .parts .col { margin-bottom: .4rem; color: var(--grey); } .parts .no { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2rem; width: 100%; margin-top: auto; } .parts .pic { display: grid; place-items: center; width: 4rem; max-width: 100%; height: 4rem; } .parts img { max-height: 4rem; } .parts code { padding: .05rem .4rem; border-radius: 1rem; background: var(--soft); font: .75rem/1.6 ui-monospace, Consolas, monospace; } .parts b { padding: .05rem .45rem; border-radius: .3rem; background: #454f59; color: #fff; font-size: .75rem; }
+.parts.few li:nth-child(n + 19) { display: none; } .btn.all { display: block; margin: 0 auto 1.75rem; padding: .55rem 1.1rem; font-size: .875rem; } .buy { display: flex; flex-wrap: wrap; gap: .75rem; } .buy .btn { flex: 0 1 28rem; } .buy svg { vertical-align: -.25rem; margin-right: .3rem; } .sorts { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; } .sorts button { background: #fff; box-shadow: inset 0 0 0 1px #d3dbe3; } .sorts [aria-pressed=true] { background: var(--ink); color: #fff; }
+select { appearance: none; height: 2.25rem; max-width: 100%; padding: 0 2.3rem 0 1rem; border: 1px solid #c9d3dc; border-radius: 2rem; background: #fff url(/media/chevron.svg) no-repeat right .8rem center / .9rem; color: var(--ink); font: inherit; font-size: .875rem; line-height: 1.2; font-weight: 500; box-shadow: 0 1px 2px rgb(0 20 40 / .08); } #sort { width: 11.25rem; } #by { width: 9.4rem; }
+.pick { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; border: 0; padding: 0; min-width: 0; } .pick label { flex: none; background: #fff; box-shadow: inset 0 0 0 1px #d3dbe3; cursor: pointer; position: relative; } .pick input { position: absolute; opacity: 0; } .pick i { font-style: normal; opacity: .7; } .pick label:has(:checked) { background: var(--ink); color: #fff; } .pick label:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; } .sort { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin: 1.25rem 0; } .sort label { max-width: 100%; } [hidden] { display: none !important; }
+footer { margin-top: 2rem; padding: 4rem 0 2.5rem; background: #0c2b44; color: #fff; font-size: 1rem; } footer .in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; } footer .in > :first-child, footer .fine { grid-column: 1 / -1; } footer img.logo { width: 4rem; } .name { display: flex; align-items: center; gap: .65rem; flex: none; font-size: 1.125rem; font-weight: 700; line-height: 1.1; overflow-wrap: normal; } footer .name { font-size: 1.375rem; } footer h2 { font-size: .9375rem; font-weight: 600; letter-spacing: 0; margin-bottom: .5rem; } footer li a { display: inline-flex; align-items: center; gap: .6rem; padding: .35rem 0; color: #d5e2ee; text-decoration: none; font-size: .9375rem; } footer li a:hover { text-decoration: underline; } footer li img { width: 1.4rem; } footer .fine { color: #b3c8da; font-size: .875rem; border-top: 1px solid #ffffff1f; padding-top: 1.5rem; } footer button:hover { text-decoration: underline; } .bar button { background: none; font-size: .9375rem; font-weight: 500; line-height: 1.625; display: flex; align-items: center; gap: .4rem; } .menu button { width: 100%; } .menu
+@media (scripting: none) { .find, .ctrl, #say, #big, .thumbs, .round, .pick, .sort, .sorts, .all { display: none; } } @media (scripting: enabled) { .page .do { display: none; } .pages { scrollbar-width: none; } }
+@media (max-width: 639.98px) { .pick { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: .25rem 1rem; scrollbar-width: none; } }
+@media (max-width: 379.98px) { .bar .name { gap: .5rem; } .bar .name span { width: min-content; } .bar .in { column-gap: .4rem; } }
+@media (max-width: 479.98px) { .parts li { padding-inline: .3rem; } .parts code { padding-inline: .3rem; } .turn .w { position: absolute; clip-path: inset(50%); } }
+.big { position: fixed; inset: 0; z-index: 9; padding: .5rem; background: var(--soft); } .big .in, .big .box { width: 100%; height: 100%; margin: 0; padding: 0; } .big .box { display: grid; grid-template: minmax(0, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: .5rem; } .big h2, .big .issue, .big .skip { display: none; } .big #say { order: 1; overflow-y: auto; } .big .ctrl { order: 2; } .big .page img { max-height: calc(100dvh - 15rem); }
+@media (min-width: 640px) { .parts { grid-template-columns: repeat(6, minmax(0, 1fr)); } .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.25rem; } .circles li { flex-basis: 8.125rem; } .circles a { font-size: .875rem; } .cards .small { font-size: .875rem; } .clip { grid-template-columns: 13rem minmax(0, 1fr); } footer .in { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wall img, .wall video { width: 9.4rem; height: 9.4rem; } }
+@media (min-width: 900px) { h1 { font-size: 2.25rem; } .hero h1 { font-size: 3.25rem; line-height: 1.1; } h2 { font-size: 1.75rem; } .panel h2 { font-size: 2rem; } .first { padding-top: 2rem; } .hero + section { padding-top: 3rem; } footer { margin-top: 5rem; } .clip h3 { font-size: 1.25rem; } section { padding: 2rem 0; } .bar .in { flex-wrap: nowrap; min-height: 4.5rem; padding-block: .5rem; gap: 1.9rem; } .bar img { height: 3rem; } .bar nav { flex: 0 1 auto; min-width: 0; } .find { order: 0; flex: 0 1000 28rem; min-width: 11rem; } .wide { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .25rem; margin: 0 -.75rem 0 auto; } .wide li { flex: none; } .wide li a { display: inline-block; } .menu { display: none; }
+  .hero > .in { grid-template-columns: minmax(0, 32.5rem) minmax(0, 1fr); align-items: center; min-height: 29.6rem; padding-block: 0; gap: 1.5rem; } .stand { margin-right: -2rem; } .hero p { font-size: 1.125rem; }
+  .panel > .in { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); } .panel .words { padding: 2.5rem 0 2.5rem 3rem; } .wall { padding: 1.25rem 0; margin-left: 2rem; mask-image: linear-gradient(90deg, transparent, #000 5rem); } .wall img, .wall video { width: 9rem; height: 9rem; } .page img { max-height: max(20rem, calc(100vh - 17.5rem)); }
+  .build { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 3rem; grid-template-rows: auto auto 1fr; } .gal { grid-column: 1; grid-row: 1 / 4; } .clip { order: 0; } .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; } footer .in { grid-template-columns: 5fr 3fr 3fr 3fr; } footer .in > :first-child { grid-column: auto; } }
+@media (min-width: 900px) and (max-width: 1150px) { .bar .in { gap: 1.1rem; } .wide { gap: 0; } .find { flex-basis: 14rem; } }
+@media (min-width: 900px) and (min-height: 560.02px) { .bar { position: sticky; top: 0; z-index: 4; } html { scroll-padding-top: 5.5rem; } }
+@media (min-width: 640px) and (orientation: landscape) { .big .box { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) clamp(13rem, 26vw, 22rem); } .big .ctrl { grid-column: 1 / -1; } .big .page img { height: calc(100dvh - 8rem); max-height: none; } }
+@media (min-width: 640px) and (max-height: 560px) { .ctrl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; } .page img { max-height: max(13rem, calc(100vh - 6rem)); } .big .page img { height: calc(100dvh - 5.5rem); } }
+.films { display: flex; flex-wrap: wrap; gap: 1rem; grid-column: 1 / -1; padding: 0 1.5rem 1.5rem; } .films:not(:has(li)) { display: none; } .film { flex: 0 1 11rem; min-width: 8rem; } .film a { display: block; color: #fff; text-decoration: none; } .film img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1rem; margin-bottom: .6rem; } .film span { display: block; color: #bcd0e2; font-size: .875rem; }
+@media (forced-colors: active) { .pill, .btn, .turn button, .round { border: 1px solid; } .pick label:has(:checked), .sorts [aria-pressed=true] { forced-color-adjust: none; background: Highlight; color: HighlightText; } ::-webkit-slider-runnable-track { background: CanvasText; } ::-moz-range-track { background: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* the build page */
-.home { display: inline-block; padding-top: calc(2 * var(--u)); }
-.home img { width: calc(34 * var(--u)); }
-.build { display: grid; gap: calc(4 * var(--u)); }
-.build h1 { font-size: 2.1875rem; font-weight: 400; line-height: 1.2; }
-.build h2 { font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
-.build .btn { --b: var(--n); margin: 0; }
-.build h1, .build h2, .facts dt, .facts dd { overflow-wrap: anywhere; }
-.card { padding: calc(2 * var(--u)); background: var(--paper); border-image: url(/media/tile-white.avif) 12% fill / 3px; box-shadow: var(--shadow); }
-.card img { width: 100%; }
-.main img { max-height: calc(80 * var(--u)); object-fit: contain; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2 * var(--u)); }
-.facts dt { font: 400 1rem/1.4 Plex, system-ui, sans-serif; } .facts dd { margin: 0; font-size: var(--small); }
-.look { display: grid; gap: calc(2 * var(--u)); }
-.pair { display: grid; gap: calc(3 * var(--u)); }
-@media (min-width: 640px) { .look { grid-template-columns: repeat(3, 1fr); } .facts { grid-template-columns: repeat(4, auto); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(4 * var(--u)); align-items: start; } .pair .btn { width: 100%; } .pair .facts { grid-template-columns: 1fr 1fr; } }
-.get { display: grid; gap: calc(2 * var(--u)); }
-@media (min-width: 640px) { .get { grid-template-columns: 1fr 1fr; gap: calc(4 * var(--u)); align-items: center; } .get .btn { width: 100%; } }
-.words { display: grid; gap: calc(3 * var(--u)); }
-</style>
-</head>
+</style></head>
 <body>
-<main>
-  <section class="band">
-    <div class="inner build">
-      <nav aria-label="Brix Studios"><a class="home" href="/"><img src="/media/logo-sign.webp" alt="Brix Studios" width="680" height="199"></a></nav>
-      <h1>Christmas tree: free brick building instructions</h1>
-      <div class="get">
-      <a class="btn first" href="the-last-piece-manual.pdf" download>DOWNLOAD THE PDF</a>
-      <p><span class="tile">Free PDF for building it with LEGO® bricks. No sign-up, 4.8 MB.</span></p>
-      </div>
-      <div class="pair">
-      <div class="card main"><img src="build.webp" width="960" height="1167" alt="The finished Christmas tree: green slopes with three layers of snow, red and gold baubles, a clear red brick on top and two small presents beside it"></div>
-      <div class="words">
-      <p><span class="tile">A Christmas tree with three layers of snow, 18 baubles and two presents, in 69 pieces. Follow 23 steps, from the red base to the clear red brick on top. The white van in the video is not part of these instructions.</span></p>
-      <p><span class="tile">Checked by computer, not yet built with real bricks.</span></p>
-      <dl class="card facts"><div><dt>Pieces</dt><dd>69</dd></div><div><dt>Difficulty</dt><dd>Easy</dd></div><div><dt>Building time</dt><dd>About 20 minutes (estimate)</dd></div><div><dt>Finished size</dt><dd>8 x 8 x 16 cm</dd></div></dl>
-      <a class="btn second" href="https://www.youtube.com/shorts/-Q0oYhaMV-Y">WATCH ON YOUTUBE</a>
-      </div>
-      </div>
-    </div>
-  </section>
-  <section class="band builds" aria-label="Inside the instructions" style="color:#fff">
-    <div class="inner build">
-      <h2>Inside the instructions</h2>
-      <div class="look"><div class="card"><img src="page-1.webp" width="640" height="865" alt="Step 12: seven red and gold baubles go on the first layer of snow" loading="lazy"></div><div class="card"><img src="page-2.webp" width="640" height="865" alt="Step 23: the clear red brick goes on top" loading="lazy"></div><div class="card"><img src="page-3.webp" width="640" height="865" alt="The parts list, with every part, its number and its colour" loading="lazy"></div></div>
-      <a class="btn" href="/builds/">SEE MORE BUILDS</a>
-    </div>
-  </section>
-</main>
-<footer class="band">
-  <div class="inner">
-    <img class="sign" src="/media/logo-sign.webp" alt="Brix Studios" width="680" height="199" loading="lazy">
-    <nav aria-label="Brix Studios on social media">
-      <ul class="links">
-        <li><a href="https://www.youtube.com/@thebrixstudios"><img src="/media/logo-youtube.avif" alt="" width="67" height="67" loading="lazy">YouTube</a></li>
-        <li><a href="https://www.instagram.com/thebrixstudios/"><img src="/media/logo-instagram.avif" alt="" width="67" height="67" loading="lazy">Instagram</a></li>
-        <li><a href="https://www.tiktok.com/@thebrixstudios"><img src="/media/logo-tiktok.avif" alt="" width="67" height="67" loading="lazy">TikTok</a></li>
-        <li><a href="https://www.facebook.com/thebrixstudios"><img src="/media/logo-facebook.avif" alt="" width="67" height="67" loading="lazy">Facebook</a></li>
-      </ul>
-    </nav>
-    <p class="write"><span class="tile">Questions, or an idea for the next build? <a href="mailto:hello@thebrixstudios.com">hello@thebrixstudios.com</a></span></p>
-    <p class="legal"><span class="tile">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The Christmas tree is an original design, not an official set. This page has no cookies, trackers or <span>sign-up</span> forms.</span></p>
-    <p><span class="tile">Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</span></p>
-    <a class="top" href="/builds/">Back to all builds</a>
-  </div>
-</footer>
-</body>
-</html>
+<header class="bar"><div class="in"><a href="/" class="name" aria-label="Brix Studios, home"><img src="/media/logo-b.webp" alt="" width="186" height="199"><span>Brix Studios</span></a><form class="find" role="search" action="/builds/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><label class="hide" for="q">Search builds</label><input type="search" id="q" name="q" placeholder="Search builds"></form><nav aria-label="Main"><ul class="wide"><li><a href="/builds/">Builds</a></li><li><a href="/categories/">Categories</a></li><li><a href="/#films">Films</a></li></ul><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><ul><li><a href="/builds/">Builds</a></li><li><a href="/categories/">Categories</a></li><li><a href="/#films">Films</a></li><li><a href="/#questions">Questions</a></li></ul></details></nav></div></header>
+<main><div class="in crumb"><nav aria-label="You are here"><ol><li><a href="/">Home</a></li><li><a href="/builds/?category=christmas">Christmas</a></li><li aria-current="page">Christmas tree</li></ol></nav></div><section style="padding-top:.6rem"><div class="in build"><div><h1>Christmas tree</h1><p class="facts">69 pieces • 20 min (estimate) • Easy • 8&nbsp;×&nbsp;8&nbsp;×&nbsp;16&nbsp;cm</p></div><div class="acts"><a class="btn" href="#viewer">View building instructions</a><p class="small">Free: all 23 steps online, or <a href="the-last-piece-manual.pdf" download>a PDF to print</a>.</p></div><div class="gal"><div><div class="views" tabindex="0" role="region" aria-label="Pictures of the build"><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #c6a465"><img src="/builds/christmas-tree/cut.webp" width="807" height="1000" alt="The finished Christmas tree: green slopes with three layers of snow, red and gold baubles, a clear red brick on top and two small presents beside it"></div><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #c6a465"><img src="/builds/christmas-tree/view-2.webp" width="646" height="843" alt="The Christmas tree from the right" loading=lazy></div><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #c6a465"><img src="/builds/christmas-tree/view-3.webp" width="562" height="843" alt="The Christmas tree from behind" loading=lazy></div><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #c6a465"><img src="/builds/christmas-tree/view-4.webp" width="660" height="843" alt="The Christmas tree from the back left" loading=lazy></div></div><button type="button" class="round back" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="round next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="round zoom" aria-label="Larger picture"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 8v6M8 11h6"/></svg></button></div><div class="thumbs"><button type="button" aria-label="Picture 1: The finished Christmas tree: green slopes with three layers of snow, red and gold baubles, a clear red brick on top and two small presents beside it" aria-current="true" style="background:#c6a465"><img src="cut.webp" width="807" height="1000" alt="" loading="lazy"></button><button type="button" aria-label="Picture 2: The Christmas tree from the right" aria-current="false" style="background:#c6a465"><img src="view-2.webp" width="646" height="843" alt="" loading="lazy"></button><button type="button" aria-label="Picture 3: The Christmas tree from behind" aria-current="false" style="background:#c6a465"><img src="view-3.webp" width="562" height="843" alt="" loading="lazy"></button><button type="button" aria-label="Picture 4: The Christmas tree from the back left" aria-current="false" style="background:#c6a465"><img src="view-4.webp" width="660" height="843" alt="" loading="lazy"></button></div></div><div class="acts also"><a class="btn red" href="https://www.youtube.com/shorts/-Q0oYhaMV-Y">Watch the film on YouTube</a><div class="pills"><a class="pill" href="/builds/?category=christmas">Christmas</a><a class="pill" href="/builds/?category=under-100">Under 100 pieces</a></div></div></div></section><section id="about"><div class="in about"><div><h2>About this build</h2><p>A Christmas tree with three layers of snow, 18 baubles and two presents, in 69 pieces. Follow 23 steps, from the red base to the clear red brick on top. The white van in the video is not part of these instructions.</p><p class="small">For building with LEGO® bricks. Checked by computer, not yet built with real bricks.</p></div><div class="clip"><video id="film" muted playsinline preload="none" data-poster="/media/clip-christmas-tree.webp" src="/media/clip-christmas-tree.mp4" width="540" height="960" aria-label="Sneak peek of the film, 4 seconds, silent"></video><div><h3>Watch the film</h3><p>In the video, the last piece comes by van. There is no talking, so it works with the sound off.</p><a href="https://www.youtube.com/shorts/-Q0oYhaMV-Y">Watch on YouTube</a></div></div></div></section>
+<section id="steps"><div class="in"><h2>How to build the Christmas tree</h2><a class="skip" href="#parts">Skip to the parts list</a><div class="box" id="viewer"><div class="paper"><div class="pages" tabindex="0" role="region" aria-label="Building steps"><article class="page" id="page-1" aria-label="Step 1"><img src="page-1.webp" width="1200" height="860" alt="Step 1: how the build looks now" loading="lazy"><div class="do"><h3>Step 1</h3><ul><li><b>1x</b> Plate 8&nbsp;x&nbsp;8, Red</li></ul></div></article>
+<article class="page" id="page-2" aria-label="Step 2"><img src="page-2.webp" width="1200" height="860" alt="Step 2: how the build looks now" loading="lazy"><div class="do"><h3>Step 2</h3><ul><li><b>2x</b> Brick 2&nbsp;x&nbsp;4, Reddish Brown</li></ul></div></article>
+<article class="page" id="page-3" aria-label="Step 3"><img src="page-3.webp" width="1200" height="860" alt="Step 3: how the build looks now" loading="lazy"><div class="do"><h3>Step 3</h3><ul><li><b>2x</b> Brick 2&nbsp;x&nbsp;4, Reddish Brown</li></ul></div></article>
+<article class="page" id="page-4" aria-label="Step 4"><img src="page-4.webp" width="1200" height="860" alt="Step 4: how the build looks now" loading="lazy"><div class="do"><h3>Step 4</h3><ul><li><b>1x</b> Plate 8&nbsp;x&nbsp;8, Green</li></ul></div></article>
+<article class="page" id="page-5" aria-label="Step 5"><img src="page-5.webp" width="1200" height="860" alt="Step 5: how the build looks now" loading="lazy"><div class="do"><h3>Step 5</h3><ul><li><b>2x</b> Slope 45 2&nbsp;x&nbsp;4, Green</li><li><b>2x</b> Slope 45 2&nbsp;x&nbsp;2, Green</li></ul></div></article>
+<article class="page" id="page-6" aria-label="Step 6"><img src="page-6.webp" width="1200" height="860" alt="Step 6: how the build looks now" loading="lazy"><div class="do"><h3>Step 6</h3><ul><li><b>2x</b> Slope 45 2&nbsp;x&nbsp;4, Green</li><li><b>2x</b> Slope 45 2&nbsp;x&nbsp;2, Green</li></ul></div></article>
+<article class="page" id="page-7" aria-label="Step 7"><img src="page-7.webp" width="1200" height="860" alt="Step 7: how the build looks now" loading="lazy"><div class="do"><h3>Step 7</h3><ul><li><b>4x</b> Slope 45 2&nbsp;x&nbsp;2 Corner, Green</li></ul></div></article>
+<article class="page" id="page-8" aria-label="Step 8"><img src="page-8.webp" width="1200" height="860" alt="Step 8: how the build looks now" loading="lazy"><div class="do"><h3>Step 8</h3><ul><li><b>4x</b> Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3, Green</li></ul></div></article>
+<article class="page" id="page-9" aria-label="Step 9"><img src="page-9.webp" width="1200" height="860" alt="Step 9: how the build looks now" loading="lazy"><div class="do"><h3>Step 9</h3><ul><li><b>4x</b> Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3, Green</li></ul></div></article>
+<article class="page" id="page-10" aria-label="Step 10"><img src="page-10.webp" width="1200" height="860" alt="Step 10: how the build looks now" loading="lazy"><div class="do"><h3>Step 10</h3><ul><li><b>4x</b> Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3 Corner, Green</li></ul></div></article>
+<article class="page" id="page-11" aria-label="Step 11"><img src="page-11.webp" width="1200" height="860" alt="Step 11: how the build looks now" loading="lazy"><div class="do"><h3>Step 11</h3><ul><li><b>1x</b> Plate 8&nbsp;x&nbsp;8, White</li></ul></div></article>
+<article class="page" id="page-12" aria-label="Step 12"><img src="page-12.webp" width="1200" height="860" alt="Step 12: how the build looks now" loading="lazy"><div class="do"><h3>Step 12</h3><ul><li><b>4x</b> Round Plate 1&nbsp;x&nbsp;1, Red</li><li><b>3x</b> Round Plate 1&nbsp;x&nbsp;1, Pearl Gold</li></ul></div></article>
+<article class="page" id="page-13" aria-label="Step 13"><img src="page-13.webp" width="1200" height="860" alt="Step 13: how the build looks now" loading="lazy"><div class="do"><h3>Step 13</h3><ul><li><b>4x</b> Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3, Green</li></ul></div></article>
+<article class="page" id="page-14" aria-label="Step 14"><img src="page-14.webp" width="1200" height="860" alt="Step 14: how the build looks now" loading="lazy"><div class="do"><h3>Step 14</h3><ul><li><b>4x</b> Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3 Corner, Green</li></ul></div></article>
+<article class="page" id="page-15" aria-label="Step 15"><img src="page-15.webp" width="1200" height="860" alt="Step 15: how the build looks now" loading="lazy"><div class="do"><h3>Step 15</h3><ul><li><b>1x</b> Plate 6&nbsp;x&nbsp;6, White</li></ul></div></article>
+<article class="page" id="page-16" aria-label="Step 16"><img src="page-16.webp" width="1200" height="860" alt="Step 16: how the build looks now" loading="lazy"><div class="do"><h3>Step 16</h3><ul><li><b>4x</b> Round Plate 1&nbsp;x&nbsp;1, Pearl Gold</li><li><b>3x</b> Round Plate 1&nbsp;x&nbsp;1, Red</li></ul></div></article>
+<article class="page" id="page-17" aria-label="Step 17"><img src="page-17.webp" width="1200" height="860" alt="Step 17: how the build looks now" loading="lazy"><div class="do"><h3>Step 17</h3><ul><li><b>4x</b> Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3 Corner, Green</li></ul></div></article>
+<article class="page" id="page-18" aria-label="Step 18"><img src="page-18.webp" width="1200" height="860" alt="Step 18: how the build looks now" loading="lazy"><div class="do"><h3>Step 18</h3><ul><li><b>1x</b> Plate 4&nbsp;x&nbsp;4, White</li></ul></div></article>
+<article class="page" id="page-19" aria-label="Step 19"><img src="page-19.webp" width="1200" height="860" alt="Step 19: how the build looks now" loading="lazy"><div class="do"><h3>Step 19</h3><ul><li><b>4x</b> Round Plate 1&nbsp;x&nbsp;1, Red</li></ul></div></article>
+<article class="page" id="page-20" aria-label="Step 20"><img src="page-20.webp" width="1200" height="860" alt="Step 20: how the build looks now" loading="lazy"><div class="do"><h3>Step 20</h3><ul><li><b>1x</b> Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;2 Point, Green</li></ul></div></article>
+<article class="page" id="page-21" aria-label="Step 21"><img src="page-21.webp" width="1200" height="860" alt="Step 21: how the build looks now" loading="lazy"><div class="do"><h3>Step 21</h3><ul><li><b>1x</b> Brick 2&nbsp;x&nbsp;2, Blue</li><li><b>1x</b> Round Tile 2&nbsp;x&nbsp;2, Yellow</li></ul></div></article>
+<article class="page" id="page-22" aria-label="Step 22"><img src="page-22.webp" width="1200" height="860" alt="Step 22: how the build looks now" loading="lazy"><div class="do"><h3>Step 22</h3><ul><li><b>1x</b> Brick 2&nbsp;x&nbsp;2, Red</li><li><b>1x</b> Round Tile 2&nbsp;x&nbsp;2, White</li></ul></div></article>
+<article class="page" id="page-23" aria-label="Step 23"><img src="page-23.webp" width="1200" height="860" alt="Step 23: how the build looks now" loading="lazy"><div class="do"><h3>Step 23</h3><ul><li><b>1x</b> Brick 1&nbsp;x&nbsp;1, Trans Red</li></ul></div></article>
+<article class="page" id="page-24" aria-label="Finished"><img src="page-24.webp" width="1200" height="860" alt="Finished: how the build looks now" loading="lazy"><div class="do"><h3>Finished</h3><p>All 69 pieces are in place. <a href="/builds/">More builds</a></p></div></article></div><button type="button" class="round" id="big" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div><div class="ctrl"><label for="slide" class="hide">Go to a page</label><input type="range" id="slide" min="1" max="24" value="1"><div class="turn"><button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="w">Prev</span></button><button type="button" id="at" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span><b>Page 1</b> of 24</span></button><button type="button" id="next" aria-label="Next page"><span class="w">Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div id="say" role="status"></div></div><a class="issue" href="mailto:hello@thebrixstudios.com?subject=Issue%3A%20Christmas%20tree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>Report an issue</a></div></section>
+<section id="parts"><div class="in"><div class="top partshead"><h2>Parts list (69)</h2><div class="sorts"><button type="button" class="pill" id="group" aria-pressed="false">Group by part</button><button type="button" class="pill" id="apart" aria-pressed="true">Separate colours</button><label><span class="hide">Sort by</span><select id="by"><option value="q">Quantity</option><option value="c">Colour</option></select></label></div></div><ul class="parts"><li data-p="3684" data-n="Slope 75 2 x 2 x 3" data-q="12" data-c="Green"><span class="pic"><img src="part-5.webp" width="40" height="64" alt="" loading="lazy"></span><strong>Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3</strong><span class="col">Green</span><span class="no"><code>3684</code><b>x12</b></span></li><li data-p="3685" data-n="Slope 75 2 x 2 x 3 Corner" data-q="12" data-c="Green"><span class="pic"><img src="part-6.webp" width="40" height="64" alt="" loading="lazy"></span><strong>Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;3 Corner</strong><span class="col">Green</span><span class="no"><code>3685</code><b>x12</b></span></li><li data-p="6141" data-n="Round Plate 1 x 1" data-q="11" data-c="Red"><span class="pic"><img src="part-11.webp" width="58" height="52" alt="" loading="lazy"></span><strong>Round Plate 1&nbsp;x&nbsp;1</strong><span class="col">Red</span><span class="no"><code>6141</code><b>x11</b></span></li><li data-p="6141" data-n="Round Plate 1 x 1" data-q="7" data-c="Pearl Gold"><span class="pic"><img src="part-19.webp" width="58" height="52" alt="" loading="lazy"></span><strong>Round Plate 1&nbsp;x&nbsp;1</strong><span class="col">Pearl Gold</span><span class="no"><code>6141</code><b>x7</b></span></li><li data-p="3037" data-n="Slope 45 2 x 4" data-q="4" data-c="Green"><span class="pic"><img src="part-2.webp" width="93" height="64" alt="" loading="lazy"></span><strong>Slope 45 2&nbsp;x&nbsp;4</strong><span class="col">Green</span><span class="no"><code>3037</code><b>x4</b></span></li><li data-p="3039" data-n="Slope 45 2 x 2" data-q="4" data-c="Green"><span class="pic"><img src="part-3.webp" width="73" height="64" alt="" loading="lazy"></span><strong>Slope 45 2&nbsp;x&nbsp;2</strong><span class="col">Green</span><span class="no"><code>3039</code><b>x4</b></span></li><li data-p="3045" data-n="Slope 45 2 x 2 Corner" data-q="4" data-c="Green"><span class="pic"><img src="part-4.webp" width="73" height="64" alt="" loading="lazy"></span><strong>Slope 45 2&nbsp;x&nbsp;2 Corner</strong><span class="col">Green</span><span class="no"><code>3045</code><b>x4</b></span></li><li data-p="3001" data-n="Brick 2 x 4" data-q="4" data-c="Reddish Brown"><span class="pic"><img src="part-18.webp" width="93" height="64" alt="" loading="lazy"></span><strong>Brick 2&nbsp;x&nbsp;4</strong><span class="col">Reddish Brown</span><span class="no"><code>3001</code><b>x4</b></span></li><li data-p="3003" data-n="Brick 2 x 2" data-q="1" data-c="Blue"><span class="pic"><img src="part-1.webp" width="73" height="64" alt="" loading="lazy"></span><strong>Brick 2&nbsp;x&nbsp;2</strong><span class="col">Blue</span><span class="no"><code>3003</code><b>x1</b></span></li><li data-p="3688" data-n="Slope 75 2 x 2 x 2 Point" data-q="1" data-c="Green"><span class="pic"><img src="part-7.webp" width="57" height="64" alt="" loading="lazy"></span><strong>Slope 75 2&nbsp;x&nbsp;2&nbsp;x&nbsp;2 Point</strong><span class="col">Green</span><span class="no"><code>3688</code><b>x1</b></span></li><li data-p="41539" data-n="Plate 8 x 8" data-q="1" data-c="Green"><span class="pic"><img src="part-8.webp" width="119" height="64" alt="" loading="lazy"></span><strong>Plate 8&nbsp;x&nbsp;8</strong><span class="col">Green</span><span class="no"><code>41539</code><b>x1</b></span></li><li data-p="3003" data-n="Brick 2 x 2" data-q="1" data-c="Red"><span class="pic"><img src="part-9.webp" width="73" height="64" alt="" loading="lazy"></span><strong>Brick 2&nbsp;x&nbsp;2</strong><span class="col">Red</span><span class="no"><code>3003</code><b>x1</b></span></li><li data-p="41539" data-n="Plate 8 x 8" data-q="1" data-c="Red"><span class="pic"><img src="part-10.webp" width="119" height="64" alt="" loading="lazy"></span><strong>Plate 8&nbsp;x&nbsp;8</strong><span class="col">Red</span><span class="no"><code>41539</code><b>x1</b></span></li><li data-p="14769" data-n="Round Tile 2 x 2" data-q="1" data-c="Yellow"><span class="pic"><img src="part-12.webp" width="93" height="64" alt="" loading="lazy"></span><strong>Round Tile 2&nbsp;x&nbsp;2</strong><span class="col">Yellow</span><span class="no"><code>14769</code><b>x1</b></span></li><li data-p="14769" data-n="Round Tile 2 x 2" data-q="1" data-c="White"><span class="pic"><img src="part-13.webp" width="93" height="64" alt="" loading="lazy"></span><strong>Round Tile 2&nbsp;x&nbsp;2</strong><span class="col">White</span><span class="no"><code>14769</code><b>x1</b></span></li><li data-p="3031" data-n="Plate 4 x 4" data-q="1" data-c="White"><span class="pic"><img src="part-14.webp" width="112" height="64" alt="" loading="lazy"></span><strong>Plate 4&nbsp;x&nbsp;4</strong><span class="col">White</span><span class="no"><code>3031</code><b>x1</b></span></li><li data-p="3958" data-n="Plate 6 x 6" data-q="1" data-c="White"><span class="pic"><img src="part-15.webp" width="117" height="64" alt="" loading="lazy"></span><strong>Plate 6&nbsp;x&nbsp;6</strong><span class="col">White</span><span class="no"><code>3958</code><b>x1</b></span></li><li data-p="41539" data-n="Plate 8 x 8" data-q="1" data-c="White"><span class="pic"><img src="part-16.webp" width="119" height="64" alt="" loading="lazy"></span><strong>Plate 8&nbsp;x&nbsp;8</strong><span class="col">White</span><span class="no"><code>41539</code><b>x1</b></span></li><li data-p="3005" data-n="Brick 1 x 1" data-q="1" data-c="Trans Red"><span class="pic"><img src="part-17.webp" width="52" height="64" alt="" loading="lazy"></span><strong>Brick 1&nbsp;x&nbsp;1</strong><span class="col">Trans Red</span><span class="no"><code>3005</code><b>x1</b></span></li></ul><button type="button" class="btn line all" hidden>Show all parts</button><div class="buy"><a class="btn line" href="the-last-piece-manual.pdf" download>Download the PDF (4.8 MB)</a></div></div></section><section><div class="in"><div class="top"><h2>You might also like</h2><a class="more" href="/builds/">All builds<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><ul class="cards"><li data-in="boats machines 100-to-500 Hard" data-pieces="301" data-find="folding boat hard ship tug sea gears fold captain bridge lego brick moc the wrong way across boats &amp; sea moving machines 100 to 500 pieces turn the small red wheel with the white handle, and the cabin and the mast fold down. the flags and the captain from the film are not part of the instructions. a white and blue boat of bricks with large yellow and red gears on its side"><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><a class="shots" href="/builds/the-wrong-way-across/" tabindex="-1" aria-hidden="true" data-more="view-2.webp view-3.webp view-4.webp"><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #4f7f9a"><img src="/builds/the-wrong-way-across/cut.webp" width="799" height="779" alt="A white and blue boat of bricks with large yellow and red gears on its side" loading=lazy></div></a><h3><a href="/builds/the-wrong-way-across/">Folding boat</a></h3><p class="small">301 pieces • 100 min</p></li><li data-in="machines buildings animals 100-to-500 Hard" data-pieces="240" data-find="slow gate hard turtle tortoise gears castle door lego brick moc  moving machines buildings animals 100 to 500 pieces a small version of the gate from the film, in 240 pieces, with a tortoise that waits. crank at half a turn a second, and 14 pairs of gears later the red wheel needs about 387 years for one turn. the wall, the village and the people in the film are not included. the red wheel&#x27;s black axle can creep forward: push it back in now and then. the finished slow gate: a tan gatehouse with a brown gate, a tall tower of grey gears with a red wheel at the top, a red crank and a small green tortoise in front"><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><a class="shots" href="/builds/slow-gate/" tabindex="-1" aria-hidden="true" data-more="view-2.webp view-3.webp view-4.webp"><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #3f8479"><img src="/builds/slow-gate/cut.webp" width="668" height="834" alt="The finished slow gate: a tan gatehouse with a brown gate, a tall tower of grey gears with a red wheel at the top, a red crank and a small green tortoise in front" loading=lazy></div></a><h3><a href="/builds/slow-gate/">Slow gate</a></h3><p class="small">240 pieces • 80 min</p></li><li data-in="machines animals 100-to-500 Medium" data-pieces="110" data-find="cat machine medium kitten fish crank vending lego brick moc  moving machines animals 100 to 500 pieces a small vending machine with a hand crank, three fish, three coins and a cat, in 110 pieces. one turn of the crank is meant to push the lowest fish out of the window. the street in the video is not part of these instructions. the finished cat machine: a turquoise fish machine with a red and white awning and a crank, a grey cat with big eyes beside it and three gold coins in front"><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><a class="shots" href="/builds/cat-machine/" tabindex="-1" aria-hidden="true" data-more="view-2.webp view-3.webp view-4.webp"><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #b67c66"><img src="/builds/cat-machine/cut.webp" width="841" height="709" alt="The finished cat machine: a turquoise fish machine with a red and white awning and a crank, a grey cat with big eyes beside it and three gold coins in front" loading=lazy></div></a><h3><a href="/builds/cat-machine/">Cat machine</a></h3><p class="small">110 pieces • 30 min</p></li><li data-in="boats buildings under-100 Easy" data-pieces="55" data-find="lighthouse easy tug ship tower light lego brick moc  boats &amp; sea buildings under 100 pieces a red and white lighthouse with a small tug boat, in 55 pieces. follow 22 steps, from the base plates to the little tug boat. the light in the video is part of the animation; the model&#x27;s lamp doesn&#x27;t light up. the finished lighthouse: a red and white tower on grey rocks, with a small red tug boat beside it"><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><a class="shots" href="/builds/lighthouse/" tabindex="-1" aria-hidden="true" data-more="view-2.webp view-3.webp view-4.webp"><div class="shot" style="background:radial-gradient(circle, #fff3, #0002) #5479b5"><img src="/builds/lighthouse/cut.webp" width="698" height="843" alt="The finished lighthouse: a red and white tower on grey rocks, with a small red tug boat beside it" loading=lazy></div></a><h3><a href="/builds/lighthouse/">Lighthouse</a></h3><p class="small">55 pieces • 15 min</p></li></ul></div></section></main>
+<footer><div class="in"><div><div class="name"><img class="logo" src="/media/logo-b.webp" alt="" width="186" height="199" loading="lazy"><span>Brix Studios</span></div><p class="small" style="margin-top:1rem">Free building instructions for our own brick builds.</p></div>
+<div><h2>Browse</h2><ul><li><a href="/builds/">All builds</a></li><li><a href="/categories/">All categories</a></li><li><a href="/builds/?category=boats">Boats &amp; Sea</a></li><li><a href="/builds/?category=machines">Moving Machines</a></li><li><a href="/builds/?category=buildings">Buildings</a></li><li><a href="/builds/?category=animals">Animals</a></li><li><a href="/builds/?category=christmas">Christmas</a></li></ul></div>
+<div><h2>Good to know</h2><ul><li><a href="/#moc">What is a MOC?</a></li><li><a href="/builds/?category=under-100">Under 100 pieces</a></li><li><a href="/builds/?category=100-to-500">100 to 500 pieces</a></li><li><a href="/#films">Films</a></li><li><a href="/#questions">Questions</a></li><li><a href="mailto:hello@thebrixstudios.com">Contact us</a></li></ul></div>
+<div><h2>Follow us</h2><ul><li><a href="https://www.youtube.com/@thebrixstudios"><img src="/media/logo-youtube.avif" alt="" width="67" height="67" loading="lazy">YouTube</a></li><li><a href="https://www.instagram.com/thebrixstudios/"><img src="/media/logo-instagram.avif" alt="" width="67" height="67" loading="lazy">Instagram</a></li><li><a href="https://www.tiktok.com/@thebrixstudios"><img src="/media/logo-tiktok.avif" alt="" width="67" height="67" loading="lazy">TikTok</a></li><li><a href="https://www.facebook.com/thebrixstudios"><img src="/media/logo-facebook.avif" alt="" width="67" height="67" loading="lazy">Facebook</a></li></ul></div>
+<p class="fine">Not affiliated with or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. Our builds are original designs, not official sets. This site has no cookies or trackers. Parts from the <a href="https://www.ldraw.org/">LDraw.org</a> parts library (<a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</p></div></footer><script src="/site.js"></script><script src="/gallery.js"></script><script src="/steps.js"></script>
+</body></html>
