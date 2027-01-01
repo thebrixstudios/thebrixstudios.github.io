@@ -56,7 +56,8 @@ The tag `old-design` is the last version with the design of December 2026. To pu
 
 ## Pictures and fonts
 - The font is Rubik (`site/fonts/rubik.woff`), free under the licence beside it, `OFL-Rubik.txt`.
-- The logo `site/media/logo-b.webp` is the brick-built one from the channel's cover. The four social logos are brick mosaics drawn in `art/logos.py`. The other files in `art/` made the pictures of the old design.
+- The logo `site/media/logo-b.webp` is the brick-built one from the channel's cover. The other files in `art/` made the pictures of the old design.
 - `site/media/shorts.svg` is the mark of YouTube Shorts, drawn after the free icon of Simple Icons (CC0), in YouTube's red. Every link to a Short shows it.
+- `site/media/logo-*.svg` are the logos of YouTube, Instagram, TikTok and Facebook in the footer, drawn after the same free icons in the platforms' own colours. The brick versions used before are in Git's history (tag `before-3d`).
 - `model.bin` beside a build page is its 3D model, made from the same model file as the steps (`tools/site/model3d.py` in the private project). `parts-bricklink.xml` is its parts list with BrickLink's own numbers (`tools/site/bricklink.py`).
 - The step pictures are put together from the drawings in our own PDF manuals.
