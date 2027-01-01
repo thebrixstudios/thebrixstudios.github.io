@@ -1,7 +1,7 @@
 """Run: python test_release.py"""
 import datetime, json, pathlib, tempfile
 from release import PATIENCE, film_out, left, lock, open_pdf, release, stamp, wait
-from update_builds import SOON
+from update_builds import soon
 
 def prepared(root, minutes, made_for=None, extra=None):
     here = pathlib.Path(root)
@@ -38,8 +38,8 @@ def feed(*films):
 def locked(root, minutes):
     here = pathlib.Path(root)
     (here / "site/builds/gate").mkdir(parents=True); (here / "locked").mkdir()
-    (here / "site/builds/gate/index.html").write_text("soon"); (here / "site/sitemap.xml").write_text("<urlset>\n</urlset>\n")
-    (here / "locked/gate.enc").write_bytes(lock({"index.html": f'<a href="{SOON}">'.encode(), "gate.pdf": b"%PDF secret"}, TEXT))
+    (here / "site/builds/gate/index.html").write_text("soon"); (here / "site/index.html").write_text(soon("Gate") + " " + soon("Other")); (here / "site/sitemap.xml").write_text("<urlset>\n</urlset>\n")
+    (here / "locked/gate.enc").write_bytes(lock({"index.html": f'<a href="{soon("Gate")}">'.encode(), "gate.pdf": b"%PDF secret"}, TEXT))
     at = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes)
     (here / "locked/when.json").write_text(json.dumps({"at": at.isoformat()}))
     return here
@@ -50,6 +50,7 @@ with tempfile.TemporaryDirectory() as d:  # the PDF opens with its own film only
     out = feed(("Gate_123456", TEXT.replace("\n", "\r\n") + " "), ("Cat_1234567", "another film " * 30))
     (here / "next").mkdir(); assert open_pdf(out, here) == [] and page.read_text() == "soon"; (here / "next").rmdir()
     assert open_pdf(out, here) == ["gate"] and page.read_text() == '<a href="https://www.youtube.com/shorts/Gate_123456">'
+    assert (here / "site/index.html").read_text() == "https://www.youtube.com/shorts/Gate_123456 " + soon("Other")  # also when its title on YouTube is another one now
     assert (here / "site/builds/gate/gate.pdf").read_bytes() == b"%PDF secret" and (here / "site/sitemap.xml").read_text().count("/builds/gate/") == 1
     assert not (here / "locked").exists() and open_pdf(out, here) == []
 try:

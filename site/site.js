@@ -26,7 +26,7 @@ for (const a of document.querySelectorAll(".shots[data-more]")) {
   const first = a.firstElementChild, dots = document.createElement("span"), files = a.dataset.more.split(" ").filter(Boolean);
   if (!files.length) continue;
   dots.className = "dots"; dots.ariaHidden = "true"; dots.innerHTML = "<i class=on></i>" + "<i></i>".repeat(files.length); a.after(dots);
-  const rest = files.map(f => { const d = first.cloneNode(true), i = d.firstElementChild; i.removeAttribute("src"); i.alt = ""; i.dataset.src = a.getAttribute("href") + f; a.append(d); return i; });
+  const rest = files.map(f => { const d = first.cloneNode(true), i = d.firstElementChild; i.removeAttribute("src"); i.removeAttribute("srcset"); i.alt = ""; i.dataset.src = a.getAttribute("href") + f; a.append(d); return i; });
   a.parentNode.addEventListener(mouse ? "pointerenter" : "touchstart", () => rest.forEach(i => { i.src = i.dataset.src; }), { once: true, passive: true });
   const at = () => Math.round(a.scrollLeft / a.clientWidth);
   a.addEventListener("scroll", () => dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === at())), { passive: true });

@@ -1,7 +1,7 @@
 """Run: python test_update_builds.py"""
 import contextlib, io, pathlib, re, tempfile, urllib.error
 import update_builds
-from update_builds import MARK, SITE, SOON, add_new, own_address
+from update_builds import MARK, SITE, SOON, add_new, fill, soon
 
 def entry(vid, title, day, kind="shorts/"):
     return (f'<entry><yt:videoId>{vid}</yt:videoId><title>{title}</title>'
@@ -31,12 +31,12 @@ except ValueError:
     pass
 
 lighthouse, gate = entry("AAAAAAAAAAA", "Lighthouse", "2026-12-21"), entry("DDDDDDDDDDD", "Gate", "2026-12-27")
-waiting = page.replace('data-known="', f'data-known="{SOON} ')
-assert own_address(waiting, feed(lighthouse)) == SOON                      # announced, not out yet
-assert own_address(waiting, feed(gate, lighthouse)) == "https://www.youtube.com/shorts/DDDDDDDDDDD"
-assert own_address(page, f) == SOON                                        # nothing announced
+waiting = page.replace('data-known="', f'data-known="{soon("Gate #lego")} {soon("Van")} ')  # two announced films
+assert fill(waiting, feed(lighthouse)) == waiting                          # announced, not out yet, and another film came first
+assert fill(waiting, feed(gate, lighthouse)) == waiting.replace(soon("Gate"), "https://www.youtube.com/shorts/DDDDDDDDDDD") != waiting
+assert soon("Gate!  #shorts") == soon("gate") != soon("Van") and fill(page, f) == page
 
-home = (SITE / "index.html").read_text(encoding="utf-8").replace(SOON, "https://www.youtube.com/shorts/EEEEEEEEEEE")  # also right while a film is announced
+home = re.sub(re.escape(SOON) + r"[-\w]*", "https://www.youtube.com/shorts/EEEEEEEEEEE", (SITE / "index.html").read_text(encoding="utf-8"))  # also right while a film is announced
 
 assert add_new(home, feed(*(entry(v, "Ours", "2026-12-28") for v in re.findall(r"shorts/([\w-]{11})", update_builds.known(home)))), saved.append) == home  # a film with a build page gets no second card
 for gone in (MARK, '<ul class="films"'):
@@ -90,9 +90,9 @@ with tempfile.TemporaryDirectory() as d:                                    # an
         update_builds.main()
     assert "yt-ZZZZZZZZZZZ.jpg" in (update_builds.SITE / "index.html").read_text(encoding="utf-8")
     assert (update_builds.SITE / "media/yt-ZZZZZZZZZZZ.jpg").read_bytes() == b"cover"
-    (update_builds.SITE / "index.html").write_text(home.replace('data-known="', f'data-known="{SOON} '), encoding="utf-8")  # an announced film comes out
+    (update_builds.SITE / "index.html").write_text(home.replace('data-known="', f'data-known="{soon("New")} '), encoding="utf-8")  # an announced film comes out
     (update_builds.SITE / "builds/gate").mkdir(parents=True)
-    (update_builds.SITE / "builds/gate/index.html").write_text(f'<a href="{SOON}">gate</a>', encoding="utf-8")
+    (update_builds.SITE / "builds/gate/index.html").write_text(f'<a href="{soon("New")}">gate</a>', encoding="utf-8")
     with contextlib.redirect_stdout(io.StringIO()):
         update_builds.main()
     for name in ("index.html", "builds/gate/index.html"):

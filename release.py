@@ -81,7 +81,12 @@ def open_pdf(feed, here=HERE):
         folder = here / "site/builds" / file.stem
         for name in pack.namelist():
             data = pack.read(name)
-            (folder / pathlib.PurePath(name).name).write_bytes(data.replace(SOON.encode(), link.encode()) if name.endswith(".html") else data)
+            if name.endswith(".html"):
+                for stand_in in set(re.findall(re.escape(SOON) + r"[-\w]*", data.decode())):
+                    data = data.replace(stand_in.encode(), link.encode())
+                    home = here / "site/index.html"  # here too: the title may have changed since, then update_builds.py wouldn't know the film
+                    home.write_text(home.read_text(encoding="utf-8").replace(stand_in, link), encoding="utf-8", newline="\n")
+            (folder / pathlib.PurePath(name).name).write_bytes(data)
         sitemap = here / "site/sitemap.xml"
         line = f"  <url><loc>https://thebrixstudios.com/builds/{file.stem}/</loc></url>\n"
         if line not in (old := sitemap.read_text(encoding="utf-8")):

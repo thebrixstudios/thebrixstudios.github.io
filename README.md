@@ -33,7 +33,7 @@ GitHub's copy gains new cards by itself. Before changing the copy on the PC, run
 
 ## Let the site switch to a new film at its hour
 
-`release.py` copies the files in `next/site/` over `site/` at the time in `next/when.json`; its first lines say how to prepare them. GitHub starts its hourly run late, so a run that starts up to 3 hours early waits for the hour. Links to a film without an address yet are written as `https://www.youtube.com/@thebrixstudios/shorts#new`; the first hourly run that finds the film on YouTube puts its own address there.
+`release.py` copies the files in `next/site/` over `site/` at the time in `next/when.json`; its first lines say how to prepare them. GitHub starts its hourly run late, so a run that starts up to 3 hours early waits for the hour. Links to a film without an address yet are written as `https://www.youtube.com/@thebrixstudios/shorts#new-` and a mark made from its title on YouTube; the first run that finds a film with that title puts its own address there. If the title changes, run the page maker again.
 
 - `next/` can be read by everyone: no PDF and no whole film in it.
 - Don't change `site/index.html` before the hour, or the release stops. If you must, write the new `python release.py stamp` into `next/when.json`.

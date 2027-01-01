@@ -10,15 +10,15 @@ if (["few", "many"].includes(wish.get("sort"))) sort.value = wish.get("sort");
 const plain = t => " " + t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), found = new Map(items.map(i => [i, plain(i.dataset.find)]));
 const picked = name => document.querySelector(`[name=${name}]:checked`);
 const draw = () => {
-  const level = picked("level").value, kind = picked("category"), ask = plain(words.value).split(" ").filter(Boolean);
+  const level = picked("level").value, kind = picked("category"), ask = plain(words.value).split(" ").filter(Boolean), odd = words.value.trim() && !ask.length; // only signs: nothing has that name
   let n = 0;
   for (const i of items) {
     const has = i.dataset.in.split(" ");
-    i.hidden = !((level === "All" || has.includes(level)) && (kind.value === "any" || has.includes(kind.value)) && ask.every(w => found.get(i).includes(" " + w)));
+    i.hidden = odd || !((level === "All" || has.includes(level)) && (kind.value === "any" || has.includes(kind.value)) && (ask.every(w => found.get(i).includes(" " + w)) || found.get(i).includes(" " + ask.join(""))));
     n += !i.hidden;
   }
   list.append(...[...items].sort((a, b) => (b.dataset.pieces - a.dataset.pieces) * { new: 0, few: -1, many: 1 }[sort.value]));
-  document.getElementById("count").textContent = `${n} build${n === 1 ? "" : "s"}` + (kind.value === "any" ? "" : ` in ${kind.parentNode.textContent}`) + (ask.length ? ` for \u201c${words.value.trim()}\u201d` : "");
+  document.getElementById("count").textContent = `${n} build${n === 1 ? "" : "s"}` + (kind.value === "any" ? "" : ` in ${kind.parentNode.textContent}`) + (ask.length || odd ? ` for \u201c${words.value.trim()}\u201d` : "");
   document.getElementById("none").hidden = n > 0;
   const now = new URLSearchParams();
   if (ask.length) now.set("q", words.value.trim());
