@@ -14,8 +14,8 @@ WORDS = {
     "follow-phone": ("red", ["FOLLOW FOR", "THE NEXT", "BUILD"]),
     "newest": ("white", ["NEWEST BUILDS"]),
     "newest-phone": ("white", ["NEWEST", "BUILDS"]),
-    "latest": ("white", ["14 PAIRS OF", "GEARS, A GATE", "AND A TORTOISE"]),
-    "latest-phone": ("white", ["14 PAIRS", "OF GEARS,", "A GATE", "AND A", "TORTOISE"]),
+    "latest": ("white", ["A TALL BOAT AND", "A LOW BRIDGE"]),
+    "latest-phone": ("white", ["A TALL BOAT", "AND A", "LOW BRIDGE"]),
     "soon": ("white", ["COMING", "SOON"]),  # above a new film's teaser, until it is out
     "about": ("black", ["HOW THE BUILDS", "ARE MADE"]),
     "about-wide": ("black", ["HOW THE BUILDS ARE MADE"]),
