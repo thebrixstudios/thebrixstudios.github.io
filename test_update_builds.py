@@ -24,6 +24,7 @@ assert saved == ["BBBBBBBBBBB", "CCCCCCCCCCC"]                             # the
 assert out.index("yt-CCCCCCCCCCC") < out.index("yt-BBBBBBBBBBB") < out.index("mine")  # newest on top
 assert ">&lt;b&gt;Van &amp; co&lt;/b&gt; in 84 Pieces<span>28 December 2026" in out      # escaped, hashtags gone
 assert "28 December 2026" in out and "watch?v=BBBBBBBBBBB" in out
+assert all(("shorts.svg" in c) == ("/shorts/" in c) for c in re.findall(r"<li class=film>.*?</li>", out, re.S))  # only a Short gets the logo of Shorts
 assert add_new(out, f, saved.append) == out and len(saved) == 2            # a second run adds nothing
 try:
     add_new("no marker", f, saved.append); raise SystemExit("missing marker was accepted")

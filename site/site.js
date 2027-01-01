@@ -8,7 +8,7 @@ if (film && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigato
     seen.disconnect();
     film.play().catch(() => {}); // refused, for example to save battery: the picture and link stay
   }, { threshold: .3 }).observe(film);
-} else if (film) film.controls = true; // less movement or less data wished: only on a tap
+} else if (film && !film.closest(".wall")) film.controls = true; // less movement or less data wished: only on a tap; the small one on the home page stays a picture
 
 // The phone menu closes on a tap beside it and on Escape.
 const menu = document.querySelector(".menu");
@@ -31,7 +31,7 @@ for (const a of document.querySelectorAll(".shots[data-more]")) {
   const at = () => Math.round(a.scrollLeft / a.clientWidth);
   a.addEventListener("scroll", () => dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === at())), { passive: true });
   if (mouse) for (const [way, path] of [[-1, "m15 5-7 7 7 7"], [1, "m9 5 7 7-7 7"]]) { // the build's own page has the same pictures with buttons for the keyboard
-    const b = document.createElement("button"); b.type = "button"; b.tabIndex = -1; b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;
+    const b = document.createElement("button"); b.type = "button"; b.tabIndex = -1; b.addEventListener("mousedown", e => e.preventDefault()); /* keeps the focus out: screen readers don't see these */ b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;
     b.addEventListener("click", () => a.scrollTo({ left: (at() + way + files.length + 1) % (files.length + 1) * a.clientWidth, behavior: "instant" })); dots.append(b);
   }
 }

@@ -1,4 +1,4 @@
-"""Adds films that have no build page yet to the home page, under "Films", and gives an announced film its address. All other pages come from our own tools (README). Run: python update_builds.py"""
+"""Adds films that have no build page yet to the home page, under "Videos", and gives an announced film its address. All other pages come from our own tools (README). Run: python update_builds.py"""
 import datetime, hashlib, html, http.client, pathlib, re, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 
@@ -45,8 +45,9 @@ def uploads(feed):
 
 
 def card(vid, title, day, link):
+    logo = '<img class="logo" src="/media/shorts.svg" alt="" width="24" height="24">' if "/shorts/" in link else ""
     return (f'<li class=film><a href="{link}"><img src="/media/yt-{vid}.jpg" alt="" width="400" height="500" loading="lazy">'
-            f'{html.escape(title)}<span>{day.day} {day:%B %Y}, on YouTube</span></a></li>\n')
+            f'{html.escape(title)}<span>{day.day} {day:%B %Y}, on YouTube</span>{logo}</a></li>\n')
 
 
 def known(page):

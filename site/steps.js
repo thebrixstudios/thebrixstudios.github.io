@@ -27,7 +27,7 @@ slide.addEventListener("input", () => { show(pages[slide.value - 1]); go("instan
 const settle = () => {
   clearTimeout(still);
   still = setTimeout(() => {
-    if (hand) { hand = false; show(pages[Math.round(strip.scrollLeft / (pages[1].offsetLeft - pages[0].offsetLeft))]); }
+    if (hand) { hand = false; show(pages[Math.round(strip.scrollLeft / (pages[1].offsetLeft - pages[0].offsetLeft))] ?? now); } // none: pulled past the first or last page
     else if (Math.abs(strip.scrollLeft - now.offsetLeft + pages[0].offsetLeft) > 2) go("instant");
   }, 150);
 };
@@ -42,18 +42,19 @@ at.addEventListener("click", () => {
   const box = document.createElement("dialog"); box.className = "over"; box.ariaLabel = "All pages";
   box.innerHTML = `<div class="top"><h2>All ${pages.length} pages</h2><button type="button" class="round" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul>` + pages.map((p, k) => `<li><button type="button" aria-current="${p === now}" aria-label="Page ${k + 1}"><img src="small-${k + 1}.webp" width="240" height="172" alt="" loading="lazy">${k + 1}</button></li>`).join("") + "</ul>";
   box.addEventListener("click", e => {
+    if (e.detail > 1) return; // the second tap of a double one that opened this
     const li = e.target.closest("li");
     if (li) { show(pages[[...li.parentNode.children].indexOf(li)]); go("instant"); }
     if (li || e.target === box || e.target.closest(".round")) box.close();
   });
-  box.addEventListener("close", () => box.remove());
+  box.addEventListener("close", () => { box.remove(); at.focus({ preventScroll: true }); }); // Safari doesn't do that by itself after a tap
   document.body.append(box); box.showModal(); box.querySelector("[aria-current=true]").focus();
 });
 
 // The steps over the whole window. Not the browser's own full screen: an iPhone only has that for videos.
 const steps = document.getElementById("steps"), big = document.getElementById("big"), grow = big.innerHTML;
 const isBig = () => steps.classList.contains("big");
-let closing = false, closed = -1e3;
+let closing = false, closed = -1e3, spot = [0, 0];
 const close = () => { if (!closing) { closing = true; history.back(); } }; // once, also after a double click
 const size = on => {
   steps.classList.toggle("big", on);
@@ -74,7 +75,7 @@ let from;
 steps.addEventListener("touchstart", e => { const t = e.touches[0]; from = isBig() && e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !e.target.closest(".pages, .ctrl") ? t : null; }, { passive: true });
 steps.addEventListener("touchend", e => { if (!from) return; const x = e.changedTouches[0].clientX - from.clientX, y = e.changedTouches[0].clientY - from.clientY; from = null; if (Math.abs(x) > 40 && Math.abs(x) > 1.5 * Math.abs(y)) step(x < 0 ? 1 : -1); });
 addEventListener("keydown", e => { if (e.key === "Escape" && isBig() && !document.querySelector("dialog[open]")) close(); });
-addEventListener("click", e => { if (performance.now() - closed < 400) { e.preventDefault(); e.stopPropagation(); } }, true); // the second tap of a double one would hit what lies behind
+addEventListener("click", e => { const same = Math.hypot(e.clientX - spot[0], e.clientY - spot[1]) < 40; spot = [e.clientX, e.clientY]; if (e.target.closest("dialog")) closed = performance.now(); else if (e.detail && same && performance.now() - closed < 400) { e.preventDefault(); e.stopPropagation(); } }, true); // the second tap of a double one would hit what lies behind
 addEventListener("popstate", () => {
   const on = !!history.state?.big;
   closing = false;
@@ -93,11 +94,12 @@ const list = document.querySelector(".parts"), all = document.querySelector(".al
 const tiles = [...list.children]; let every = false;
 const draw = () => {
   const together = group.ariaPressed === "true", count = li => together ? tiles.reduce((n, t) => n + (t.dataset.p === li.dataset.p ? +t.dataset.q : 0), 0) : +li.dataset.q;
+  const colour = li => together && tiles.some(t => t.dataset.p === li.dataset.p && t.dataset.c !== li.dataset.c) ? "Several colours" : li.dataset.c;
   const some = tiles.filter((li, i) => !together || tiles.findIndex(t => t.dataset.p === li.dataset.p) === i);
-  some.sort((a, b) => (by.value === "c" ? a.dataset.c.localeCompare(b.dataset.c) : 0) || count(b) - count(a));
+  some.sort((a, b) => (by.value === "c" ? colour(a).localeCompare(colour(b)) : 0) || count(b) - count(a));
   for (const li of some) {
     li.querySelector("b").textContent = "x" + count(li);
-    li.querySelector(".col").textContent = together && tiles.some(t => t.dataset.p === li.dataset.p && t.dataset.c !== li.dataset.c) ? "Several colours" : li.dataset.c;
+    li.querySelector(".col").textContent = colour(li);
   }
   list.replaceChildren(...some);
   all.hidden = every || some.length <= 18;
@@ -108,3 +110,12 @@ for (const b of [group, apart]) b.addEventListener("click", () => { group.ariaPr
 by.addEventListener("change", draw);
 all.addEventListener("click", () => { every = true; draw(); list.children[18].tabIndex = -1; list.children[18].focus(); });
 draw();
+
+// The parts list for BrickLink. Given as a promise, because Safari only copies straight from the tap.
+const copy = document.getElementById("copy"), copied = document.getElementById("copied");
+copy.hidden = !(navigator.clipboard && "ClipboardItem" in window);
+copy.addEventListener("click", async () => {
+  const text = fetch("parts-bricklink.xml").then(r => { if (!r.ok) throw Error(r.status); return r.text(); }).then(t => new Blob([t], { type: "text/plain" }));
+  try { await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]); copied.textContent = "Copied. Now paste it on BrickLink's upload page."; }
+  catch { copied.textContent = "Unable to copy the list. Save it as a file, open that and copy the text."; }
+});

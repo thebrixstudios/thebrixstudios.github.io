@@ -3,11 +3,11 @@
 Free building instructions for our own brick builds: a home page, all builds with search and filters, categories, and one page for each build with its steps, parts list and PDF. Everything the public sees is in `site/`. Plain HTML, CSS and a little JavaScript, no cookies, no trackers, nothing loaded from other sites.
 
 ## Where the pages come from
-All pages in `site/` are written by one tool in our private video project, `tools/site/make.py`, from the models, the PDF manuals and a short list of texts (`tools/site/builds.json`). **Don't edit the HTML files or `site/sitemap.xml` by hand**: the next run overwrites them. By hand are made: `site.js` (menu, sneak peek, cards), `list.js` (search and filters), `gallery.js` (pictures of a build), `steps.js` (the building steps and the parts list), and the pictures in `site/media`.
+All pages in `site/` are written by one tool in our private video project, `tools/site/make.py`, from the models, the PDF manuals and a short list of texts (`tools/site/builds.json`). **Don't edit the HTML files or `site/sitemap.xml` by hand**: the next run overwrites them. By hand are made: `site.js` (menu, sneak peek, cards), `list.js` (search and filters), `gallery.js` (pictures of a build), `steps.js` (the building steps, the parts list and its copy for BrickLink), `model.js` (the 3D model), and the pictures in `site/media`.
 
 ## How new videos appear
 - **A film with building instructions** gets its page before it is out, with a silent sneak peek of under 5 seconds and without steps, parts or PDF. Once the film is out, they open by themselves (see below).
-- **A film without instructions** adds itself. Twice an hour GitHub runs `update_builds.py`. It reads the channel's public YouTube feed and puts a card with cover, title and date under "Films" on the home page. GitHub may start a run late. When such a film gets a build page later, the page maker takes its card away.
+- **A film without instructions** adds itself. Twice an hour GitHub runs `update_builds.py`. It reads the channel's public YouTube feed and puts a card with cover, title and date under "Videos" on the home page. GitHub may start a run late. When such a film gets a build page later, the page maker takes its card away.
 - The same videos go to every app, so only YouTube is read.
 - You can reword a card. It is never changed again. A video deleted from YouTube keeps its card: remove its `<li class=film>` from `site/index.html` yourself.
 - If YouTube can't be read after four tries, the run shows a warning and stays green, and the next run tries again. So a red run needs a look: a test, the page check, the update itself or GitHub's publishing failed. If that warning comes back at every run for days, the channel's number in `update_builds.py` may be wrong.
@@ -57,4 +57,6 @@ The tag `old-design` is the last version with the design of December 2026. To pu
 ## Pictures and fonts
 - The font is Rubik (`site/fonts/rubik.woff`), free under the licence beside it, `OFL-Rubik.txt`.
 - The logo `site/media/logo-b.webp` is the brick-built one from the channel's cover. The four social logos are brick mosaics drawn in `art/logos.py`. The other files in `art/` made the pictures of the old design.
+- `site/media/shorts.svg` is the mark of YouTube Shorts, drawn after the free icon of Simple Icons (CC0), in YouTube's red. Every link to a Short shows it.
+- `model.bin` beside a build page is its 3D model, made from the same model file as the steps (`tools/site/model3d.py` in the private project). `parts-bricklink.xml` is its parts list with BrickLink's own numbers (`tools/site/bricklink.py`).
 - The step pictures are put together from the drawings in our own PDF manuals.

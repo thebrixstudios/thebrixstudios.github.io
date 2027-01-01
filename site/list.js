@@ -21,7 +21,7 @@ const draw = () => {
   document.getElementById("count").textContent = `${n} build${n === 1 ? "" : "s"}` + (kind.value === "any" ? "" : ` in ${kind.parentNode.textContent}`) + (ask.length || odd ? ` for \u201c${words.value.trim()}\u201d` : "");
   document.getElementById("none").hidden = n > 0;
   const now = new URLSearchParams();
-  if (ask.length) now.set("q", words.value.trim());
+  if (ask.length || odd) now.set("q", words.value.trim());
   if (kind.value !== "any") now.set("category", kind.value);
   if (level !== "All") now.set("level", level);
   if (sort.value !== "new") now.set("sort", sort.value);

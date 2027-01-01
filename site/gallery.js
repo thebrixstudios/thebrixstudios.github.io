@@ -20,7 +20,7 @@ document.querySelector(".zoom").addEventListener("click", () => {
   box.ariaLabel = "Larger picture"; close.className = "round zoom"; close.ariaLabel = "Close"; close.textContent = "\u00d7";
   box.append(views.children[at()].cloneNode(true), close);
   box.addEventListener("click", e => { if (e.detail < 2) box.close(); }); // anywhere, also beside the picture
-  box.addEventListener("close", () => box.remove());
+  box.addEventListener("close", () => { box.remove(); document.querySelector(".zoom").focus({ preventScroll: true }); }); // Safari doesn't do that by itself after a tap
   document.body.append(box); box.showModal();
 });
 }

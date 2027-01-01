@@ -43,7 +43,7 @@ class Page(html.parser.HTMLParser):
         if "id" in a:
             self.ids.append(a["id"])
         if a.get("rel") != "canonical":  # that one is compared with the page's own address
-            self.refs += [a[k] for k in ("href", "xlink:href", "src", "data", "poster", "data-poster") if k in a]
+            self.refs += [a[k] for k in ("href", "xlink:href", "src", "data", "poster", "data-poster", "data-model") if k in a]
         self.refs += [a["href"] + file for file in a.get("data-more", "").split()]  # a card's other pictures, which site.js loads
         if step := re.fullmatch(r"page-(\d+)", a.get("id", "")):
             self.refs.append(f"small-{step[1]}.webp")  # the step's small picture, which steps.js loads
