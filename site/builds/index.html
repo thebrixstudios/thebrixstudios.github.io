@@ -60,7 +60,7 @@ footer.band { --smooth: #2e2e2e; --edge: #fff3; background-color: var(--tile); b
 /* Brick letters: one brick on one stud. The picture is 3/4 stud larger than the letters, for their shadow. --w is how many studs wide the letters are */
 .word, .follow img { width: calc((var(--w) + .75) * var(--u)); height: auto; max-width: none; margin: 0 calc(-.75 * var(--u)) calc(-.75 * var(--u)) 0; }
 #follow-title, #builds-title { scroll-margin-top: calc(6 * var(--u)); } /* a link to them leaves the plate's edge above the letters */
-h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 37; } #about-title { --w: 36; }
+h1 { --w: 33; } #follow-title { --w: 44; } #builds-title { --w: 27; } #latest-title { --w: 46; } #about-title { --w: 36; }
 .follow { --w: 11; } /* 16 bricks across, a little smaller than the headings' */
 
 /* Printed text, for everything longer than a few words: smooth tiles in the colour of the plate they stand on, one for every line */
@@ -201,7 +201,7 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
 }
 @media (min-width: 1180px) {
   :root { --u: 8px; --n: 134; }
-  #latest-title { --w: 59; } #about-title { --w: 100; }
+  #latest-title { --w: 64; } #about-title { --w: 100; }
   .intro .inner { grid-template: 1fr 1fr auto / calc(98 * var(--u)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); align-items: center; } /* the headline and its sentence, each beside a button */
   .actions { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; }
   .actions .btn { --b: 32; padding-inline: var(--u); }
@@ -285,6 +285,13 @@ footer .tile a:focus-visible { outline-width: 2px; outline-offset: 0; } /* clear
     <div class="inner">
       <h2 class="unseen">Newest first</h2>
       <ul class="prints">
+        <li class="print">
+          <img src="/media/build-wrong-way.jpg" alt="A happy brick captain raises one hand in front of his white wheelhouse, under the yellow letters AHA!" width="800" height="987" loading="lazy">
+          <h3>The Wrong Way Across</h3>
+          <p>In the video, a captain folds his boat down to fit under a low bridge.</p>
+          <a href="https://www.youtube.com/@thebrixstudios/shorts#new" aria-label="Watch on YouTube: The Wrong Way Across">Watch on YouTube</a>
+          <a class="more" aria-label="See the build: The Wrong Way Across" href="/builds/the-wrong-way-across/">See the build</a>
+        </li>
         <li class="print">
           <img src="/media/build-slow-gate.jpg" alt="A brick boy in blue turns a red crank beside large grey gears" width="800" height="987" loading="lazy">
           <h3>Slow gate</h3>
